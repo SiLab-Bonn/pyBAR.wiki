@@ -1,0 +1,149 @@
+h1. Welcome
+
+This is the wiki of *pyBAR* - the (B)onn (A)TLAS (R)eadout in (Py)thon scripting language.
+
+h1. Support
+
+To subscribe to the pyBAR mailing list, click "here":https://e-groups.cern.ch/e-groups/EgroupsSubscription.do?egroupName=pybar-devel. Please ask questions on the "pyBAR mailing list":mailto:pybar-devel@cern.ch?subject=bug%20report%20%2F%20feature%20request (subscription required) or file a new bug report / feature request "here":https://github.com/SiLab-Bonn/pyBAR/issues/new.
+
+h1. Hardware
+
+The USBpix hardware is described "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware.
+Both, the Single-Chip Adapter Card as well as the Burn-In Card ("BIC" or 4-Chip Adapter Card) are supported.
+
+*Please note:* the regulators on the Adapter Cards are not yet supported.
+Please read "this":https://silab-redmine.physik.uni-bonn.de/documents/4 document how to power the SCC externally.
+
+h1. Download
+
+The Git repository is https://github.com/SiLab-Bonn/pyBAR
+<pre>
+git clone https://github.com/SiLab-Bonn/pyBAR
+</pre>to clone the master branch and
+<pre>
+git clone https://github.com/SiLab-Bonn/pyBAR -b development
+</pre>to clone a specific branch (e.g. development).
+
+h1. Installation
+
+Have a look at the "readme":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md
+If there are still questions left or you have no experience with python we recommend
+our step-by-step-installation-guide.
+
+h1. Usage
+
+Please note the README.txt in the host folder and the examples in the host/examples folder.
+
+The scan scripts are placed in the host/pybar/scans folder (file name prefix: "test_", "scan_" and "tune_"). Running a scan is a "run". Runs are numbered starting from 1.
+A scan script can be executed immediately from the console by just executing the python scrip, e.g.
+<pre>
+python scan_digital.py
+</pre>or can be executed from an integrated development environment (IDE) (e.g. Eclipse).
+By default, the python script uses the settings from the configuration.yaml file in host/pybar folder. The configuration.yaml contains information about the hardware setup (e.g. GPAC card), the FEI4 and the data output folder. The configuration.yaml can be extended to also include run parameters for each type of scan (e.g. Analog Scan, Digital Scan, ...).
+The data output folder (will be created on first run) contains raw data generated during a run, and analyzed data, PDF files and the configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
+
+h2. How-to: Running a Analog Scan
+
+The initial configuration.yaml from repository looks similar to this example:
+<pre>
+dut : dut_usbpix.yaml
+fe_configuration : config/fei4/configs/std_cfg_fei4a.cfg
+module_id : test_module
+
+AnalogScan:
+    scan_parameters : {'PlsrDAC': 280}
+    enable_shift_masks : ["Enable", "C_Low", "C_High"]
+</pre>
+
+First, change "dut" parameter according to your setup. "dut_usbpix.yaml" is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_usbpix_gpac.yaml" if you are using the GPAC card.
+Second, change the "fe_configuration" parameter according to the FEI4 flavor you are using. The configuration file will be used for each scan/run. If left blank, the configuration from the last run with status "FINISHED" will be used. If a number is given, the configuration file from that specific run is used.
+Third, change the "module_id" parameter to identify your module. A subfolder with the name specified will be created inside the path where the configuration.yaml is located.
+
+Additional information is given inside the configuration.yaml from the repository.
+
+It is highly recommended to install a good python editor to edit and to run scripts (e.g. "PyDev":http://pydev.org/ for "Eclipse":http://www.eclipse.org). Nevertheless you can simply run the Analog Scan by double clicking on 'scan_analog.py' or by typing <pre> python scan_analog.py </pre>into the console.
+
+h2. Further Information on Usage
+
+You will find more information .
+
+h1. Development
+
+Please contact one of the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you want to contribute.
+
+h2. Policy for Commit Messages
+
+The following codes should be used for commit messages. The commit message should have one of the following letter codes at the beginning of the first line followed by a colon.
+
+> API: an (incompatible) API change
+> BLD: change related to build environment
+> BUG: bug fix
+> PRJ: add/update project related files
+> DEP: deprecate something, or remove a deprecated object
+> DEV: development tool or utility
+> DOC: documentation
+> ENH: enhancement
+> MAINT: maintenance commit (refactoring, typos, etc.)
+> REV: revert an earlier commit
+> STY: style fix
+> TST: addition or modification of tests
+> REL: related to release
+> GIT: git related (name changes, ...)
+> REG: a bug that was introduced without implementing a new features that is related to the bug
+
+h2. Host Software
+
+Please obey the Python coding conventions and style recommendations posted "here":http://www.python.org/dev/peps/pep-0008/ (PEP 8 -- Style Guide for Python Code).
+
+h2. FPGA
+
+The firmware is based on project:Basil. Some parts of the firmware that were developed in early stages of pyBAR were merged back to project:Basil.
+
+h3. Simulation
+
+Simulation was done with Mentor Graphics Questa Sim 10.1 (Questa SV AFV).
+The test bench can be found in /device/MultiIO/FPGA/tb.
+The FEI4 sources moved to another project due to license issues. The FEI4A sources can be downloaded from project:fei4.
+
+h3. Status LEDs
+
+LED 5 (System and SRAM FIFO status):
+* flashing at 1Hz: OK
+* flashing at 3Hz: TLU connected to RJ45 jack (auto sensing)
+* off: DCM not locked
+* on: SRAM FIFO full
+
+LED 1-4 (RX FIFO status):
+* flashing at 1Hz: OK
+* flashing at 3Hz: RX decoder error counter >0
+* off: no RX sync
+* on: RX FIFO overflow || RX FIFO full
+
+h3. USBpix Ports
+
+
+
+*RJ45*
+TBD
+
+*LEMO Connectors*
+TX0: TLU Clock
+TX1: TLU Busy | ("Sending Command" & ~"External Trigger Enabled")
+TX2: RJ45 Trigger if RJ45 enabled else HitOR Trigger OR'ed with TDC input (RX2 loop-through)
+
+RX0: TLU Trigger / External Trigger Input
+RX1: TLU Reset
+RX2: TDC input
+
+*Pin Header P9*
+TBD
+
+h1. License
+
+h2. Host Software
+
+The host software is distributed under the BSD 3-Clause ("BSD New" or "BSD Simplified") License.
+
+h2. FPGA Software
+
+The FPGA software is distributed under the GNU Lesser General Public License, version 3.0 (LGPLv3).
