@@ -53,13 +53,13 @@ h4. Scan file
 
 The scan file is created at the beginning of a scan and extended at every readout (~ every 0.05s). The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
 ## Raw data
-The raw data contains *all* FE words in an one dimensional array . It contains also the TLU trigger number if an external TLU trigger is used:
+The raw data contains *all* FE words + FPGA trigger words + FPGA TDC words in an one dimensional array.
 &nbsp;
 !{width:400px}raw.png!
 &nbsp;
 Every word is a 32-bit unsigned int. The format is: 82444303 = *0* 000 +0100+ 1110 1010 0000 0000 0000 1111
 &nbsp;
-If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the following bits indicate the FE number. This number is usually 5 when you use the single chip adapter card. With other adapter cards (e.g. burn-in card) this number identifies the different FE connected to it. The remaining 24-bits hold the FE word.
+If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the following bits indicate the FE number. This number is usually 5 when you use the single chip adapter card. With other adapter cards (e.g. burn-in card) this number identifies the different FE connected to it. The remaining 24-bits hold the FE word. For more information (e.g. TDC word) please look "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h.
 &nbsp;
 ## Meta data
 The meta data stores read out related infos:
@@ -135,16 +135,15 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}event_error_hist.png!
 &nbsp;
 The error codes are:
-###*** No error (error code 0)
-*** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is an error. One has to check the service record error code.
+### # No error (error code 0)
+*** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is a serious error. One should check the service record error code if this occurs to often.
 *** There is no external trigger (2). Usual case if no TLU is used.
-*** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicated a bad Front-End/power up.
-*** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored. Indicated a bad Front-End/power up.
-*** The event has at least one unknown word (8) 
-*** The event has at least one unknown word (16)
-*** The BCID counter is not increasing by one between two data headers (32) 
-*** The event is externally triggered and a trigger error occured (64)
-*** The software buffers are too small to store all hits of one event. The event is truncated (128)
+*** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicates a bad Front-End / power-up.
+*** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored.
+*** The event has at least one unknown word (16). Should not happen in normal operation mode (reasonable threshold, no noisy pixels). Serious error if occuring too often.
+*** The BCID counter is not increasing by one between two data headers (32). Error that _can_ be ignored. Indicates a bad power-up. Power cycling usually helps.
+*** The event is externally triggered and a trigger error occured (64). Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you see this.
+*** The software buffers are too small to store all hits of one event. The event is truncated (128). This indicates that there are too many data headers for TLU triggered events or too many hits per event for the analysis ("__MAXHITBUFFERSIZE = 4000000":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h). More than __MAXHITBUFFERSIZE per event is extreme and can only be created in very rare use cases (e.g. stop-mode readout).
 
 ### HistTriggerErrorCounter: A one dimensional histogram [0:8] counting the trigger error codes that occured in events.
 &nbsp;
