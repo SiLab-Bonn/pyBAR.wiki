@@ -135,27 +135,30 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}event_error_hist.png!
 &nbsp;
 The error codes are:
-### # No error (error code 0)
-*** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is a serious error. One should check the service record error code if this occurs to often.
-*** There is no external trigger (2). Usual case if no TLU is used.
-*** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicates a bad Front-End / power-up.
-*** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored.
-*** The event has at least one unknown word (16). Should not happen in normal operation mode (reasonable threshold, no noisy pixels). Serious error if occuring too often.
-*** The BCID counter is not increasing by one between two data headers (32). Error that _can_ be ignored. Indicates a bad power-up. Power cycling usually helps.
-*** The event is externally triggered and a trigger error occured (64). Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you see this.
-*** The software buffers are too small to store all hits of one event. The event is truncated (128). This indicates that there are too many data headers for TLU triggered events or too many hits per event for the analysis ("__MAXHITBUFFERSIZE = 4000000":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h). More than __MAXHITBUFFERSIZE per event is extreme and can only be created in very rare use cases (e.g. stop-mode readout).
+**** No error (error code 0)
+**** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is a serious error. One should check the service record error code if this occurs to often.
+**** There is no external trigger (2). Usual case if no TLU is used.
+**** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicates a bad Front-End / power-up.
+**** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored.
+**** The event has at least one unknown word (16). Should not happen in normal operation mode (reasonable threshold, no noisy pixels). Serious error if occuring too often.
+**** The BCID counter is not increasing by one between two data headers (32). Error that _can_ be ignored. Indicates a bad power-up. Power cycling usually helps.
+**** The event is externally triggered and a trigger error occured (64). Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you see this.
+**** The software buffers are too small to store all hits of one event. The event is truncated (128). This indicates that there are too many data headers for TLU triggered events or too many hits per event for the analysis ("__MAXHITBUFFERSIZE = 4000000":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h). More than __MAXHITBUFFERSIZE per event is extreme and can only be created in very rare use cases (e.g. stop-mode readout).
+**** The event has one TDC word. Is expected if the FPGA TDC is used.
+**** The event more than one TDC word. Is expected if the source is very hot. These events cannot be used for TDC analysis. Thus there should be only a few events with more than one TDC word.
+**** The TDC value is too big and therefore meaningless.
 
 ### HistTriggerErrorCounter: A one dimensional histogram [0:8] counting the trigger error codes that occured in events.
 &nbsp;
 !{width:600px}trigger_error_hist.png!
 &nbsp;
 The error codes are:
-*** No error (error code 0)
-*** Trigger number does not increase by 1 (1) 
-*** One event has two trigger number words (2) 
-*** not used yet (4)
-*** not used yet (8)
-*** not used yet (16)
+**** No error (error code 0)
+**** Trigger number does not increase by 1 (1) 
+**** One event has two trigger number words (2) 
+**** not used yet (4)
+**** not used yet (8)
+**** not used yet (16)
 
 ### HistServiceRecord: A one dimensional histogram [0:32] counting the service record codes that occured in events.
 &nbsp;
