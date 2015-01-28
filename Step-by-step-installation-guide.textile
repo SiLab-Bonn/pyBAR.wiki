@@ -8,33 +8,30 @@ Download and install Anaconda by following this link: "Continuum Anaconda":http:
 &nbsp;
 # *Installing C++ Compiler*
 Linux: Install gcc via package manager.
-Windows: Install "Visual Studio Express":http://www.microsoft.com/visualstudio/deu/products/visual-studio-express-products. Be sure to use the right version. Check [[Compiler|here]].
+Windows: Install "Visual Studio Express":http://www.microsoft.com/visualstudio/deu/products/visual-studio-express-products. Be sure to use the right version. Check "windows compliler":https://github.com/SiLab-Bonn/pyBAR/wiki/Windows-Compiler.
 OS X: Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store.
 &nbsp;
 # *Installing Eclipse with PyDev and GIT Plug-in EGit*
 Eclipse is a state of the art Integrated Development Environment (IDE) for almost every important software programming language (JAVA, C++, Python, Fortran, Ruby, Mathematica). It has a plug in system to extend the development environment. PyDev is the Python IDE plugin for Eclipse and EGit a plugin to connect to a GIT repository.
-## Download the Eclipse Standard Version from www.eclipse.org/downloads. Eclipse does not have to be installed, you can just extract the compressed file to a folder of your choise and start Eclipse by double clicking on the Eclipse executable. Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. WINDOWS: It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and JRE 64-bit does not provide automaticall updates and no automatic installer. This puts the PC at risk of viruses.
-## Eclipse asks for a workspace path where the projects (thus also pyBAR) will be located on  your harddrive. Standard settings are sufficient.
+## Download the Eclipse Standard Version from "here":www.eclipse.org/downloads. Eclipse does not have to be installed, you can just extract the compressed file to a folder of your choise and start Eclipse by double clicking on the Eclipse executable. Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. Windows: It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and Oracle JRE 64-bit does not provide automatic updates. This puts the PC at risk of viruses.
+## Eclipse asks for a workspace path where the projects will be located on your harddrive. Standard settings are sufficient.
 ## Close the welcome screen.
-## Install the PyDev plugin by clicking on Help->Install New Software. Press add and fill the form (name = PyDev, location = http://pydev.org/updates):
+## Install the PyDev plugin by clicking on _Help_->_Install New Software_. Press add and fill the form (_name = PyDev_, _location = http://pydev.org/updates_):
 &nbsp;
 !{width:400px}PyDev.jpg!
 &nbsp;
 Select PyDev and install (accept license agreement and trust the certificate).
-LINUX: PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu
-<pre>
-sudo update-alternatives --config java
-</pre>
+Linux: PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu activate it with <pre> sudo update-alternatives --config java </pre>
 ## Add PyDev perspective to Eclipse and select it. The button is located in the upper rigth corner:
 &nbsp;
 !{width:300px}Perspective.jpg!
 &nbsp;
-## Install the GIT connector plugin EGit. Goto Help->Install New Software. Press add an fill the form:
+## Install the GIT connector plugin EGit. Goto _Help_->_Install New Software_. Press add an fill the form:
 &nbsp;
 !{width:400px}EGit.PNG!
 &nbsp;
 Select Eclipse Git Team Provider and JGit, install the packages and restart.
-## Goto Window->Preferences->PyDev->Interpreters->Python Interpreter and press new.
+## Goto _Window_->_Preferences_->_PyDev_->_Interpreters_->_Python Interpreter_ and press new.
 &nbsp;
 !{width:600px}AnacondaSetup1.jpg!
 &nbsp;
@@ -43,44 +40,39 @@ More datails are given "here":http://docs.continuum.io/anaconda/ide_integration.
 &nbsp;
 # *Installing Required Packages*
 ## Installing libusb, PyUsb and then pySiLibUsb
-The installation process is described in the [[pysilibusb:|pySiLibUSB]] wiki.
-*Linux*: If you run a Linux based operating system, a udev rule has to be provided to give the user access to the USB device (USBpix / MultiIO board) has to give to the user. An example udev rule can be downloaded from the [[pysilibusb:|pySiLibUSB]] wiki.
+The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
+*Linux*: If you run a Linux based operating system, a udev rule has to be provided to give the user access to the USB device (USBpix / MultiIO board). An example udev rule can be downloaded "here":https://silab-redmine.physik.uni-bonn.de/attachments/download/672/siusb.rules.
 ## Installing Basil
 Basil is needed for accessing the hardware.
-Open the [[Basil:|Basil]] wiki and follow the instructions.
+Open the "Basil wiki":https://silab-redmine.physik.uni-bonn.de/projects/basil/wiki and follow the instructions.
 &nbsp;
 # *Installing pyBAR*
 ## Goto File->Import->Git and select Projects from Git
-## Click clone URI and type the pyBAR repository (URI: https://github.com/SiLab-Bonn/pyBAR)
+## Click clone URI and type the pyBAR repository (_URI: https://github.com/SiLab-Bonn/pyBAR_)
 ## If you have a "GitHub":https://github.com account you can add the credentials here
 ## Click next, select all branches, click next and specify the directory where pyBAR will be cloned to
 ## If you want the latest stable tag select the _master_ branch. If you want to have the newest features or contribute to pyBAR select _development_
-## Wait until the download of the code is finished and check 'Check out as project configured using the New Project Wizard'
-## Select PyDev->PyDevProject
+## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
+## Select _PyDev_->_PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
-## Open a shell and run the following command from the pyBar host folder:
-<pre>
-python setup.py develop
-</pre>This will compile and install pyBAR to the environment.
-Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to activate the 64-bit compiler if you use 64-bit.
+## Open a shell and run the following command from the pyBar/host folder: <pre> python setup.py develop </pre> This will compile and install pyBAR to the environment.
+Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
 &nbsp;
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in*
-"ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin 'pyBAR' was written to allow the creation of plots from pyBAR data within ViTables.
+"ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables, but this feature is *broken* right now.
 ## Setting up ViTables
 ### Download ViTables development branch (2.2a1): attachment:ViTables-develop_py27.zip (for Python 2.7) or attachment:ViTables-develop_py3.zip (for Python 3.x).
 ### Extract the zip file.
 ### To install ViTables run the following command in \ViTables-develop:
-<pre>
-python setup.py install
-</pre>The ViTables executable can be found in the Scripts subfolder of Anaconda (e.g. c:\Anaconda\Scripts\vitables.exe in Windows).
+<pre> python setup.py install </pre> The ViTables executable can be found in the Scripts subfolder of Anaconda (e.g. c:\Anaconda\Scripts\vitables.exe in Windows).
 &nbsp;
 ## Setting up the pyBAR Plotting Plug-in *(optional)*
-### Open ViTables and go to Settings->Preferences->Plugins and add the pyBAR plugin folder via pressing New:
+### Open ViTables and go to _Settings_->_Preferences_->_Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
 !{width:400px}ViTables1.jpg!
 &nbsp;
-### Restart ViTables and add the pybar_vitables_plugin in the same settings dialog:
+### Restart ViTables and add the _pybar_vitables_plugin_ in the same settings dialog:
 &nbsp;
 !{width:400px}ViTables2.jpg!
 &nbsp;
-### After a restart you can right click in the 'Tree of databases' and select 'plot pyBAR data' to get a plot from the selected leaf.
+### After a restart you can right click in the _Tree of databases_ and select _plot pyBAR data_ to get a plot from the selected leaf.
