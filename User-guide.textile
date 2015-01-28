@@ -175,7 +175,8 @@ The table ClusterHits is a copy of the Hits table (see above) but with two addit
 *** is_seed: Is one if the hit is the seed hit, otherwise 0.
 *** cluster_size: The size of the cluster the hit belongs to.
 *** n_cluster: The number of cluster of the event the hit belongs to.
-!{width:1000px}cluster_hits.png!
+
+!cluster_hits.png!
 ## *Cluster*
 The table Cluster stores the infos for each cluster.
 &nbsp;
