@@ -31,31 +31,22 @@ To tell pyBAR wich config files to use one has to change the "configuration.yaml
 It also tells pyBAR where to store the output data. With the standard settings pyBAR creates a _module_test_ subfolder for the data and loads the standard configuration for the FE-I4A.
 
 The configuration can be specified in several ways in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml under
-<pre>
-fe_configuration : example.cfg
-</pre>
-
-If no FE configuration is specified the configuration is used from the last successfull scan (= a scan that did not crash). If there was no scan done before the std_config is used.
-If you sepcify a folder with a global config text file this config is loaded (here: example.cfg).
-If you sepcify a number the config of this run number is used.
+<pre> fe_configuration : example.cfg </pre> If no FE configuration is specified the configuration is used from the last successfull scan (= a scan that did not crash). If there was no scan done before the std_config is used.
+If you sepcify a folder with a global config text file this config is loaded (here: example.cfg) ot the HDF5 raw data file of the scan. If you sepcify a number the config of this run number is used.
 
 One should define a module identifier, when you start working with a new FE. This can be done with
-<pre>
-module_id : SCC 99
-</pre>
-
-A new folder is created with this module identifier and all scan data and configs will be stored there.
+<pre> module_id : SCC 99 </pre> A new folder is created with this module identifier and all scan data and configs will be stored there.
 
 h3. Data files
 
 The data files are HDF5 files (suffix: .h5). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use these file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/tests/test_analysis.
 One can distinguish between data files at two different stages:
-* the scan file containing the data collected during a scan (raw data, meta data, parameter data)
+* the scan file containing the data collected during a scan (raw data, meta data, parameter data, configuration data)
 * the interpreted file containing interpreted/analyzed data (histograms, hits- and cluster tables)
 
-h4. Raw data file
+h4. Scan file
 
-The raw data is added to the file every readout (~ every 0.05s). The file contains three different nodes: the FEI4 raw data, the meta data and the scan parameter data (optional). 
+The raw data is added to the file every readout (~ every 0.05s). The file contains four different nodes: the FEI4 raw data, the meta data, the configuration, and the scan parameter data (optional). 
 ## Raw data
 The raw data contains *all* FE words in an one dimensional array . It contains also the TLU trigger number if an external TLU trigger is used:
 &nbsp;
@@ -74,6 +65,10 @@ One row is added for every read out. It contains the word index at the first / l
 &nbsp;
 ## Parameter Data
 In the parameter table the parameter that is changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter setting is added to the table.
+&nbsp;
+## Configuration data
+All configuration parameters needed to be able to repeat the scan are stored here in different nodes.
+This includes the Front-End configration, the specific run configuration etc.
 
 h4. Interpreted data file
 
