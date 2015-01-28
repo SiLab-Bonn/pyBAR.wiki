@@ -1,14 +1,18 @@
-h1. Quickstart guide
+h1. User guide
 
-This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow. There are no explenations how the Front-End or scans work (yet).
+This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow. There are no explanations how the Front-End or the scans work (yet).
 
 h2. Data structures
 
 PyBAR uses three different file formats. The configuration files are stored in human readable text files similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126. The FPGA code is stored in a binary file and the arising data from scans and analysis are stored in compressed "HDF5":http://www.hdfgroup.org/HDF5/ files via the "PyTables":http://www.pytables.org/moin package.
 
+h3. FPGA files
+
+Due to unclear licensing we do not want to host the FPGA files yet. Please contact "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers for help.
+
 h3. Configuration files
 
-The config files are usually located in the "/host/fei4/configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/configs subfolder. The Front-End configuration is splitted into several files. The "configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/configs folder contains the global configuration text file. Chip parameters, global FE settings, calibration parameters and the path to the pixel register settings are stored here. For example, see the "standard FE-I4A config":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/config/fei4/configs/std_cfg_fei4a.cfg file. The pixel register settings are stored in different subfolders. The "mask":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/masks subfolder contains all mask settings, like the "enabled pixel mask":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/config/fei4/masks/enable_std_cfg_fei4a.dat. The column number is given on top and the row number on the left:
+The standard config files are located in the "/host/pybar/fei4/configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/configs subfolder and the configuration for each module and run is in scan in /host/pybar/module_id, where module id is the name you defined in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml. The Front-End configuration is splitted into several files. The "configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/configs folder contains the global configuration text file. Chip parameters, global FE settings, calibration parameters and the path to the pixel register settings are stored here. For example, see the "standard FE-I4A config":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/config/fei4/configs/std_cfg_fei4a.cfg file. The pixel register settings are stored in different subfolders. The "mask":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/config/fei4/masks subfolder contains all mask settings, like the "enabled pixel mask":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/config/fei4/masks/enable_std_cfg_fei4a.dat. The column number is given on top and the row number on the left:
 
 '###'  1     6     11    16     21    26     31    36     41    46     51    56     61    66     71    76
   1  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
