@@ -166,16 +166,16 @@ The error codes are:
 &nbsp;
 Please check the FE manual for error code explanations.
 
-h4. Clustered data file
+h4. Clustered data
 
-Clustered data is either stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
+Clustered data is usually stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
 ## *Cluster hits*
 The table ClusterHits is a copy of the Hits table (see above) but with two additional columns:
-### cluster_id: The cluster ID of the hit [0:number of cluster in the event]
-### is_seed: Is one if the hit is the seed hit, otherwise 0.
-&nbsp;
+*** cluster_id: The cluster ID of the hit [0:number of cluster in the event]
+*** is_seed: Is one if the hit is the seed hit, otherwise 0.
+*** cluster_size: The size of the cluster the hit belongs to.
+*** n_cluster: The number of cluster of the event the hit belongs to.
 !{width:1000px}cluster_hits.png!
-&nbsp;
 ## *Cluster*
 The table Cluster stores the infos for each cluster.
 &nbsp;
