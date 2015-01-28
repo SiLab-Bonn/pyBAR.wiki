@@ -8,7 +8,7 @@ Download and install Anaconda by following this link: "Continuum Anaconda":http:
 &nbsp;
 # *Installing C++ Compiler*
 Linux: Install gcc via package manager.
-Windows: Install Visual Studio. Be sure to use the right version. Check "windows compliler":https://github.com/SiLab-Bonn/pyBAR/wiki/Windows-Compiler.
+Windows: Install Visual Studio. Be sure to use the right version. Check "windows compiler":https://github.com/SiLab-Bonn/pyBAR/wiki/Windows-Compiler for further information.
 OS X: Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store.
 &nbsp;
 # *Installing Eclipse with PyDev and GIT Plug-in EGit*
