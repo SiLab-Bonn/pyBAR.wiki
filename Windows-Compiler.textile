@@ -6,7 +6,7 @@ h1. Windows Compiler
 ** Since VS2008, doesn’t come with a 64-bit compiler, after Installing VS 2008, install Windows SDK for Windows7 and .NET Frame Work Sp1 ("link":http://www.microsoft.com/en-us/download/details.aspx?id=3138)
 ** During installation, only tick Windows Headers and Libraries and Visual C++ Compilers
 
-![] Subclipse.jpg!
+!Subclipse.jpg!
 
 ** To verify that you have all installed components, check that the Microsoft SDK contains the "amd64" version of the C/C++ compiler "cl.exe". This is usually installed into _C:\Program Files (x86)\Microsoft Visual Studio 9.0\VC\bin\amd64\cl.exe_
 ** copy _.../VC/bin/vcvars64.bat_ to _.../VC/bin/vcvarsamd64.bat_
