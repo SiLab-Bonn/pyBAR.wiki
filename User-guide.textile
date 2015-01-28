@@ -114,7 +114,7 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}Occupancy_hist.png!
 !{width:600px}Occupancy_hist_2.png!
 &nbsp;
-The occupancy per pixel and scan parameter is also plotted with a 2D heat map with logarithmic color coding. The data of a threshold scan is show in the following plot.
+The occupancy per pixel and scan parameter is also plotted with a 2D heat map with logarithmic color coding. The data of a threshold scan is show in the following plot with scan parameter == PlsrDAC.
 !{width:600px}scurve.png!
 ### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC (1 DAC ~ 55 e).
 &nbsp;
@@ -178,12 +178,12 @@ The table ClusterHits is a copy of the Hits table (see above) but with four addi
 *** cluster_size: The size of the cluster the hit belongs to.
 *** n_cluster: The number of cluster of the event the hit belongs to.
 &nbsp;
-!{width:650px}cluster_hits.png!
+!{width:600px}cluster_hits.png!
 &nbsp;
 ## *Cluster*
 The table Cluster stores the infos for each cluster.
 &nbsp;
-!{width:650px}cluster.png!
+!{width:600px}cluster.png!
 &nbsp;
 The columns are:
 *** event_number: The absolute event number. Only events with cluster appear here.
@@ -207,6 +207,7 @@ Different histograms can be created on the fly while interpreting the data. Usua
 
 h2. Data Analysis
 
+If the histograms and plots mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/scans (like "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/scans/analyze_source_scan_tdc_data.py)
 The pyBar readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called 'AnalyzeRawData' located in the analysis/analyze_raw_data module. This analysis class was written to hide the complexity of the conversion process. The compiled c++ code used in the background is intended to work and not to be changed on a frequent basis. There are three objects in the AnalyzeRawData class for data analysis:
 *** PyDataInterpreter:
 The PyDataInterpreter takes the raw data words (see data structures --> Scan data file --> raw data) and interprets them. This includes hit and event finding as well as error checks on the raw data structure and the counting of service records. For more information on the FE-I4 data structure please take a look at the FE manual.
