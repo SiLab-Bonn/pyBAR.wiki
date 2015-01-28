@@ -19,8 +19,7 @@ To clone the master branch
 
 h1. Installation
 
-Have a look at the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md. If there are still questions left or you have no experience with python we recommend
-our "step-by-step-installation-guide":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-installation-guide.
+Have a look at the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md. If there are still questions left or you have no experience with python we recommend our "step-by-step-installation-guide":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-installation-guide.
 
 h1. Usage
 
@@ -41,9 +40,9 @@ module_id : test_module
 AnalogScan:
     scan_parameters : {'PlsrDAC': 280}
     enable_shift_masks : ["Enable", "C_Low", "C_High"]
-</pre> First, change "dut" parameter according to your setup. "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_usbpix_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix_gpac.yaml if you are using the GPAC card.
-Second, change the "fe_configuration" parameter according to the FEI4 flavor you are using. The configuration file will be used for each scan/run. If left blank, the configuration from the last run with status "FINISHED" will be used. If a number is given, the configuration file from that specific run is used.
-Third, change the "module_id" parameter to identify your module. A subfolder with the name specified will be created inside the path where the configuration.yaml is located.
+</pre> First, change _dut_ parameter according to your setup. "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_usbpix_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix_gpac.yaml if you are using the GPAC card.
+Second, change the _fe_configuration_ parameter according to the FEI4 flavor you are using. The configuration file will be used for each scan/run. If left blank, the configuration from the last run with status _FINISHED_ will be used. If a number is given, the configuration file from that specific run is used.
+Third, change the _module_id_ parameter to identify your module. A subfolder with the name specified will be created inside the path where the configuration.yaml is located.
 
 Additional information is given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml from the repository.
 
@@ -51,7 +50,7 @@ It is highly recommended to install a good python editor to edit and to run scri
 
 h2. Further Information on Usage
 
-You will find more information .
+You will find more in depth information in the "User Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/User-guide
 
 h1. Development
 
