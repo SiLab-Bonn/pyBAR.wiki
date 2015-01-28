@@ -176,7 +176,7 @@ The table ClusterHits is a copy of the Hits table (see above) but with two addit
 *** cluster_size: The size of the cluster the hit belongs to.
 *** n_cluster: The number of cluster of the event the hit belongs to.
 &nbsp;
-!cluster_hits.png!
+!{width:650px}cluster_hits.png!
 &nbsp;
 ## *Cluster*
 The table Cluster stores the infos for each cluster.
@@ -206,7 +206,7 @@ The ViTables plugin plots only the cluster size = 0 column.
 
 h2. Data Analysis
 
-The pyBar readout is designed in a way that EVERY data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called 'AnalyzeRawData' located in the analysis/analyze_raw_data module. This analysis class was written to hide the complexity of the conversion process. The compiled c++ code used in the background is intended to work and not to be changed on a frequent basis. There are three objects in the AnalyzeRawData class for data analysis:
+The pyBar readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called 'AnalyzeRawData' located in the analysis/analyze_raw_data module. This analysis class was written to hide the complexity of the conversion process. The compiled c++ code used in the background is intended to work and not to be changed on a frequent basis. There are three objects in the AnalyzeRawData class for data analysis:
 *** PyDataInterpreter:
 The PyDataInterpreter takes the raw data words (see data structures --> Scan data file --> raw data) and interprets them. This includes hit and event finding as well as error checks on the raw data structure and the counting of service records. For more information on the FE-I4 data structure please take a look at the FE manual.
 *** PyDataHistograming:
