@@ -32,25 +32,26 @@ The TDAC and FDAC settings are in different subfolders ("tdacs":https://github.c
 
 To tell pyBAR wich config files to use one has to change the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml.
 
-It also tells pyBAR where to store the output data. With the standard settings pyBAR creates a _module_test_ subfolder for the data and loads the standard configuration for the FE-I4A.
+He one also tells pyBAR where to store the output data. If no changess are done to this file pyBAR creates a _module_test_ subfolder for the data and loads the standard configuration for the FE-I4A.
 
-The configuration can be specified in several ways in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml under
-<pre> fe_configuration : example.cfg </pre> If no FE configuration is specified the configuration is used from the last successfull scan (= a scan that did not crash). If there was no scan done before the std_config is used.
-If you sepcify a folder with a global config text file this config is loaded (here: example.cfg) ot the HDF5 raw data file of the scan. If you sepcify a number the config of this run number is used.
+The configuration for the Front-End can be specified in many ways in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml in
+<pre> fe_configuration : example.cfg </pre> If no FE configuration is specified the configuration is used from the last successfull scan (= a scan that did not crash). If there was no scan done before the std. config is used.
+If you sepcify a folder with a global config text file this config is loaded (here: example.cfg). If you sepcifiy the HDF5 raw data file the config is taken from there. If you sepcify a number the config of this run number is used.
 
-One should define a module identifier, when you start working with a new FE. This can be done with
-<pre> module_id : SCC 99 </pre> A new folder is created with this module identifier and all scan data and configs will be stored there.
+One should define a module identifier, when working with a new FE. This can be done with
+<pre> module_id : SCC 99 </pre> A new folder is created with this module identifier and all scan data and configs will be stored there. In this example the folder _/pybar/scc_99_ will be created.
 
 h3. Data files
 
-The data files are HDF5 files (suffix: .h5). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use these file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/tests/test_analysis.
+The data files are HDF5 files (_*.h5_). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use this file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/tests/test_analysis.
+
 One can distinguish between data files at two different stages:
 * the scan file containing the data collected during a scan (raw data, meta data, parameter data, configuration data)
 * the interpreted file containing interpreted/analyzed data (histograms, hits- and cluster tables)
 
 h4. Scan file
 
-The raw data is added to the file every readout (~ every 0.05s). The file contains four different nodes: the FEI4 raw data, the meta data, the configuration, and the scan parameter data (optional). 
+The scan file is created at the beginning of a scan and extended at every readout (~ every 0.05s). The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
 ## Raw data
 The raw data contains *all* FE words in an one dimensional array . It contains also the TLU trigger number if an external TLU trigger is used:
 &nbsp;
@@ -58,7 +59,7 @@ The raw data contains *all* FE words in an one dimensional array . It contains a
 &nbsp;
 Every word is a 32-bit unsigned int. The format is: 82444303 = *0* 000 +0100+ 1110 1010 0000 0000 0000 1111
 &nbsp;
-If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the underlined bits indicate the FE number. This number is usually 5  when you use the single chip adapter card. With the burn in adapter card this number identifies the different FE connected to it. The remaining 24-bits hold the FE word.
+If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the following bits indicate the FE number. This number is usually 5 when you use the single chip adapter card. With other adapter cards (e.g. burn-in card) this number identifies the different FE connected to it. The remaining 24-bits hold the FE word.
 &nbsp;
 ## Meta data
 The meta data stores read out related infos:
@@ -67,31 +68,31 @@ The meta data stores read out related infos:
 &nbsp;
 One row is added for every read out. It contains the word index at the first / last+1 word of the read out and the total numbers of words. To allow time based analysis it also has a timestamp and an error code indicating read out errors (like out of sync). The error code is not used so far.
 &nbsp;
-## Parameter Data
-In the parameter table the parameter that is changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter setting is added to the table.
-&nbsp;
 ## Configuration data
 All configuration parameters needed to be able to repeat the scan are stored here in different nodes.
 This includes the Front-End configration, the specific run configuration etc.
+&nbsp;
+## Parameter Data
+In the parameter table the parameters that is changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter settings is added to the table. One column is reserved for one parameter.
 
 h4. Interpreted data file
 
-The raw data is interpreted,analysed and plotted with the "raw data converter class":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analyze_raw_data.py. The output HDF5 file can hold hit data, cluster data, meta data and histograms at different HDF5 notes.
+The raw data is interpreted, analysed and plotted with the "raw data converter class":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analyze_raw_data.py. The output HDF5 file can hold _hit data_, _cluster data_, _meta data_ and _histograms_ at different HDF5 notes.
 ## *Hit data*
 The hit data table stores the information for every hit.
 &nbsp;
-!{width:900px}hits.png!
+!hits.png!
 &nbsp;
 The columns are:
-### event_number: The absolute event number. Only events with hits appear here.
-### trigger_number: The TLU trigger number. If no TLU is used the trigger number is always 0.
-### relative_BCID: The relative BCID is the number of data headers of one event when the hit occured.
-### LVL1ID: The LVL1ID is the internal LVL1 trigger counter value of the FE.
-### column: the column position of the hit
-### row: the row position of the hit
-### tot: the tot code of the hit
-### BCID: the absolute BCID value
-### trigger_status: the trigger status of the event where the hit occured. The trigger status error code is a sum of the different binary coded trigger error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
+*** event_number: The absolute event number. Only events with hits appear here.
+*** trigger_number: The TLU trigger number. If no TLU is used the trigger number is always 0.
+*** relative_BCID: The relative BCID is the number of data headers of one event when the hit occured.
+*** LVL1ID: The LVL1ID is the internal LVL1 trigger counter value of the FE.
+*** column: the column position of the hit
+*** row: the row position of the hit
+*** tot: the tot code of the hit
+*** BCID: the absolute BCID value
+*** trigger_status: the trigger status of the event where the hit occured. The trigger status error code is a sum of the different binary coded trigger error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
 ### service_record: the service records that occured in the event of the hit. The service record code is a sum of the different binary coded serivce records that occured during the event.
 ### event_status: the status of the event of the hit. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
 &nbsp;
