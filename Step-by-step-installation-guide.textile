@@ -16,7 +16,7 @@ Eclipse is a state of the art Integrated Development Environment (IDE) for almos
 ## Download the Eclipse Standard Version from "here":www.eclipse.org/downloads. Eclipse does not have to be installed, you can just extract the compressed file to a folder of your choise and start Eclipse by double clicking on the Eclipse executable. Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. Windows: It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and Oracle JRE 64-bit does not provide automatic updates. This puts the PC at risk of viruses.
 ## Eclipse asks for a workspace path where the projects will be located on your harddrive. Standard settings are sufficient.
 ## Close the welcome screen.
-## Install the PyDev plugin by clicking on _Help_->_Install New Software_. Press add and fill the form (_name = PyDev_, _location = http://pydev.org/updates_):
+## Install the PyDev plugin by clicking on _Help -> Install New Software_ . Press add and fill the form (_name = PyDev_, _location = http://pydev.org/updates_):
 &nbsp;
 !{width:400px}PyDev.jpg!
 &nbsp;
@@ -26,12 +26,12 @@ Linux: PyDev 3 is out and it needs Java 7, otherwise it will not show up in Ecli
 &nbsp;
 !{width:300px}Perspective.jpg!
 &nbsp;
-## Install the GIT connector plugin EGit. Goto _Help_->_Install New Software_. Press add an fill the form:
+## Install the GIT connector plugin EGit. Goto _Help -> Install New Software_ . Press add an fill the form:
 &nbsp;
 !{width:400px}EGit.PNG!
 &nbsp;
 Select Eclipse Git Team Provider and JGit, install the packages and restart.
-## Goto _Window_->_Preferences_->_PyDev_->_Interpreters_->_Python Interpreter_ and press new.
+## Goto _Window -> Preferences -> PyDev -> Interpreters-> Python Interpreter_ and press new.
 &nbsp;
 !{width:600px}AnacondaSetup1.jpg!
 &nbsp;
@@ -53,7 +53,7 @@ Open the "Basil wiki":https://silab-redmine.physik.uni-bonn.de/projects/basil/wi
 ## Click next, select all branches, click next and specify the directory where pyBAR will be cloned to
 ## If you want the latest stable tag select the _master_ branch. If you want to have the newest features or contribute to pyBAR select _development_
 ## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
-## Select _PyDev_->_PyDevProject_
+## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
 ## Open a shell and run the following command from the pyBar/host folder: <pre> python setup.py develop </pre> This will compile and install pyBAR to the environment.
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
