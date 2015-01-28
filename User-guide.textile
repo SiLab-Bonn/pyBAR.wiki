@@ -108,10 +108,11 @@ The table _EventMetaData_ stores the start and stop raw data word indices for ea
 !{width:400px}eventmeta.png!
 &nbsp;
 ## *Hit Histograms*
-During raw data interpretation a lot of different histograms can be created on the fly. Usually single hit information is less interesting while histogram data provides sufficient information. With the pyBar Plotting Plug-in (see: [[step-by-step-guide|step by step installation guide]]) one can plot these histograms easily within ViTables. Some available histograms are:
+During raw data interpretation a lot of different histograms can be created on the fly. Usually single hit information is less interesting while histogram data provides sufficient information. The most common histograms are listed below, including there plotting representation created by the "pyBAR plotting module":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/plotting/plotting.py:
 ### HistOcc: The occupancy histogram stores the FE hits for each scan parameter in a three dimensional map. The first two dimensions reflect the pixel alignment (col x row) and the third dimension is the scan parameter.
 &nbsp;
 !{width:600px}Occupancy_hist.png!
+!{width:600px}Occupancy_hist_2.png!
 &nbsp;
 ### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC (1 DAC ~ 55 e).
 &nbsp;
@@ -134,7 +135,7 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}event_error_hist.png!
 &nbsp;
 The error codes are:
-*** No error (error code 0)
+###*** No error (error code 0)
 *** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is an error. One has to check the service record error code.
 *** There is no external trigger (2). Usual case if no TLU is used.
 *** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicated a bad Front-End/power up.
@@ -179,14 +180,14 @@ The table Cluster stores the infos for each cluster.
 !{width:650px}cluster.png!
 &nbsp;
 The columns are:
-### event_number: The absolute event number. Only events with cluster appear here.
-### id: The cluster ID of the cluster [0:number of cluster in the event].
-### size: The number of hits that belong to the cluster.
-### tot: The tot sum of all hits.
-### charge: The charge sum of all hits (not used yet).
-### seed_column: The column of the seed pixel.
-### seed_row: The row of the seed pixel.
-### event_status: The status of the event of the cluster. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explenation.
+*** event_number: The absolute event number. Only events with cluster appear here.
+*** id: The cluster ID of the cluster [0:number of cluster in the event].
+*** size: The number of hits that belong to the cluster.
+*** tot: The tot sum of all hits.
+*** charge: The charge sum of all hits (not used yet).
+*** seed_column: The column of the seed pixel.
+*** seed_row: The row of the seed pixel.
+*** event_status: The status of the event of the cluster. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explenation.
 ## *Cluster Histograms*
 Different histograms can be created on the fly while interpreting the data. Usually single cluster information are not needed while the cluster histograms provide sufficient information. With the PyBar ViTable plugin one can plot these histograms easily within ViTables. The different histograms are: 
 ### HistClusterSize: A one dimensional histogram [0:1024] filled with the cluster sizes.
