@@ -53,13 +53,13 @@ h4. Scan file
 
 The scan file is created at the beginning of a scan and extended at every readout (~ every 0.05s). The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
 ## Raw data
-The raw data contains *all* FE words in an one dimensional array . It contains also the TLU trigger number if an external TLU trigger is used:
+The raw data contains *all* FE words + FPGA trigger words + FPGA TDC words in an one dimensional array.
 &nbsp;
 !{width:400px}raw.png!
 &nbsp;
 Every word is a 32-bit unsigned int. The format is: 82444303 = *0* 000 +0100+ 1110 1010 0000 0000 0000 1111
 &nbsp;
-If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the following bits indicate the FE number. This number is usually 5 when you use the single chip adapter card. With other adapter cards (e.g. burn-in card) this number identifies the different FE connected to it. The remaining 24-bits hold the FE word.
+If the first bold bit is 1 the word is a trigger word followed by a trigger number. If it is 0 the following bits indicate the FE number. This number is usually 5 when you use the single chip adapter card. With other adapter cards (e.g. burn-in card) this number identifies the different FE connected to it. The remaining 24-bits hold the FE word. For more information (e.g. TDC word) please look "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h.
 &nbsp;
 ## Meta data
 The meta data stores read out related infos:
@@ -108,10 +108,11 @@ The table _EventMetaData_ stores the start and stop raw data word indices for ea
 !{width:400px}eventmeta.png!
 &nbsp;
 ## *Hit Histograms*
-During raw data interpretation a lot of different histograms can be created on the fly. Usually single hit information is less interesting while histogram data provides sufficient information. With the pyBar Plotting Plug-in (see: [[step-by-step-guide|step by step installation guide]]) one can plot these histograms easily within ViTables. Some available histograms are:
+During raw data interpretation a lot of different histograms can be created on the fly. Usually single hit information is less interesting while histogram data provides sufficient information. The most common histograms are listed below, including there plotting representation created by the "pyBAR plotting module":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/plotting/plotting.py:
 ### HistOcc: The occupancy histogram stores the FE hits for each scan parameter in a three dimensional map. The first two dimensions reflect the pixel alignment (col x row) and the third dimension is the scan parameter.
 &nbsp;
 !{width:600px}Occupancy_hist.png!
+!{width:600px}Occupancy_hist_2.png!
 &nbsp;
 ### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC (1 DAC ~ 55 e).
 &nbsp;
@@ -134,28 +135,30 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}event_error_hist.png!
 &nbsp;
 The error codes are:
-*** No error (error code 0)
-*** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is an error. One has to check the service record error code.
-*** There is no external trigger (2). Usual case if no TLU is used.
-*** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicated a bad Front-End/power up.
-*** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored. Indicated a bad Front-End/power up.
-*** The event has at least one unknown word (8) 
-*** The event has at least one unknown word (16)
-*** The BCID counter is not increasing by one between two data headers (32) 
-*** The event is externally triggered and a trigger error occured (64)
-*** The software buffers are too small to store all hits of one event. The event is truncated (128)
+**** No error (error code 0)
+**** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is a serious error. One should check the service record error code if this occurs to often.
+**** There is no external trigger (2). Usual case if no TLU is used.
+**** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicates a bad Front-End / power-up.
+**** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored.
+**** The event has at least one unknown word (16). Should not happen in normal operation mode (reasonable threshold, no noisy pixels). Serious error if occuring too often.
+**** The BCID counter is not increasing by one between two data headers (32). Error that _can_ be ignored. Indicates a bad power-up. Power cycling usually helps.
+**** The event is externally triggered and a trigger error occured (64). Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you see this.
+**** The software buffers are too small to store all hits of one event. The event is truncated (128). This indicates that there are too many data headers for TLU triggered events or too many hits per event for the analysis ("__MAXHITBUFFERSIZE = 4000000":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/RawDataConverter/defines.h). More than __MAXHITBUFFERSIZE per event is extreme and can only be created in very rare use cases (e.g. stop-mode readout).
+**** The event has one TDC word. Is expected if the FPGA TDC is used.
+**** The event more than one TDC word. Is expected if the source is very hot. These events cannot be used for TDC analysis. Thus there should be only a few events with more than one TDC word.
+**** The TDC value is too big and therefore meaningless.
 
 ### HistTriggerErrorCounter: A one dimensional histogram [0:8] counting the trigger error codes that occured in events.
 &nbsp;
 !{width:600px}trigger_error_hist.png!
 &nbsp;
 The error codes are:
-*** No error (error code 0)
-*** Trigger number does not increase by 1 (1) 
-*** One event has two trigger number words (2) 
-*** not used yet (4)
-*** not used yet (8)
-*** not used yet (16)
+**** No error (error code 0)
+**** Trigger number does not increase by 1 (1) 
+**** One event has two trigger number words (2) 
+**** not used yet (4)
+**** not used yet (8)
+**** not used yet (16)
 
 ### HistServiceRecord: A one dimensional histogram [0:32] counting the service record codes that occured in events.
 &nbsp;
@@ -163,15 +166,17 @@ The error codes are:
 &nbsp;
 Please check the FE manual for error code explanations.
 
-h4. Clustered data file
+h4. Clustered data
 
-Clustered data is either stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
+Clustered data is usually stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
 ## *Cluster hits*
 The table ClusterHits is a copy of the Hits table (see above) but with two additional columns:
-### cluster_id: The cluster ID of the hit [0:number of cluster in the event]
-### is_seed: Is one if the hit is the seed hit, otherwise 0.
+*** cluster_id: The cluster ID of the hit [0:number of cluster in the event]
+*** is_seed: Is one if the hit is the seed hit, otherwise 0.
+*** cluster_size: The size of the cluster the hit belongs to.
+*** n_cluster: The number of cluster of the event the hit belongs to.
 &nbsp;
-!{width:1000px}cluster_hits.png!
+!cluster_hits.png!
 &nbsp;
 ## *Cluster*
 The table Cluster stores the infos for each cluster.
@@ -179,14 +184,14 @@ The table Cluster stores the infos for each cluster.
 !{width:650px}cluster.png!
 &nbsp;
 The columns are:
-### event_number: The absolute event number. Only events with cluster appear here.
-### id: The cluster ID of the cluster [0:number of cluster in the event].
-### size: The number of hits that belong to the cluster.
-### tot: The tot sum of all hits.
-### charge: The charge sum of all hits (not used yet).
-### seed_column: The column of the seed pixel.
-### seed_row: The row of the seed pixel.
-### event_status: The status of the event of the cluster. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explenation.
+*** event_number: The absolute event number. Only events with cluster appear here.
+*** id: The cluster ID of the cluster [0:number of cluster in the event].
+*** size: The number of hits that belong to the cluster.
+*** tot: The tot sum of all hits.
+*** charge: The charge sum of all hits (not used yet).
+*** seed_column: The column of the seed pixel.
+*** seed_row: The row of the seed pixel.
+*** event_status: The status of the event of the cluster. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explenation.
 ## *Cluster Histograms*
 Different histograms can be created on the fly while interpreting the data. Usually single cluster information are not needed while the cluster histograms provide sufficient information. With the PyBar ViTable plugin one can plot these histograms easily within ViTables. The different histograms are: 
 ### HistClusterSize: A one dimensional histogram [0:1024] filled with the cluster sizes.
