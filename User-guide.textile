@@ -114,6 +114,8 @@ During raw data interpretation a lot of different histograms can be created on t
 !{width:600px}Occupancy_hist.png!
 !{width:600px}Occupancy_hist_2.png!
 &nbsp;
+The occupancy per pixel and scan parameter is also plotted with a 2D heat map with logarithmic color coding. The data of a threshold scan is show in the following plot.
+!{width:600px}scurve.png!
 ### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC (1 DAC ~ 55 e).
 &nbsp;
 !{width:600px}threshold.png!
@@ -170,7 +172,7 @@ h4. Clustered data
 
 Clustered data is usually stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
 ## *Cluster hits*
-The table ClusterHits is a copy of the Hits table (see above) but with two additional columns:
+The table ClusterHits is a copy of the Hits table (see above) but with four additional columns:
 *** cluster_id: The cluster ID of the hit [0:number of cluster in the event]
 *** is_seed: Is one if the hit is the seed hit, otherwise 0.
 *** cluster_size: The size of the cluster the hit belongs to.
@@ -193,13 +195,12 @@ The columns are:
 *** seed_row: The row of the seed pixel.
 *** event_status: The status of the event of the cluster. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explenation.
 ## *Cluster Histograms*
-Different histograms can be created on the fly while interpreting the data. Usually single cluster information are not needed while the cluster histograms provide sufficient information. With the PyBar ViTable plugin one can plot these histograms easily within ViTables. The different histograms are: 
-### HistClusterSize: A one dimensional histogram [0:1024] filled with the cluster sizes.
+Different histograms can be created on the fly while interpreting the data. Usually single cluster information are not needed while the cluster histograms provide sufficient information. The different histograms are: 
+**** HistClusterSize: A one dimensional histogram [0:1024] filled with the cluster sizes.
 &nbsp;
 !{width:600px}cluster_size.jpg!
 &nbsp;
-### HistClusterTot: A two dimensional histogram (tot x cluster size) storing the size of the cluster for different tot values. The cluster size = 0 column is the sum of the other columns.
-The ViTables plugin plots only the cluster size = 0 column.
+**** HistClusterTot: A two dimensional histogram (tot x cluster size) storing the size of the cluster for different tot values. The cluster size = 0 column is the sum of the other columns.
 &nbsp;
 !{width:600px}cluster_tot.jpg!
 &nbsp;
