@@ -92,12 +92,14 @@ The columns are:
 *** row: the row position of the hit
 *** tot: the tot code of the hit
 *** BCID: the absolute BCID value
+*** TDC: the TDC value. If TDC was not used this values is always 0.
+*** TDC_time_stamp: the TDC time stamp value. If not used it is always 255.
 *** trigger_status: the trigger status of the event where the hit occured. The trigger status error code is a sum of the different binary coded trigger error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
 ### service_record: the service records that occured in the event of the hit. The service record code is a sum of the different binary coded serivce records that occured during the event.
 ### event_status: the status of the event of the hit. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
 &nbsp;
 ## *Meta data*
-There are two output tables for meta data. The table called _MetaData_ is a copy of the input meta table (see Scan data section above), but has event numbers instead of raw data word indices.
+There are two output tables for meta data. The table called _MetaData_ is a copy of the input meta table (see Scan data section above), but has event numbers instead of raw data word indices and additional scan parameter columns for each scan parameter.
 &nbsp;
 !{width:400px}readoutmeta.png!
 &nbsp;
@@ -119,7 +121,7 @@ During raw data interpretation a lot of different histograms can be created on t
 &nbsp;
 !{width:600px}noise.png!
 &nbsp;
-### HistRelBcid: A one dimensional histogram [0:16] storing the relative BCID of the hits.
+### HistRelBcid: A one dimensional histogram [0:16[ storing the relative BCID of the hits.
 &nbsp;
 !{width:600px}rel_bcid_hist.png!
 &nbsp;
@@ -133,9 +135,10 @@ During raw data interpretation a lot of different histograms can be created on t
 &nbsp;
 The error codes are:
 *** No error (error code 0)
-*** Service record occurred in the event (1) 
-*** The LVL1 ID is not constant during the event (2) 
-*** The number of BCIDs in the event is wrong (4)
+*** Service record occurred in the event (1). This can happen if service records are activated and does not mean that there is an error. One has to check the service record error code.
+*** There is no external trigger (2). Usual case if no TLU is used.
+*** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicated a bad Front-End/power up.
+*** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored. Indicated a bad Front-End/power up.
 *** The event has at least one unknown word (8) 
 *** The event has at least one unknown word (16)
 *** The BCID counter is not increasing by one between two data headers (32) 
