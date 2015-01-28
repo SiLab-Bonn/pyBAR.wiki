@@ -207,82 +207,23 @@ Different histograms can be created on the fly while interpreting the data. Usua
 
 h2. Data Analysis
 
-If the histograms and plots mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/scans (like "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/scans/analyze_source_scan_tdc_data.py)
-The pyBar readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called 'AnalyzeRawData' located in the analysis/analyze_raw_data module. This analysis class was written to hide the complexity of the conversion process. The compiled c++ code used in the background is intended to work and not to be changed on a frequent basis. There are three objects in the AnalyzeRawData class for data analysis:
+If the histograms and plots mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/scans or not method in "analysis.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analysis.py that does what you want (like "analyze_source_scan_tdc_data":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/scans/analyze_source_scan_tdc_data.py or "def analyze_hits_per_scan_parameter":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analysis.py#L542) well... than you have to do your analysis on your own. The following sections explains the analysis details.
+&nbsp;
+The pyBAR readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called "AnalyzeRawData":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analyze_raw_data.py. This class was written to hide the complexity of the conversion process. Additional helper function for the analysis are "analysis_utils":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analysis_utils.py. The compiled C++ code used in the background is intended to work and not to be changed on a frequent basis. To analyse the raw data is straight forward. An example script can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/scans/analyze_example_conversion.py.
+
+*Warning* the following section is only for interested people and does not have to be understood to do a self written analysis:
+There are three objects in the AnalyzeRawData class for data analysis:
 *** PyDataInterpreter:
 The PyDataInterpreter takes the raw data words (see data structures --> Scan data file --> raw data) and interprets them. This includes hit and event finding as well as error checks on the raw data structure and the counting of service records. For more information on the FE-I4 data structure please take a look at the FE manual.
 *** PyDataHistograming:
 The PyDataHistograming takes the hit infos from the PyDataInterpreter and histograms them. It also provides a fast algorithm to deduce the threshold and the noise from the occupancy data without S-Curve fitting.
 *** PyDataClusterizer:
-The PyDataClusterizer takes the hit and event infos from the PyDataInterpreter and clusters them. The cluster speed is with 1 MHz very fast.
+The PyDataClusterizer takes the hit and event infos from the PyDataInterpreter and clusters them.
 
-To analyse the raw data is straight forward. An example script can be found in (source:/trunk/host/analyze_example_conversion.py). A more in depth view what the three different classes (PyDataInterpreter, PyDataHistograming,PyDataClusterizer) do and the input/output of the AnalyzeRawData shows the following figure. One does not have to understand this to do the analysis!
+A in depth view what the three different classes (PyDataInterpreter, PyDataHistograming,PyDataClusterizer) do and the input/output of the AnalyzeRawData shows the following figure.
 &nbsp;
 !{width:800px}pyBARanalysisworkflow.jpg!
 &nbsp;
-
-*Example of an analysis per scan parameter*
-Often one wants to analyze hits as a function of a parameter that was changed during the scan (e.g. threshold, voltage, etc.). This example takes the hit array and histograms the tot as a function of the different PlsrDAC settings used during scan. As an input a data file with a hit table is used. If you get an error that the data file does not have a hit table you have to reinterpred the raw data (source:/trunk/host/analyze_example_conversion.py) with the setting 
-<pre>
-analyze_raw_data.create_hit_table = True
-</pre>
-The following code lines open first the raw data, determine the event number range for each PlsrDAC setting. Then a loop over all event number ranges is done and the hits are selected and
-histogramed for each loop stepm thus for each PlsrDAC setting. A result plot for each PlsrDAC setting is stored in the script folder.
-To run this code create a new script in the host folder copy this code into it.
-
-<pre><code class="python">
-import numpy as np  # the python module needed for fast array calculations
-import tables as tb  # the python module to access pytable data in hdf5 format
-
-from analysis.analyze_raw_data import AnalyzeRawData  # the module encapsulation the c++ analysis library
-from analysis.analyze_raw_data import analysis_utils  # a utils class for often used analysis methods
-from analysis.plotting import plotting  # plotting module to plat data
-
-scan_parameter_name = 'PlsrDAC'  # the name of the scan parameter used in this example
-chunk_size = 5000000  # determines how many hits are analyzed in RAM at once, the bigger the faster the analysis. If a value too big is chosen memory errors occur
-hit_data_file = 'data_interpreted.h5'  # the relative path to the data file containing the hit data
-
-with tb.openFile(hit_data_file, mode="r+") as in_hit_file_h5:
-
-    meta_data_table = in_hit_file_h5.root.meta_data[:]  # get the meta data table
-    hit_table = in_hit_file_h5.root.Hits  # get the hit table
-
-    meta_data_table_at_scan_parameter = analysis_utils.get_meta_data_at_scan_parameter(meta_data_table, scan_parameter_name)  # get the meta data table values where the scan parameter changes
-    scan_parameter_values = meta_data_table_at_scan_parameter[scan_parameter_name]  # get the different scan parameter values
-    event_number_ranges = analysis_utils.get_ranges_from_array(meta_data_table_at_scan_parameter['event_number'])  # get the event number ranges for the different scan parameter settings
-
-    analysis_utils.index_event_number(hit_table)  # create a event_numer index to select the hits by their event number fast, no needed but important for speed up
-
-    analyze_data = AnalyzeRawData()  # initialize the c++ analysis library
-    analyze_data.histograming.set_no_scan_parameter()  # do not assume different scan parameters, we do the analysis per scan parameter here on our own
-
-    # variables for read speed up
-    index = 0  # index where to start the read out of the hit table, 0 at the beginning, increased during looping
-    best_chunk_size = chunk_size  # number of hits to copy to RAM during looping, the optimal chunk size is determined during looping
-
-    tot = np.zeros(16, dtype=np.uint32)  # the result tot array to be filles by the c++ library
-
-    # loop over the selected events
-    for parameter_index, (start_event_number, stop_event_number) in enumerate(event_number_ranges):
-        print 'Analyze the tot for ' + scan_parameter_name + ' = ' + str(scan_parameter_values[parameter_index])
-        + '. Thus taking hits from the event numbers ' + str(start_event_number) + ' to ' + str(stop_event_number)  # just some info print to console
-
-        analyze_data.reset()  # resets the data of the last analysis to histogram the tot per scan parameter and not in total
-
-        readout_hit_len = 0  # variable to calculate a optimal chunk size value from the number of hits for speed up
-        # loop over the hits in the actual selected events with optimizations: determine best chunk size, start word index given
-        for hits, index in analysis_utils.data_aligned_at_events(hit_table, start_event_number=start_event_number, stop_event_number=stop_event_number, start=index, chunk_size=best_chunk_size):
-            analyze_data.analyze_hits(hits)  # analyze the selected hits in chunks
-            readout_hit_len += hits.shape[0]
-        best_chunk_size = int(1.5 * readout_hit_len) if int(1.05 * readout_hit_len) < chunk_size else chunk_size  # to increase the readout speed, estimated the number of hits for one read instruction
-
-        analyze_data.histograming.get_tot_hist(tot)  # get the result for the actual scan parameter
-
-        plotting.plot_tot(hist=tot, title='TOT spectrum for ' + scan_parameter_name + ' = ' + str(scan_parameter_values[parameter_index]),  # plot the result for the actual scan parameter
-                          filename='TOT_' + scan_parameter_name + '_' + str(scan_parameter_values[parameter_index]) + '.pdf')
-</code></pre>
-
- 
 
 h2. Scans
 
