@@ -8,7 +8,7 @@ PyBAR uses three different file formats. The configuration files are stored in h
 
 h3. FPGA files
 
-Due to unclear licensing we do not want to host the FPGA files yet. Please contact "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers for help.
+There are two binary FPGA files for different adapter cards. One with single chip card / burn in card support ("mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/development/host/pybar/mio.bit) and one with GPAC card support ("mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/development/host/pybar/mio_gpac.bit).
 
 h3. Configuration files
 
