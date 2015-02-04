@@ -83,7 +83,7 @@ Please obey the Python coding conventions and style recommendations posted "here
 
 h2. FPGA
 
-The firmware is based on project:Basil. Some parts of the firmware that were developed in early stages of pyBAR were merged back to project:Basil.
+The firmware is based on "Basil":https://silab-redmine.physik.uni-bonn.de/projects/basil. Some parts of the firmware that were developed in early stages of pyBAR were merged back to Basil.
 
 h3. Simulation
 
