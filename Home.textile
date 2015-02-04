@@ -9,7 +9,7 @@ To subscribe to the pyBAR mailing list, click "here":https://e-groups.cern.ch/e-
 h1. Hardware
 
 The USBpix hardware is described "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware. The Single Chip Adapter Card, Burn-in Card ("BIC" or 4-Chip Adapter Card) and the General Purpose Adapter Card (GPAC) are supported.
-*Please note:* the regulators on the BIC are not yet supported.
+*Please note:* the regulators on the BIC are not yet supported by Basil.
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document how to power the Single Chip Card (SCC) externally.
 
 h1. Download
