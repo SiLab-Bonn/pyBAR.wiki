@@ -85,7 +85,7 @@ Full simulation of the pyBAR readout (FPGA) and a FEI4 will be provided in the n
 
 h1. Hardware
 
-The USBpix hardware is described "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware. The Single Chip Adapter Card, Burn-in Card ("BIC" or 4-Chip Adapter Card) and the General Purpose Adapter Card (GPAC) are supported.
+Documentation of the USBpix hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware. The Single Chip Adapter Card, Burn-in Card (aka "BIC" or 4-Chip Adapter Card) and the General Purpose Adapter Card (GPAC) are supported.
 *Please note:* the regulators on the BIC are not yet supported by Basil.
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document on how to power the Single Chip Card (SCC) externally.
 
