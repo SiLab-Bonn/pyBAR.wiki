@@ -1,6 +1,6 @@
 h1. Welcome
 
-This is the wiki of *pyBAR* - the *B*onn (A)TLAS ( R)eadout in (Py)thon scripting language.
+This is the wiki of *pyBAR* - the (B)onn (A)TLAS (R)eadout in (Py)thon and C++
 
 h1. Support
 
