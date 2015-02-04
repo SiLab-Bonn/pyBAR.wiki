@@ -87,8 +87,8 @@ The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite
 
 h3. Simulation
 
-Simulation of the FPGA modules is provided by the "Basil":https://silab-redmine.physik.uni-bonn.de/projects/basil framework. Examples on how to use the simulation are existing in the Basil repository.
-Full simulation of the pyBAR readout hardware and a FEI4 will be provided in the near future.
+RTL simulation of the FPGA modules is provided by the "Basil":https://silab-redmine.physik.uni-bonn.de/projects/basil framework. Examples on how to use the simulator are in the Basil repository.
+Full simulation of the pyBAR readout (FPGA) and a FEI4 will be provided in the near future.
 
 h3. Status LEDs
 
