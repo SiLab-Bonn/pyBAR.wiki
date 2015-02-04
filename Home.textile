@@ -83,7 +83,7 @@ Please obey the Python coding conventions and style recommendations posted "here
 h2. FPGA
 
 The firmware is based on "Basil":https://silab-redmine.physik.uni-bonn.de/projects/basil framework. Some parts of the firmware that were developed in early stages of pyBAR have been added to the Basil framework.
-The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite":http://www.xilinx.com/products/design-tools/ise-design-suite.html. A project file (.xise) is available in the repository.
+The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite":http://www.xilinx.com/products/design-tools/ise-design-suite.html. A project file (.xise) is available in the repository (click "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/device/MultiIO/FPGA/ise).
 
 h3. Simulation
 
