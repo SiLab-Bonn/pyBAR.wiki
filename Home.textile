@@ -119,7 +119,7 @@ RX1: TLU Reset
 RX2: TDC input
 
 *Pin Header P9*
-No used.
+Not used.
 
 h1. License
 
