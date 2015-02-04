@@ -1,6 +1,6 @@
 h1. Welcome
 
-This is the wiki of *pyBAR* - the (B)onn (A)TLAS (R)eadout in (Py)thon and C++
+This is the wiki of *pyBAR* - the Bonn ATLAS Readout in Python and C++
 
 h1. Support
 
