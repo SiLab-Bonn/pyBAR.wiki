@@ -60,21 +60,21 @@ h2. Policy for Commit Messages
 
 The following codes should be used for commit messages. The commit message should have one of the following letter codes at the beginning of the first line followed by a colon.
 
-> API: an (incompatible) API change
-> BLD: change related to build environment
-> BUG: bug fix
-> PRJ: add/update project related files
-> DEP: deprecate something, or remove a deprecated object
-> DEV: development tool or utility
-> DOC: documentation
-> ENH: enhancement
-> MAINT: maintenance commit (refactoring, typos, etc.)
-> REV: revert an earlier commit
-> STY: style fix
-> TST: addition or modification of tests
-> REL: related to release
-> GIT: git related (name changes, ...)
-> REG: a bug that was introduced without implementing a new features that is related to the bug
+API: an (incompatible) API change
+BLD: change related to build environment
+BUG: bug fix
+PRJ: add/update project related files
+DEP: deprecate something, or remove a deprecated object
+DEV: development tool or utility
+DOC: documentation
+ENH: enhancement
+MAINT: maintenance commit (refactoring, typos, etc.)
+REV: revert an earlier commit
+STY: style fix
+TST: addition or modification of tests
+REL: related to release
+GIT: git related (name changes, ...)
+REG: a bug that was introduced without implementing a new features that is related to the bug
 
 h2. Host Software
 
