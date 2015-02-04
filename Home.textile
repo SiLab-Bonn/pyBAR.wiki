@@ -105,6 +105,7 @@ LED 1-4 (RX FIFO status):
 * on: RX FIFO overflow || RX FIFO full
 
 h3. USBpix Ports
+
 *RJ45*
 Used for "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf connection.
 
