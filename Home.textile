@@ -37,11 +37,10 @@ The initial configuration.yaml from repository looks similar to this example:
 <pre>dut : "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml
 fe_configuration : "config/fei4/configs/std_cfg_fei4a.cfg":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/config/fei4/configs/std_cfg_fei4a.cfg
 module_id : test_module
-
 AnalogScan:
     scan_parameters : {'PlsrDAC': 280}
     enable_shift_masks : ["Enable", "C_Low", "C_High"]
-</pre> First, change _dut_ parameter according to your setup. "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_usbpix_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix_gpac.yaml if you are using the GPAC card.
+</pre>First, change _dut_ parameter according to your setup. "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_usbpix_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix_gpac.yaml if you are using the GPAC card.
 Second, change the _fe_configuration_ parameter according to the FEI4 flavor you are using. The configuration file will be used for each scan/run. If left blank, the configuration from the last run with status _FINISHED_ will be used. If a number is given, the configuration file from that specific run is used.
 Third, change the _module_id_ parameter to identify your module. A subfolder with the name specified will be created inside the path where the configuration.yaml is located.
 
