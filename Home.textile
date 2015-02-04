@@ -74,7 +74,7 @@ STY: style fix
 TST: addition or modification of tests
 REL: related to release
 GIT: git related (name changes, ...)
-REG: a bug that was introduced without implementing a new features that is related to the bug
+REG: regression, a bug that was introduced without implementing a new features that is related to the bug
 
 h2. Host Software
 
