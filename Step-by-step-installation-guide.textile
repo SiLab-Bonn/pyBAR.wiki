@@ -5,6 +5,7 @@ The following step-by-step installation guide explains in more details how you c
 # *Installing Anaconda Python*
 Anaconda Python is a Python distribution providing lots of Python packages for for data analysis, plotting and I/O. Some of these packages are heavily used in pyBAR.
 Download and install Anaconda by following this link: "Continuum Anaconda":http://continuum.io/downloads.
+*Note:* Select the Python version according to your operating system architecture (e.g. 64-bit Python on 64-bit operating system)
 &nbsp;
 # *Installing C++ Compiler*
 Linux: Install gcc via package manager.
