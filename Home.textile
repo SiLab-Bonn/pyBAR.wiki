@@ -23,7 +23,7 @@ A scan script can be executed immediately from the console by just executing the
 By default, the python script uses the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml file in "host/pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml contains information about the hardware setup (e.g. GPAC card), the FEI4 and the data output folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/configuration.yaml can be extended to also include run parameters for each type of scan (e.g. Analog Scan, Digital Scan, ...).
 The data output folder (will be created on first run) contains raw data generated during a run, and analyzed data, PDF files and the configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
 
-h2. How-to: Running a Analog Scan
+h2. How-to: Running an Analog Scan
 
 The initial configuration.yaml from repository looks similar to this example:
 <pre>dut : "dut_usbpix.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/dut_usbpix.yaml
