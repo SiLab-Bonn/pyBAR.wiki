@@ -109,13 +109,14 @@ h3. USBpix Ports
 This connector is used to connect USBpix to the "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf.
 
 *LEMO Connectors*
-RX0: External Trigger Input
-RX1: Trigger Reset
-RX2: TDC input
-TX0: TLU Clock (also goes to TLU port)
-TX1: TLU Busy signal (also goes to TLU port) or FEI4 Command Busy signal when trigger is disabled
-TX2: TLU Trigger (loop-through from TLU port) or TDC signal (loop-through from from RX2) when no cable connected to the TLU port
-Note: use 3.3V CMOS levels
+*RX0*: External Trigger Input
+*RX1*: Trigger Reset
+*RX2*: TDC input
+*TX0*: TLU Clock (also goes to TLU port)
+*TX1*: TLU Busy signal (also goes to TLU port) or FEI4 Command Busy signal when trigger is disabled
+*TX2*: TLU Trigger (loop-through from TLU port) or TDC signal (loop-through from from RX2) when no cable connected to the TLU port
+
+*Note:* use 3.3V CMOS levels
 
 *Pin Header P9*
 Not used.
