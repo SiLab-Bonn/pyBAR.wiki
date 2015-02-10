@@ -2,6 +2,8 @@ h1. Windows Compiler
 
 * Under windows, be sure you have Visual Studio 2008. VS 2013 wouldn’t work, since distutils does not support it so far (without "hacks":http://www.reddit.com/r/Python/comments/1ariie/using_distutils_and_visual_studio_2012_to_build/). Best way is to have the Professional Version of VS. If this is not available install the Express Version.
 
+* If you are using Visual Studio Professional for 64-bit make sure that "you have installed the 64-bit tools":http://stackoverflow.com/questions/5979675/visual-studio-2008-c-no-x64-platform. To compile it might be necessary to use the Visual Studio command prompt, e.g. if you have several versions of Visual Studio installed. It might also be needed to "activate the 64 compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s.aspx.
+
 * If you want to have a 64-bit compiler in the Visual Studio Express Version follow this hack:
 ** Since VS2008, doesn’t come with a 64-bit compiler, after Installing VS 2008, install Windows SDK for Windows7 and .NET Frame Work Sp1 ("link":http://www.microsoft.com/en-us/download/details.aspx?id=3138)
 ** During installation, only tick Windows Headers and Libraries and Visual C++ Compilers
