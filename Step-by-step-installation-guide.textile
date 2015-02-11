@@ -11,7 +11,7 @@ Download and install Anaconda by following this link: "Continuum Anaconda":http:
 Linux: Install gcc via package manager.
 Windows: Install Visual Studio. Be sure to use the right version. Check "windows compiler":https://github.com/SiLab-Bonn/pyBAR/wiki/Windows-Compiler for further information.
 OS X: Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store and install Xcode Command Line Tools by running: <pre>xcode-select --install</pre>
-&nbsp;
+
 # *Installing Eclipse with PyDev and GIT Plug-in EGit*
 Eclipse is a state of the art Integrated Development Environment (IDE) for almost every important software programming language (JAVA, C++, Python, Fortran, Ruby, Mathematica). It has a plug in system to extend the development environment. PyDev is the Python IDE plugin for Eclipse and EGit a plugin to connect to a GIT repository.
 ## Download the Eclipse Standard Version from "here":www.eclipse.org/downloads. Eclipse does not have to be installed, you can just extract the compressed file to a folder of your choise and start Eclipse by double clicking on the Eclipse executable. Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. Windows: It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and Oracle JRE 64-bit does not provide automatic updates. This puts the PC at risk of viruses.
