@@ -42,8 +42,8 @@ It is highly recommended to install a good python editor to edit and to run scri
 
 h2. Further Information on Usage
 
-You will find more in depth information in the "User Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/User-guide
-Please note the examples in the host/examples folder.
+You will find more in depth information in the "User Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/User-guide.
+Please also note the examples in the host/examples folder.
 
 h1. Development
 
