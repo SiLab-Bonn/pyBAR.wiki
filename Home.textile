@@ -10,7 +10,7 @@ h1. Download
 
 To clone the master branch
 <pre> git clone https://github.com/SiLab-Bonn/pyBAR </pre> and
-<pre> git clone https://github.com/SiLab-Bonn/pyBAR -b <branch name></pre> to clone a specific branch/release (e.g. master, 2.0.1).
+<pre> git clone https://github.com/SiLab-Bonn/pyBAR -b \<branch name\></pre> to clone a specific branch/release (e.g. master, 2.0.1).
 
 h1. Installation
 
