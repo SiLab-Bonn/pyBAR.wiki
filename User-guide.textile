@@ -205,6 +205,24 @@ Different histograms can be created on the fly while interpreting the data. Usua
 !{width:600px}cluster_tot.jpg!
 &nbsp;
 
+h2. Online Monitor
+
+PyBAR has a real time online monitor that can be used to show the data that is stored during a scan. This is very usefull to understand what is going on! The online monitor runs in a seperate process and does not influence the data taking. Thus it is save to have an instance of the online monitor always open. 
+A stand alone example that simulates the online monitor by replaying any raw data file can be found in the "examples folder":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/examples/. Just run "replay_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/examples/example_online_monitor/replay_data.py.
+
+To use the online monitor for any scan, just start the script "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/online_monitor.py in the "host/pybar/":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/ folder. For example open a console, goto the "host/pybar/":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/ folder and type
+
+<pre> python online_monitor.py </pre>
+
+The online monitor window look like this:
+!{width:800px}online_monitor.jpg!
+
+To tell pyBAR to send the data to the online monitor just add this line to the _default_run_conf
+
+@'send_data': 'tcp://127.0.0.1:5678'@
+
+This is the standard address to send the data to ("localhost":http://en.wikipedia.org/wiki/Localhost with port 5678). You can of course change this adress to your needs and even send the data via TCP to another PC.
+
 h2. Data Analysis
 
 If the histograms mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/host/pybar/scans or no fitting method in "analysis.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analysis.py that does what you want (like "analyze_source_scan_tdc_data":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/scans/analyze_source_scan_tdc_data.py or "def analyze_hits_per_scan_parameter":https://github.com/SiLab-Bonn/pyBAR/blob/master/host/pybar/analysis/analysis.py#L542) well... than you have to do your analysis on your own. The following sections explain the analysis details.
