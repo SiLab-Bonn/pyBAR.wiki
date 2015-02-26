@@ -216,8 +216,9 @@ To use the online monitor for any scan, just start the script "online_monitor.py
 
 The online monitor window look like this:
 !{width:800px}online_monitor.jpg!
+With the right mouse button pressed you can zoom the histograms. The top, right number is the integration time in read-outs for the hit histograms. Zero means infinite integration time. 1 is a refresh for every readout and thus a real time plot.
 
-To tell pyBAR to send the data to the online monitor just add this line to the _default_run_conf
+To tell pyBAR to send the data of a scan to the online monitor just add this line to the _default_run_conf in the scan script.
 
 @'send_data': 'tcp://127.0.0.1:5678'@
 
