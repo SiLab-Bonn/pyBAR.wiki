@@ -42,11 +42,9 @@ More datails are given "here":http://docs.continuum.io/anaconda/ide_integration.
 # *Installing Required Packages*
 ## Installing needed Python packages using Minoconda
 Open a console and type
-<pre>
-conda update conda
+<pre>conda update conda
 conda install numpy cython pytables scipy matplotlib pandas
-pip install progressbar-latest
-</pre>
+pip install progressbar-latest</pre>
 ## Installing libusb, PyUsb and then pySiLibUsb
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
 *Linux*: If you run a Linux based operating system, a udev rule has to be provided to give the user access to the USB device (USBpix / MultiIO board). An example udev rule can be downloaded "here":https://silab-redmine.physik.uni-bonn.de/attachments/download/672/siusb.rules.
