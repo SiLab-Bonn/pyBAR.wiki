@@ -12,8 +12,8 @@ Linux: Install gcc via package manager.
 Windows: Install "Microsoft Visual C++ Compiler for Python 2.7":http://aka.ms/vcpython27
 OS X: Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store and install Xcode Command Line Tools by running: <pre>xcode-select --install</pre>
 
-# *Installing Eclipse with PyDev and GIT Plug-in EGit*
-Eclipse is a state of the art Integrated Development Environment (IDE) for almost every important software programming language (JAVA, C++, Python, Fortran, Ruby, Mathematica). It has a plug in system to extend the development environment. PyDev is the Python IDE plugin for Eclipse and EGit a plugin to connect to a GIT repository.
+# *Installing Eclipse with PyDev*
+Eclipse is a state of the art Integrated Development Environment (IDE) for almost every important software programming language (JAVA, C++, Python, Fortran, Ruby, Mathematica). It has a plug in system to extend the development environment. PyDev is the Python IDE plugin for Eclipse.
 ## Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. Windows: It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and Oracle JRE 64-bit does not provide automatic updates. This puts the PC at risk of viruses.
 ## Download the Eclipse Standard Version from "here":www.eclipse.org/downloads. Eclipse does not have to be installed, you can just extract the compressed file to a folder of your choise and start Eclipse by double clicking on the Eclipse executable.
 ## Eclipse asks for a workspace path where the projects will be located on your harddrive. Standard settings are sufficient.
@@ -28,11 +28,6 @@ Linux: PyDev 3 is out and it needs Java 7, otherwise it will not show up in Ecli
 &nbsp;
 !{width:300px}Perspective.jpg!
 &nbsp;
-## Install the GIT connector plugin EGit. Goto _Help -> Install New Software_ . Press add an fill the form:
-&nbsp;
-!{width:400px}EGit.PNG!
-&nbsp;
-Select Eclipse Git Team Provider and JGit, install the packages and restart.
 ## Goto _Window -> Preferences -> PyDev -> Interpreters-> Python Interpreter_ and press new.
 &nbsp;
 !{width:600px}AnacondaSetup1.jpg!
