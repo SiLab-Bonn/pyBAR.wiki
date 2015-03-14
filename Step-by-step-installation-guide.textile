@@ -3,8 +3,9 @@ h1. Step-by-step Installation Guide
 The following step-by-step installation guide explains in more details how you can setup pyBAR under Windows, Linux or OS X operating system. In case of troubles, don't hesitate to ask questions on the "pyBAR mailing list":mailto:pybar-devel@cern.ch?subject=bug%20report%20%2F%20feature%20request (subscription required) or file a bug report/feature request "here":https://silab-redmine.physik.uni-bonn.de/projects/pybar/issues/new.
 
 # *Installing Miniconda Python*
-Miniconda Python is a Python distribution providing a simple to use package manager to install lots of Python packages for for data analysis, plotting and I/O. These packages are heavily used in pyBAR.
-Download and install Miniconda by following this link: "Continuum Anaconda":http://conda.pydata.org/miniconda.html. *Note:* Select the Python version according to your operating system architecture (e.g. 64-bit Python on 64-bit operating system)
+Miniconda Python is a Python distribution providing a simple to use package manager to install lots of Python packages for data analysis, plotting and I/O. These packages are heavily used in pyBAR.
+Download and install Miniconda by following this link: "Continuum Anaconda":http://conda.pydata.org/miniconda.html. 
+*Note:* Select the Python version according to your operating system architecture (e.g. 64-bit Python on 64-bit operating system)
 &nbsp;
 # *Installing C++ Compiler*
 Linux: Install gcc via package manager.
