@@ -51,13 +51,13 @@ The procedure is:
 ### Clone the repository.
 Use Basil master branch when using pyBAR master branch:
 <pre> git clone https://github.com/SiLab-Bonn/basil </pre>Use Basil development branch when using pyBAR development branch:
-<pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
+<pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>or use Eclipse (see next section, "Cloning pyBAR")
 ### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
 <pre> python setup.py develop </pre>
 
 &nbsp;
 # *Cloning pyBAR*
-## Goto File->Import->Git and select Projects from Git
+## In Eclipse, goto File->Import->Git and select Projects from Git
 ## Click clone URI and type the pyBAR repository (_URI: https://github.com/SiLab-Bonn/pyBAR_)
 ## If you have a "GitHub":https://github.com account you can add the credentials here
 ## Click next, select all branches, click next and specify the directory where pyBAR will be cloned to
