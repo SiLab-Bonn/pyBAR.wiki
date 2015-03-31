@@ -33,7 +33,7 @@ Linux: PyDev 3 is out and it needs Java 7, otherwise it will not show up in Ecli
 !{width:600px}AnacondaSetup1.jpg!
 &nbsp;
 Select the Python executable in /home/<username>/anaconda/bin/ on *Linux* or c:\Anaconda\ on *Windows* (optionally use the Anaconda/env/<environment name>/ folder if you are using Anaconda environments) and press the OK button. Everything is set up automatically.
-More datails are given "here":http://docs.continuum.io/anaconda/ide_integration.html.
+More details are given "here":http://docs.continuum.io/anaconda/ide_integration.html.
 &nbsp;
 # *Installing Required Packages*
 ## Installing needed Python packages using Minoconda
