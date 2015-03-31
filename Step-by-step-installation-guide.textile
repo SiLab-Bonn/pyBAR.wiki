@@ -50,8 +50,7 @@ Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the ins
 The procedure is:
 ### Clone the repository.
 Use Basil master branch when using pyBAR master branch:
-<pre> git clone https://github.com/SiLab-Bonn/basil </pre>
-Use Basil development branch when using pyBAR development branch:
+<pre> git clone https://github.com/SiLab-Bonn/basil </pre>Use Basil development branch when using pyBAR development branch:
 <pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
 ### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
 <pre> python setup.py install </pre>
@@ -69,7 +68,7 @@ Use Basil development branch when using pyBAR development branch:
 ## Open a shell and run the following command from the pyBar/host folder: <pre> python setup.py develop </pre> This will compile and install pyBAR to the environment.
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
 &nbsp;
-# *Installing pyBAR data viewer ViTables and Plotting Plug-in*
+# *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
 "ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables, but this feature is *broken* right now.
 ## Setting up ViTables
 ### Download ViTables development branch (2.2a1): attachment:ViTables-develop_py27.zip (for Python 2.7) or attachment:ViTables-develop_py3.zip (for Python 3.x).
