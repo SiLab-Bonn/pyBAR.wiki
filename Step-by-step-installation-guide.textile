@@ -56,7 +56,7 @@ Use Basil master branch when using pyBAR master branch:
 <pre> python setup.py develop </pre>
 
 &nbsp;
-# *Installing pyBAR*
+# *Cloning pyBAR*
 ## Goto File->Import->Git and select Projects from Git
 ## Click clone URI and type the pyBAR repository (_URI: https://github.com/SiLab-Bonn/pyBAR_)
 ## If you have a "GitHub":https://github.com account you can add the credentials here
@@ -65,6 +65,7 @@ Use Basil master branch when using pyBAR master branch:
 ## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
+# *Compiling and installing pyBAR*
 ## Open a shell and run the following command from the pyBar/host folder: <pre> python setup.py develop </pre> This will compile and install pyBAR to the environment.
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
 &nbsp;
