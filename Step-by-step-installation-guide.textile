@@ -53,7 +53,7 @@ Use Basil master branch when using pyBAR master branch:
 <pre> git clone https://github.com/SiLab-Bonn/basil </pre>Use Basil development branch when using pyBAR development branch:
 <pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
 ### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
-<pre> python setup.py install </pre>
+<pre> python setup.py develop </pre>
 
 &nbsp;
 # *Installing pyBAR*
