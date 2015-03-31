@@ -48,9 +48,13 @@ The installation process is described in the "pySiLibUSB wiki":https://silab-red
 Basil is needed for accessing the hardware.
 Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the instructions.
 The procedure is:
-### Clone the repository (use Basil master branch when using pyBAR master branch, use Basil development branch when using pyBAR development branch)
+### Clone the repository.
+Use Basil master branch when using pyBAR master branch:
+<pre> git clone https://github.com/SiLab-Bonn/basil </pre>
+Use Basil development branch when using pyBAR development branch:
+<pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
 ### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
-<pre> git clone https://github.com/SiLab-Bonn/pyBAR </pre>
+<pre> python setup.py install </pre>
 
 &nbsp;
 # *Installing pyBAR*
