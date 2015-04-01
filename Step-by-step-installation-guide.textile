@@ -46,7 +46,7 @@ The installation process is described in the "pySiLibUSB wiki":https://silab-red
 *Linux*: If you run a Linux based operating system, a udev rule has to be provided to change device permission. Please read the pySiLibUSB wiki carefully.
 ## Installing Basil
 Basil is needed for accessing the hardware.
-~~ Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the instructions.  ~~
+<del> Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the instructions. </del>
 The procedure is:
 ### Clone the repository.
 Use Basil master branch when using pyBAR master branch:
