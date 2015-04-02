@@ -54,10 +54,6 @@ Use Basil master branch when using pyBAR master branch:
 <pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
 ### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
 <pre> python setup.py develop </pre>
-## Installing ZeroMQ (optional)
-ZeroMQ is needed for the Online Monitor.
-Open a console and type:
-<pre>conda install pyzmq</pre>
 
 &nbsp;
 # *Cloning pyBAR*
