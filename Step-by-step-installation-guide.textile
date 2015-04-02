@@ -39,7 +39,7 @@ More details are given "here":http://docs.continuum.io/anaconda/ide_integration.
 ## Installing needed Python packages using Minoconda
 Open a console and type:
 <pre>conda update conda
-conda install numpy cython pytables scipy matplotlib pandas pyserial bitarray
+conda install numpy cython pytables scipy matplotlib pandas pyserial bitarray nose pyzmq pyyaml
 pip install progressbar-latest pyvisa pyvisa-py</pre>
 ## Installing libusb, PyUsb and then pySiLibUsb
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
