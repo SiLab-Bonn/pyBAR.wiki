@@ -24,6 +24,10 @@ Content:
 * Noise 300 - 1000 e, depending on the tuning
 * Single pixel hit charge can be measured
 
+Use 2 open drain buffers to amplify the Hit-Bus signal and modify the MIO to translate the H/Z signal to H/L:
+&nbsp;
+!{width:200px}TDC_mod.JPG!
+&nbsp;
 Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_tdc_data.py.
 &nbsp;
 !{width:200px}Cadmium_TDC_spectrum.JPG!
