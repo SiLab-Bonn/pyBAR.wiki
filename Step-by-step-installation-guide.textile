@@ -64,9 +64,11 @@ use the method described below on how to clone a git repository with Eclipse.
 ## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
+
 p(((. *OR*
 p(((. use the method described above on how to clone a git repository with git software.
-# *Compiling and installing pyBAR*
+
+#_ *Compiling and installing pyBAR*
 ## Open the shell and change to the pyBAR git directory where the pyBAR was cloned to. Inside the folder (host folder in older pyBAR versions), where the setup.py file is located, run:
 <pre> python setup.py develop </pre>This will compile and add pyBAR to the Python environment.
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
