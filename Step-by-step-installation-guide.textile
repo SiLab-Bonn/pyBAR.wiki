@@ -45,7 +45,7 @@ pip install progressbar-latest pyvisa pyvisa-py</pre>
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
 *Linux*: If you run a Linux based operating system, a udev rule has to be provided to change device permission. Please read the pySiLibUSB wiki carefully.
 ## Installing Basil
-Basil is needed for accessing the hardware.
+Basil is required for pyBAR and is used to access the test setup hardware.
 <del> Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the instructions. </del>
 The procedure is:
 ### Clone the repository.
