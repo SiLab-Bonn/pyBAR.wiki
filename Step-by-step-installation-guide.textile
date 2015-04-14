@@ -53,7 +53,6 @@ Use Basil master branch when using pyBAR master branch:
 use the method described below on how to clone a git repository with Eclipse.
 ### Open the shell and change to the Basil git directory where the Basil was cloned to. Inside the host folder, where the setup.py file is located, run:
 <pre> python setup.py develop </pre>This will add Basil to the Python environment.
-
 &nbsp;
 # *Cloning pyBAR*
 ## In Eclipse, goto File->Import->Git and select Projects from Git
