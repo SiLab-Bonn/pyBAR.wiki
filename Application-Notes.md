@@ -19,3 +19,5 @@ A prim list ([prim_list_tdc_sn.py](https://github.com/SiLab-Bonn/pyBAR/wiki/) is
 &nbsp;
 !{width:600px}event_error_hist.png!
 &nbsp;
+
+![event_error_hist.png](dfg)
