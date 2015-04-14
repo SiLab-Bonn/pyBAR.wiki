@@ -49,9 +49,9 @@ The procedure is:
 ### Clone the repository.
 Use Basil master branch when using pyBAR master branch:
 <pre> git clone https://github.com/SiLab-Bonn/basil </pre>Use Basil development branch when using pyBAR development branch:
-<pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>
-### Open the shell and change to the Basil directory where the setup.py file is placed (host folder) and run:
-<pre> python setup.py develop </pre>
+<pre> git clone -b development https://github.com/SiLab-Bonn/basil </pre>OR use the method described below on how to clone a git repository with Eclipse.
+### Open the shell and change to the Basil git directory where the Basil was cloned to. Inside the host folder, where the setup.py file is located, run:
+<pre> python setup.py develop </pre>This will add Basil to the Python environment.
 
 &nbsp;
 # *Cloning pyBAR*
@@ -63,8 +63,10 @@ Use Basil master branch when using pyBAR master branch:
 ## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
+OR use the method described above on how to clone a git repository with git software.
 # *Compiling and installing pyBAR*
-## Open a shell and run the following command from the pyBar/host folder: <pre> python setup.py develop </pre> This will compile and install pyBAR to the environment.
+## Open the shell and change to the pyBAR git directory where the pyBAR was cloned to. Inside the folder (host folder in older pyBAR versions), where the setup.py file is located, run:
+<pre> python setup.py develop </pre>This will compile and add pyBAR to the Python environment.
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
 &nbsp;
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
