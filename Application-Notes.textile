@@ -3,10 +3,22 @@ h1. Application notes
 Special features and applications using pyBAR are listed here. The corresponding code is in the [example folder](https://github.com/SiLab-Bonn/pyBAR/tree/development/examples).
 
 h2. Charge reconstruction: Threshold-Method
-t.b.d
+Content:
+* Shows a charge reconstruction method to get single pixel charge spectra
+* Shifts the threshold while measuring the particle rate to record the integrated charge spectrum
+* Noise < 200 e
+* statistical method, no single hit charge
+* "Paper":http://dx.doi.org/10.1016/j.nima.2015.03.067
+
+Use 
+&nbsp;
+!{width:400px}Cadmium_TM_spectrum.JPG!
+&nbsp;
 
 h2. Charge reconstruction: TDC-Method
-t.b.d
+&nbsp;
+!{width:400px}Cadmium_TOT_spectrum.JPG!
+&nbsp;
 
 h2. Primlist: Measure Signal-to-Noise for the TOT-Signal using the TDC-Method
 Content:
@@ -15,7 +27,6 @@ Content:
 * Results are analyzed and plotted within the same script
 
 A prim list ([prim_list_tdc_sn.py](https://github.com/SiLab-Bonn/pyBAR/wiki/) is used to change the parameters that change the signal-to-noise of the TOT-Signal: discriminator bias, feedback current and threshold (DisVbn, PrmpVbpf, Vthin_AF). One can see that low threshold / low feedback / high discriminator bias tunings give a better S/N.
-
 &nbsp;
 !{width:400px}TOT_SN.JPG!
 &nbsp;
