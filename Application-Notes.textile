@@ -8,16 +8,23 @@ Content:
 * Shifts the threshold while measuring the particle rate to record the integrated charge spectrum
 * Noise < 200 e
 * statistical method, no single hit charge
-* "Paper":http://dx.doi.org/10.1016/j.nima.2015.03.067
+* "Published method":http://dx.doi.org/10.1016/j.nima.2015.03.067
 
-Use 
+Use "calibrate_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_threshold.py to create a threshold calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger_gdac.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger_gdac.py. For the analysis of the data use "analyze_source_scan_gdac_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_gdac_data.py.
 &nbsp;
-!{width:400px}Cadmium_TM_spectrum.JPG!
+!{width:300px}Cadmium_TM_spectrum.JPG!
 &nbsp;
 
 h2. Charge reconstruction: TDC-Method
+Content:
+* Shows a charge reconstruction method to get single pixel charge spectra
+* Uses an FPGA TDC to digitize the TOT-Signal with a 640 MHz clock
+* Noise 300 - 1000 e, depending on the tuning
+* single pixel hit charge can be measured
+
+Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_tdc_data.py.
 &nbsp;
-!{width:400px}Cadmium_TOT_spectrum.JPG!
+!{width:300px}Cadmium_TOT_spectrum.JPG!
 &nbsp;
 
 h2. Primlist: Measure Signal-to-Noise for the TOT-Signal using the TDC-Method
