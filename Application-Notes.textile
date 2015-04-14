@@ -3,6 +3,7 @@ h1. Application notes
 Special features and applications using pyBAR are listed here. The corresponding code is in the [example folder](https://github.com/SiLab-Bonn/pyBAR/tree/development/examples).
 
 h2. Charge reconstruction: Threshold-Method
+
 Content:
 * Shows a charge reconstruction method to get single pixel charge spectra
 * Shifts the threshold while measuring the particle rate to record the integrated charge spectrum
@@ -12,10 +13,11 @@ Content:
 
 Use "calibrate_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_threshold.py to create a threshold calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger_gdac.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger_gdac.py. For the analysis of the data use "analyze_source_scan_gdac_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_gdac_data.py.
 &nbsp;
-!{width:300px}Cadmium_TM_spectrum.JPG!
+!{width:250px}Cadmium_TM_spectrum.JPG!
 &nbsp;
 
 h2. Charge reconstruction: TDC-Method
+
 Content:
 * Shows a charge reconstruction method to get single pixel charge spectra
 * Uses an FPGA TDC to digitize the TOT-Signal with a 640 MHz clock
@@ -24,7 +26,7 @@ Content:
 
 Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_tdc_data.py.
 &nbsp;
-!{width:300px}Cadmium_TOT_spectrum.JPG!
+!{width:250px}Cadmium_TOT_spectrum.JPG!
 &nbsp;
 
 h2. Primlist: Measure Signal-to-Noise for the TOT-Signal using the TDC-Method
