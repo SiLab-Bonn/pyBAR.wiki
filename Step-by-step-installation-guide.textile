@@ -63,7 +63,7 @@ use the method described below on how to clone a git repository with Eclipse.
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
 
-p((((. *OR*
+&nbsp;&nbsp;&nbsp; *OR*
 use the method described above on how to clone a git repository with git software.
 
 #_ *Compiling and installing pyBAR*
