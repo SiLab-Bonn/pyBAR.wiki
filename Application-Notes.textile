@@ -1,0 +1,42 @@
+h1. Application notes
+
+Special features and applications using pyBAR are listed here. Corresponding code is e.g in the "example folder":https://github.com/SiLab-Bonn/pyBAR/tree/development/examples or the links are mentioned.
+
+h2. Charge reconstruction: Threshold-Method
+
+Content:
+* Charge reconstruction method to get single pixel charge spectra
+* Shift the threshold while measuring the particle rate to record the integrated charge spectrum
+* Noise < 200 e
+* Statistical method, no single hit charge
+* "Published method":http://dx.doi.org/10.1016/j.nima.2015.03.067
+
+Use "calibrate_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_threshold.py to create a threshold calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger_gdac.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger_gdac.py. For the analysis of the data use "analyze_source_scan_gdac_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_gdac_data.py.
+&nbsp;
+!{width:200px}Cadmium_TM_spectrum.JPG!
+&nbsp;
+
+h2. Charge reconstruction: TDC-Method
+
+Content:
+* Charge reconstruction method to get single pixel charge spectra
+* Use the FPGA TDC to digitize the TOT-Signal with a 640 MHz clock
+* Noise 300 - 1000 e, depending on the tuning
+* Single pixel hit charge can be measured
+
+Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_tdc_data.py.
+&nbsp;
+!{width:200px}Cadmium_TDC_spectrum.JPG!
+&nbsp;
+
+h2. Primlist: Measure Signal-to-Noise for the TOT-Signal using the TDC-Method
+
+Content:
+* Shows how to use write a prim list
+* Chip parameters are changed within a loop
+* Results are analyzed and plotted within the same script
+
+A prim list "prim_list_tdc_sn.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/examples/example_run_manager/prim_list_tdc_sn.py is used to change the parameters that change the signal-to-noise of the TOT-Signal: discriminator bias, feedback current and threshold (DisVbn, PrmpVbpf, Vthin_AF). One can see that low threshold / low feedback / high discriminator bias tunings give a better S/N.
+&nbsp;
+!{width:400px}TOT_SN.JPG!
+&nbsp;

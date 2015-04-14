@@ -246,4 +246,4 @@ A in depth view what the three different classes (PyDataInterpreter, PyDataHisto
 
 h2. Scans
 
-TBD
+This section still needs to be written. For some special applications you might find our "Application notes":https://github.com/SiLab-Bonn/pyBAR/wiki/Application-Notes usefull.
