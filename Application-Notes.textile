@@ -1,4 +1,4 @@
-# Application notes
+* Application notes
 
 Special features and applications using pyBAR are listed here. The corresponding code can be found in the  [example folder](https://github.com/SiLab-Bonn/pyBAR/tree/development/examples).
 
