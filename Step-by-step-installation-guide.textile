@@ -10,7 +10,7 @@ Download and install Miniconda by following this link: "Continuum Miniconda":htt
 # *Installing C++ Compiler*
 *Linux:* Install gcc via package manager.
 *Windows:* Install "Microsoft Visual C++ Compiler for Python 2.7":http://aka.ms/vcpython27
-*OS X:* Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store and install Xcode Command Line Tools by running: <pre>xcode-select &#8210;&#8210;install</pre>
+*OS X:* Install "Xcode":https://itunes.apple.com/us/app/xcode/id497799835 from App Store and install Xcode Command Line Tools by running: <pre>xcode-select &#45;&#45;install</pre>
 # *Installing Eclipse with PyDev*
 Eclipse is a state of the art Integrated Development Environment (IDE) for almost every important software programming language (JAVA, C++, Python, Fortran, Ruby, Mathematica). It has a plug in system to extend the development environment. PyDev is the Python IDE plugin for Eclipse.
 ## Eclipse needs a Java runtime environmet (JRE) and will not start if this is not installed. *Windows:* It is recommend to use the Eclipse 32-bit version, even on a 64-bit machine. Since Eclipse 64-bit needs JRE 64-bit and Oracle JRE 64-bit does not provide automatic updates. This puts the PC at risk of viruses.
@@ -22,7 +22,7 @@ Eclipse is a state of the art Integrated Development Environment (IDE) for almos
 !{width:400px}PyDev.jpg!
 &nbsp;
 Select PyDev and install (accept license agreement and trust the certificate).
-*Linux:* PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu activate it with <pre>sudo update-alternatives &#8210;&#8210;config java</pre>
+*Linux:* PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu activate it with <pre>sudo update-alternatives &#45;&#45;config java</pre>
 ## Add PyDev perspective to Eclipse and select it. The button is located in the upper rigth corner:
 &nbsp;
 !{width:300px}Perspective.jpg!
