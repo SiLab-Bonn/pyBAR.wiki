@@ -22,7 +22,7 @@ Eclipse is a state of the art Integrated Development Environment (IDE) for almos
 !{width:400px}PyDev.jpg!
 &nbsp;
 Select PyDev and install (accept license agreement and trust the certificate).
-*Linux:* PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu activate it with <pre>sudo update-alternatives --config java</pre>
+*Linux:* PyDev 3 is out and it needs Java 7, otherwise it will not show up in Eclipse without any error message. Please install java 7 and activate it. In Ubuntu activate it with <pre>sudo update-alternatives &#8208;&#8208;config java</pre>
 ## Add PyDev perspective to Eclipse and select it. The button is located in the upper rigth corner:
 &nbsp;
 !{width:300px}Perspective.jpg!
