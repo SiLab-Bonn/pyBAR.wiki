@@ -72,14 +72,16 @@ use the method described above on how to clone a git repository with git softwar
 Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be needed to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit.
 &nbsp;
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
-"ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables, but this feature is *broken* right now.
+"ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables.
 ## Setting up ViTables
-### Download ViTables development branch (2.2a1): attachment:ViTables-develop_py27.zip (for Python 2.7) or attachment:ViTables-develop_py3.zip (for Python 3.x).
+### Install prequisite sphinx, other wise installation will fail
+<pre> pip install sphinx </pre>
+### Download ViTables "tag-2.1":https://github.com/uvemas/ViTables/archive/v2.1.zip.
 ### Extract the zip file.
-### To install ViTables run the following command in \ViTables-develop:
-<pre> python setup.py install </pre> The ViTables executable can be found in the Scripts subfolder of Anaconda (e.g. c:\Anaconda\Scripts\vitables.exe in Windows).
+### To install ViTables run the following command in the extracted ViTables-2.1 folder:
+<pre> python setup.py install </pre> The ViTables start script can be found in the Scripts subfolder of Anaconda (e.g. c:\Anaconda\Scripts\vitables in Windows).
 &nbsp;
-## Setting up the pyBAR Plotting Plug-in *(optional)*
+## Setting up the pyBAR Plotting Plug-in
 ### Open ViTables and go to _Settings_->_Preferences_->_Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
 !{width:400px}ViTables1.jpg!
