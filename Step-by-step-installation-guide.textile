@@ -30,7 +30,7 @@ Select PyDev and install (accept license agreement and trust the certificate).
 &nbsp;
 !{width:600px}AnacondaSetup1.jpg!
 &nbsp;
-Select the Python executable in /home/<username>/anaconda/bin/ on *Linux* or c:\Anaconda\ on *Windows* (optionally use the Anaconda/env/<environment name>/ folder if you are using Anaconda environments) and press the OK button. Everything is set up automatically.
+Select the Python executable in /home/<username>/miniconda/bin/ on *Linux* or c:\Miniconda\ on *Windows* (optionally use the Miniconda/env/<environment name>/ folder if you are using Miniconda environments) and press the OK button. Everything is set up automatically.
 More details are given "here":http://docs.continuum.io/anaconda/ide_integration.html.
 &nbsp;
 # *Installing Required Packages*
