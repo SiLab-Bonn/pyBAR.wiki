@@ -81,7 +81,7 @@ Windows: If the compilation fails use the Visual Studio Command promt to run the
 ### Download ViTables "tag-2.1":https://github.com/uvemas/ViTables/archive/v2.1.zip.
 ### Extract the zip file.
 ### To install ViTables run the following command in the extracted ViTables-2.1 folder:
-<pre> python setup.py install </pre> The ViTables start script can be found in the Scripts subfolder of Anaconda (e.g. c:\Anaconda\Scripts\vitables in Windows).
+<pre> python setup.py install </pre> The ViTables start script can be found in the Scripts subfolder of Miniconda (e.g. c:\Miniconda\Scripts\vitables in Windows).
 &nbsp;
 ## Setting up the pyBAR Plotting Plug-in
 ### Open ViTables and go to _Settings_->_Preferences_->_Plugins_ and add the pyBAR plugin folder via pressing New:
