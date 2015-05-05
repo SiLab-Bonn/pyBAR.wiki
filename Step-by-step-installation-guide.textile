@@ -83,7 +83,7 @@ Windows: If the compilation fails use the Visual Studio Command promt to run the
 ### If you want to assosiate the .h5 file type with the viewer do:
 #### *Windows*:
 ##### Create a text file _ViTables.cmd_ with the following content
-<pre> @echo off
+<pre>@echo off
 cls
 start pythonw.exe "C:\Miniconda\Scripts\vitables" %1 </pre>
 where _C:\Miniconda\_ is the installation directory of Miniconda.
