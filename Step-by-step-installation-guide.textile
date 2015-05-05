@@ -80,6 +80,14 @@ Windows: If the compilation fails use the Visual Studio Command promt to run the
 <pre> pip install sphinx </pre>
 ### Install the ViTables 2.1 tag:
 <pre> pip install https://github.com/uvemas/ViTables/archive/v2.1.zip </pre>
+### If you want to assosiate the .h5 file type with the viewer do:
+#### *Windows*:
+##### Create a text file _ViTables.cmd_ with the following content
+<pre> @echo off
+cls
+start pythonw.exe "C:\Miniconda\Scripts\vitables" %1 </pre>
+where _C:\Miniconda\_ is the installation directory of Miniconda.
+##### Click on a .h5 file and and select in the open with dialog the ViTables.cmd file
 ## Setting up the pyBAR Plotting Plug-in
 ### Open ViTables and go to _Settings->Preferences->Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
