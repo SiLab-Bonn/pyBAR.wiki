@@ -71,7 +71,7 @@ use the method described above on how to clone a git repository with git softwar
 ## Open the shell and change to the pyBAR git directory where the pyBAR was cloned to. Inside the folder (host folder in older pyBAR versions), where the setup.py file is located, run:
 <pre> python setup.py develop </pre>This will compile and add pyBAR to the Python environment.
 Note: Compiler warnings are expected.
-Windows: If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be necessary to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit operating system.
+*Windows:* If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be necessary to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit operating system.
 &nbsp;
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
 "ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables.
