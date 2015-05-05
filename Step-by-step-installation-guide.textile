@@ -85,7 +85,7 @@ Note: Compiler warnings are expected.
 ##### Create a text file _ViTables.cmd_ with the following content
 <pre>@echo off
 cls
-start pythonw.exe "C:\Miniconda\Scripts\vitables" %1 </pre>
+start pythonw.exe C:\Miniconda\Scripts\vitables %1 </pre>
 where _C:\Miniconda\_ is the installation directory of Miniconda.
 ##### Click on a .h5 file and and select in the open with dialog the ViTables.cmd file
 ## Setting up the pyBAR Plotting Plug-in
