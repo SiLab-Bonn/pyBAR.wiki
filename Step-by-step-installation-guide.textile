@@ -78,13 +78,11 @@ Windows: If the compilation fails use the Visual Studio Command promt to run the
 ## Setting up ViTables
 ### Install prequisite sphinx, otherwise installation will fail
 <pre> pip install sphinx </pre>
-### Download ViTables "tag-2.1":https://github.com/uvemas/ViTables/archive/v2.1.zip.
-### Extract the zip file.
-### To install ViTables run the following command in the extracted ViTables-2.1 folder:
-<pre> python setup.py install </pre> The ViTables start script can be found in the Scripts subfolder of Miniconda (e.g. c:\Miniconda\Scripts\vitables in Windows).
+### Install the ViTables 2.1 tag:
+<pre> pip install https://github.com/uvemas/ViTables/archive/v2.1.zip </pre>
 &nbsp;
 ## Setting up the pyBAR Plotting Plug-in
-### Open ViTables and go to _Settings_->_Preferences_->_Plugins_ and add the pyBAR plugin folder via pressing New:
+### Open ViTables and go to _Settings->Preferences->Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
 !{width:400px}ViTables1.jpg!
 &nbsp;
