@@ -80,7 +80,6 @@ Windows: If the compilation fails use the Visual Studio Command promt to run the
 <pre> pip install sphinx </pre>
 ### Install the ViTables 2.1 tag:
 <pre> pip install https://github.com/uvemas/ViTables/archive/v2.1.zip </pre>
-&nbsp;
 ## Setting up the pyBAR Plotting Plug-in
 ### Open ViTables and go to _Settings->Preferences->Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
