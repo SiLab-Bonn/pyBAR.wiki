@@ -28,7 +28,6 @@ h2. How-to: Running an Analog Scan
 The initial configuration.yaml from repository looks similar to this example:
 <pre>dut : "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml
 dut_configuration : "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml
-
 fe_configuration : 
 fe_flavor: fei4a # initial flavor
 module_id : module_test
@@ -36,7 +35,7 @@ module_id : module_test
 AnalogScan:
     scan_parameters : {'PlsrDAC': 280}
     enable_shift_masks : ["Enable", "C_Low", "C_High"]
-</pre>First, change _dut_ parameter according to your setup. "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml is compatible with the FEI4 Single Chip Adapter Card as well as Burn-in Card (4-chip). Enter "dut_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml if you are using the GPAC card.
+</pre>First, change _dut_ parameter and _dut_configuration_ according to your setup. "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml is compatible with the FEI4 Single Chip Adapter Card (default) and the Burn-in Card (4-chip adapter card). To change the adapter card, edit "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml. Change _dut_ to "dut_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml and _dut_configuration_ to "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac.yaml if you are using the GPAC card.
 Second, change the _fe_flavor_ parameter according to the FEI4 flavor you are using (fei4a or fei4b). The initial configuration file will be initialized based on that parameter.
 Third, change _fe_configuration_. If left blank, the configuration from the last run with status _FINISHED_ will be used. Use a number to use the configuration file from the run with the given run number. Or enter a specific path to a configuration file (use quotes).
 Fourth, change the _module_id_ parameter to identify your module. A subfolder with the given name will be created inside the folder where the configuration.yaml is located.
