@@ -41,7 +41,8 @@ Second, change the _fe_flavor_ parameter according to the FEI4 flavor you are us
 Third, change _fe_configuration_. If left blank, the configuration from the last run with status _FINISHED_ will be used. Use a number to use the configuration file from the run with the given run number. Or enter a specific path to a configuration file (use quotes).
 Fourth, change the _module_id_ parameter to identify your module. A subfolder with the given name will be created inside the folder where the configuration.yaml is located.
 
-Additional information is given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml from the repository.
+
+Additional help is given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml from the repository.
 
 It is highly recommended to install a good python editor to edit and to run scripts (e.g. "PyDev":http://pydev.org/ for "Eclipse":http://www.eclipse.org). Nevertheless you can simply run the Analog scan by double clicking on "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py or by typing <pre> python scan_analog.py </pre>into the console.
 
