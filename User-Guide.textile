@@ -29,21 +29,32 @@ Configuration files are generated during the first run. They are placed inside t
 The FE-I4 configuration is splitted up into several files. The configs subfolder contains the main configuration files. They contain the global configuration, chip parameters, calibration parameters and the paths to the pixel configurations.
 The masks subfolder contains all masks (C_high, C_low, Enable, DigInj, Imon). The column number is given on top and the row number on the left:
 
-.*###*  *1*     *6*     *11*    *16*     *21*    *26*    *31*   *36*     *41*    *46*    *51*    *56*    *61*    *66*     *71*    *76*
-  *1*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
-  *2*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
-  *3*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
-  *4*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
+<pre>
+<code>
+###  1     6     11    16     21    26     31    36     41    46     51    56     61    66     71    76
+  1  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
+  2  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
+  3  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
+  4  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
+
+  ...
+</code>
+</pre>
 
 The TDAC and FDAC settings are placed in the tdacs and fdacs subfolder, respectively. To make the content fit on a computer screen, one line represents only the half of a FE column. The indices on the left represents the row number and _a_ stands for columns 1-40 and _b_ for columns 41-80:
 
-.*###*    *1*  *2*  *3*  *4*  *5*  *6*  *7*  *8*  *9* *10*   *11* *12* *13* *14* *15* *16* *17* *18* *19* *20*   *21* *22* *23* *24* *25* *26* *27* *28* *29* *30*   *31* *32* *33* *34* *35* *36* *37* *38* *39* *40*
-.*###*   *41* *42* *43* *44* *45* *46* *47* *48* *49* *50*   *51* *52* *53* *54* *55* *56* *57* *58* *59* *60*   *61* *62* *63* *64* *65* *66* *67* *68* *69* *70*   *71* *72* *73* *74* *75* *76* *77* *78* *79* *80*
-  *1a*  15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15
-  *1b*  15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15
-  *2a*  15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15
-  *2b*  15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15
-  *3a*  15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15   15 15 15 15 15 15 15 15 15 15
+<pre>
+<code>
+###    1  2  3  4  5  6  7  8  9 10   11 12 13 14 15 16 17 18 19 20   21 22 23 24 25 26 27 28 29 30   31 32 33 34 35 36 37 38 39 40
+###   41 42 43 44 45 46 47 48 49 50   51 52 53 54 55 56 57 58 59 60   61 62 63 64 65 66 67 68 69 70   71 72 73 74 75 76 77 78 79 80
+  1a   8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8
+  1b   8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8
+  2a   8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8
+  2b   8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8
+
+  ...
+</code>
+</pre>
 
 Once, the data output path is filled with first data, the configuration for the FE-I4 can be specified. There are different methods how to do it which involve changing the _fe_configuration_ parameter in the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
 * Leave it blank. The configuration with the highest run number and run staus *FINISHED* will be taken from the data output folder.
