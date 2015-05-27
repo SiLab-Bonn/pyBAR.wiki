@@ -1,6 +1,6 @@
 h1. Application notes
 
-Special features and applications using pyBAR are listed here. Corresponding code is e.g in the "example folder":https://github.com/SiLab-Bonn/pyBAR/tree/development/examples or the links are mentioned.
+Special features and applications using pyBAR are listed here. Corresponding code is e.g in the "example folder":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples or the links are mentioned.
 
 h2. Charge reconstruction: Threshold-Method
 
