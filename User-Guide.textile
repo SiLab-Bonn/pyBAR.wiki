@@ -69,15 +69,17 @@ Note: the configuration files (.cfg) are created after the data analysis at the 
 
 h3. Data File
 
-The data files are HDF5 files (_*.h5_). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use this file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/tests/test_analysis.
+The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ designed to store and organize large amounts of numerical data. HDF5 is using nodes and leafs to organize the data. The "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like "BLOSC":http://www.blosc.org filter.
 
 One can distinguish between data files at two different stages:
-* the scan file containing the data collected during a scan (raw data, meta data, parameter data, configuration data)
-* the interpreted file containing interpreted/analyzed data (histograms, hits- and cluster tables)
+* the data output file containing the data generated during a run (raw data, meta data, parameter data, configuration data)
+* the interpreted data file containing interpreted/analyzed data (histograms, hit and cluster tables)
+
+The interpreted data is usually generated at the end of a run during the analyze step.
 
 h4. Scan File
 
-The scan file is created at the beginning of a scan and extended at every readout (~ every 0.05s). The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
+The data output file is created at the beginning of a scan and data is added at every readout. The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
 ## Raw data
 The raw data contains *all* FE words + FPGA trigger words + FPGA TDC words in an one dimensional array.
 &nbsp;
