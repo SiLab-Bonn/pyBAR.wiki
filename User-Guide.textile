@@ -285,11 +285,8 @@ To enable the online monitor, just add this line to the _default_run_conf in the
 This will enable the online monitor just for this run script. To enable the online monitor for all run scripts, add these lines to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
 
 <pre>
-<code>
-run_conf:
-    send_data : 'tcp://127.0.0.1:5678'
-</code>
-</pre>
+<code>run_conf:
+    send_data : 'tcp://127.0.0.1:5678'</code></pre>
 
 This is the standard address to send the data to ("localhost":http://en.wikipedia.org/wiki/Localhost with port 5678). Change this address according to your needs. The data can be sent even to another PC.
 
