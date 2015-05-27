@@ -1,6 +1,6 @@
 h1. User Guide
 
-This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow.
+This guide provides more information on how to use pyBAR.
 
 h2. PyBAR Structure
 
@@ -275,7 +275,8 @@ Execute the "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/
 
 A window will open:
 !{width:800px}online_monitor.jpg!
-Keep the right mouse button pressed to zoom in and out. You can switch between the plots by pressing on the blue tabs and reorder the windows. The top right number is adjusting the integration time which is given in number of readout cycles. 0 means infinite integration time. 1 means a redraw for every readout, 2 a for every other readout, ...
+Keep the right mouse button pressed to zoom in and out. You can switch between the plots by pressing on the blue tabs. Reorder the window by dragging the tabs.
+The top right number is adjusting the integration time which is given in numbers of readout cycles. 0 means infinite integration time, 1 means a redraw for every readout, 2 a redraw for every other readout, ...
 
 To enable the online monitor, just add this line to the _default_run_conf in the run script:
 
