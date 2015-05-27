@@ -4,7 +4,7 @@ This guide is written to help new users of pyBAR. The focus is put on the data s
 
 h2. Data structures
 
-PyBAR uses three different file formats. The configuration files are stored in human readable text files similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126. The FPGA code is stored in a binary file and the arising data from scans and analysis are stored in compressed "HDF5":http://www.hdfgroup.org/HDF5/ files via the "PyTables":http://www.pytables.org/moin package.
+PyBAR uses three different file formats. The configuration files are stored in human readable text files similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126. The FPGA code is stored in a binary file and the arising data from scans and analysis is compressed and stored in "HDF5":http://www.hdfgroup.org/HDF5/ files (using "PyTables":http://www.pytables.org/moin).
 
 h3. FPGA files
 
