@@ -1,20 +1,29 @@
-h1. User guide
+h1. User Guide
 
-This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow. There are no explanations how the Front-End or the scans work (yet).
+This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow.
 
-h2. Data structures
+h2. Data Structure
 
 PyBAR uses three different file formats. The configuration files are stored in human readable text files similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126. The FPGA code is stored in a binary file and the arising data from scans and analysis is compressed and stored in "HDF5":http://www.hdfgroup.org/HDF5/ files (using "PyTables":http://www.pytables.org/moin).
 
-h3. FPGA files
+h3. FPGA Files
 
 There are two binary FPGA files for different adapter cards. One with single chip card / burn in card support
 * "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit) supporting Single Chip Card / Burn-in Card (Quad Module Adapter Card)
 * "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit for GPAC support
 
-h3. Configuration files
+h3. pyBAR Configuration Files
 
-The standard config files are located in the "/pybar/fei4/configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/config/fei4/configs subfolder and the configuration for each module and run is in  _/pybar/module_id_, where _module_id_ is the module identifier you set in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml. The Front-End configuration is splitted into several files. The "configs":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/config/fei4/configs folder contains the global configuration text file. Chip parameters, global FE settings, calibration parameters and the path to the pixel register settings are stored here. For example, see the "standard FE-I4A config":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs/std_cfg_fei4a.cfg file. The pixel register settings are stored in different subfolders. The "mask":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/config/fei4/masks subfolder contains all mask settings, like the "enabled pixel mask":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/masks/enable_std_cfg_fei4a.dat. The column number is given on top and the row number on the left:
+TODO
+
+The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml can be extended to also include run configuration for each type of run (e.g. Analog Scan, Digital Scan, ...) and run configuration for all runs.
+The data output folder (will be created on first run) contains raw data generated during a run, and analyzed data, PDF output files, and the configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
+
+Additional help is given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml from the repository.
+
+h3. FE-I4 Configuration Files
+
+The standard config files are located in the "/pybar/fei4/configs":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs subfolder and the configuration for each module and run is in  _/pybar/module_id_, where _module_id_ is the module identifier you set in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml. The Front-End configuration is splitted into several files. The "configs":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs folder contains the global configuration text file. Chip parameters, global FE settings, calibration parameters and the path to the pixel register settings are stored here. For example, see the "standard FE-I4A config":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs/std_cfg_fei4a.cfg file. The pixel register settings are stored in different subfolders. The "mask":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/masks subfolder contains all mask settings, like the "enabled pixel mask":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/masks/enable_std_cfg_fei4a.dat. The column number is given on top and the row number on the left:
 
 .*###*  *1*     *6*     *11*    *16*     *21*    *26*    *31*   *36*     *41*    *46*    *51*    *56*    *61*    *66*     *71*    *76*
   *1*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
@@ -22,7 +31,7 @@ The standard config files are located in the "/pybar/fei4/configs":https://githu
   *3*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
   *4*  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
 
-The TDAC and FDAC settings are in different subfolders ("tdacs":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/config/fei4/tdacs / "fdacs":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/config/fei4/fdacs). To make the config file visualization fit a computer screen, one line represents only one half of the FE. The left legend indicates the row with a number and the column with a letter. _A_ are columns 1-40 and _b_ columns 41-80.
+The TDAC and FDAC settings are in different subfolders ("tdacs":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/tdacs / "fdacs":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/fdacs). To make the config file visualization fit a computer screen, one line represents only one half of the FE. The left legend indicates the row with a number and the column with a letter. _A_ are columns 1-40 and _b_ columns 41-80.
 
 .*###*    *1*  *2*  *3*  *4*  *5*  *6*  *7*  *8*  *9* *10*   *11* *12* *13* *14* *15* *16* *17* *18* *19* *20*   *21* *22* *23* *24* *25* *26* *27* *28* *29* *30*   *31* *32* *33* *34* *35* *36* *37* *38* *39* *40*
 .*###*   *41* *42* *43* *44* *45* *46* *47* *48* *49* *50*   *51* *52* *53* *54* *55* *56* *57* *58* *59* *60*   *61* *62* *63* *64* *65* *66* *67* *68* *69* *70*   *71* *72* *73* *74* *75* *76* *77* *78* *79* *80*
@@ -43,15 +52,15 @@ If you sepcify a folder with a global config text file this config is loaded (he
 One should define a module identifier, when working with a new FE. This can be done with
 <pre> module_id : SCC 99 </pre> A new folder is created with this module identifier and all scan data and configs will be stored there. In this example the folder _/pybar/scc_99_ will be created.
 
-h3. Data files
+h3. Data File
 
-The data files are HDF5 files (_*.h5_). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use this file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/tests/test_analysis.
+The data files are HDF5 files (_*.h5_). "HDF5":http://www.hdfgroup.org/HDF5/ is a state of the art file format storing data organized in nodes and leafs. We use this file format via the "PyTables":http://www.pytables.org/moin package allowing us to arange the data in tables and efficiently compress them with the "BLOSC":http://blosc.pytables.org/trac filter. Example data files can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/tests/test_analysis.
 
 One can distinguish between data files at two different stages:
 * the scan file containing the data collected during a scan (raw data, meta data, parameter data, configuration data)
 * the interpreted file containing interpreted/analyzed data (histograms, hits- and cluster tables)
 
-h4. Scan file
+h4. Scan File
 
 The scan file is created at the beginning of a scan and extended at every readout (~ every 0.05s). The file contains four different nodes: the FE-I4 _raw data_, the _meta data_, the _configuration_, and the _scan parameter_ data (optional). 
 ## Raw data
@@ -77,7 +86,7 @@ This includes the Front-End configration, the specific run configuration etc.
 ## Parameter Data
 In the parameter table the parameters that is changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter settings is added to the table. One column is reserved for one parameter.
 
-h4. Interpreted data file
+h4. Interpreted Data File
 
 The raw data is interpreted, analysed and plotted with the "raw data converter class":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analyze_raw_data.py. The output HDF5 file can hold _hit data_, _cluster data_, _meta data_ and _histograms_ at different HDF5 notes.
 ## *Hit data*
@@ -170,7 +179,7 @@ The error codes are:
 &nbsp;
 Please check the FE manual for error code explanations.
 
-h4. Clustered data
+h4. Clustered Data
 
 Clustered data is usually stored as additional nodes in the analyzed data file or in a new file. The nodes are cluster hits, cluster or histograms.
 ## *Cluster hits*
@@ -220,22 +229,31 @@ The online monitor window look like this:
 !{width:800px}online_monitor.jpg!
 With the right mouse button pressed you can zoom the histograms. You can switch the data by pressing on the blue tabs and reorder the windows. No everything is mentioned here, just play with it! The top, right number in the interface is the integration time in read-outs for the hit histograms. Zero means infinite integration time. 1 is a refresh for every readout and thus a fast real time plot.
 
-To tell pyBAR to send the data of a scan to the online monitor just add this line to the _default_run_conf in the scan script.
+To enable the online monitor, just add this line to the _default_run_conf in the run script.
 
 @'send_data': 'tcp://127.0.0.1:5678'@
+
+This will enable the online monitor just for this run script. To enable the online monitor for all run scripts, add these lines to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
+
+<pre>
+<code>
+run_conf:
+    send_data : 'tcp://127.0.0.1:5678'
+</code>
+</pre>
 
 This is the standard address to send the data to ("localhost":http://en.wikipedia.org/wiki/Localhost with port 5678). You can of course change this adress to your needs and even send the data via TCP to another PC.
 
 h2. Data Analysis
 
-If the histograms mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans or no fitting method in "analysis.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py that does what you want (like "analyze_source_scan_tdc_data":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_source_scan_tdc_data.py or "def analyze_hits_per_scan_parameter":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py#L542) well... than you have to do your analysis on your own. The following sections explain the analysis details.
+If the histograms mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans or no fitting method in "analysis.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py that does what you want (like "analyze_source_scan_tdc_data":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_source_scan_tdc_data.py or "def analyze_hits_per_scan_parameter":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py#L542) well... than you have to do your analysis on your own. The following sections explain the analysis details.
 &nbsp;
 The pyBAR readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called "AnalyzeRawData":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analyze_raw_data.py. This class was written to hide the complexity of the conversion process. Additional helper function for the analysis are "analysis_utils":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis_utils.py. The compiled C++ code used in the background is intended to work and not to be changed on a frequent basis. To analyze the raw data is straight forward. An example script can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_example_conversion.py.
 
 *Warning* the following section is only for interested people and does not have to be understood to do a self written analysis:
 There are three objects in the AnalyzeRawData class for data analysis:
 *** PyDataInterpreter:
-The PyDataInterpreter takes the raw data words (see data structures --> Scan data file --> raw data) and interprets them. This includes hit and event finding as well as error checks on the raw data structure and the counting of service records. For more information on the FE-I4 data structure please take a look at the FE manual.
+The PyDataInterpreter takes the raw data words (see data structures -> Scan data file -> raw data) and interprets them. This includes hit and event finding as well as error checks on the raw data structure and the counting of service records. For more information on the FE-I4 data structure please take a look at the FE manual.
 *** PyDataHistograming:
 The PyDataHistograming takes the hit infos from the PyDataInterpreter and histograms them. It also provides a fast algorithm to deduce the threshold and the noise from the occupancy data without S-Curve fitting.
 *** PyDataClusterizer:
@@ -248,4 +266,55 @@ A in depth view what the three different classes (PyDataInterpreter, PyDataHisto
 
 h2. Scans
 
-This section still needs to be written. For some special applications you might find our "Application notes":https://github.com/SiLab-Bonn/pyBAR/wiki/Application-Notes usefull.
+* "Analog Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py
+  Scan that uses analog injections to generate hits.
+* "Digital Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_digital.py
+  Scan that uses digital injections to generate hits.
+* "External Trigger Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py
+  Source scan that uses external trigger. HitOR/TDC method for high precision charge measurements can be enabled.
+* "External Trigger Scan with GDAC":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger_gdac.py
+  Source scan that uses external trigger for triggering and sweeps the GDAC (global threshold). This scan is used for threshold method.
+* "External Trigger Stop Mode Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger_stop_mode.py
+  Source scan that uses external trigger for triggering and puts the FE-I4 into stop mode to read out up to 255 bunch crossings. Note that the trigger rate is limited.
+* "FE-I4 Self-Trigger Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_fei4_self_trigger.py
+  Source scan that uses FE-I4 HitOR/HitBus for self-triggering.
+* "Hit Delay and Timewalk Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_hit_delay.py
+  Pixel-by-pixel hit delay and timewalk scan.
+* "Init Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_init.py
+  Scan that configures the FE-I4 only.
+* "Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py
+  Threshold scan to measure the threshold and noise distribution.
+* "Fast Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold_fast.py
+  A faster version of the threshold scan.
+* "Register Test":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/test_register.py
+  A FE-I4 global and pixel register test. Also reads back FE-I4 serial number.
+* "TDC Test":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/test_tdc.py
+  Debugging and testing functionality of TDC (linearity of TDC counter and trigger distance counter).
+* "Pixel Feedback Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fdac.py
+  Tuning of the pixel feedback current (FDAC).
+* "Global Feedback Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_feedback.py
+  Tuning of the global feedback current (PrmpVbpf).
+* "Tune FE-I4":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py
+  Meta script that does the *full tuning* (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC).
+* "Global Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_gdac.py
+  Tuning of the global threshold (GDAC/VthinAlt_Fine).
+* "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py
+  Masking noisy/hot pixels.
+* "Stuck Pixel Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py
+  Masking stuck-high (e.g. preamp always high) pixels.
+* "Pixel Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_tdac.py
+  Tuning of the pixel threshold (TDAC).
+* "Threshold Baseline Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_threshold_baseline.py
+  Measuring pixel noise occupancy to tune to lowest possible threshold.
+
+h3. How-to: Setting up and Running an Analog Scan
+
+TODO
+
+h3. How-to: Setting up and Running an External Trigger Scan
+
+TODO
+
+h2. Advanced Scans and Analysis
+
+For some special applications you might find our "Application notes":https://github.com/SiLab-Bonn/pyBAR/wiki/Application-Notes useful.
