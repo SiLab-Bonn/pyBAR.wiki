@@ -2,14 +2,42 @@ h1. User Guide
 
 This guide is written to help new users of pyBAR. The focus is put on the data structures and the analysis flow.
 
-h2. Data Structure
+h2. PyBAR Structure
 
-PyBAR uses three different file formats. The configuration files are stored in human readable text files similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126. The FPGA code is stored in a binary file and the arising data from scans and analysis is compressed and stored in "HDF5":http://www.hdfgroup.org/HDF5/ files (using "PyTables":http://www.pytables.org/moin).
+PyBAR is built on top of "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
+the PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
+* examples: several examples on the usage
+* firmware: Xilinx project files for MIO, MIO3, MMC3 and SEABAS2
+* pybar: folder containing the host software
+* tests: several tests to test program code for errors
+
+The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contains the host software and binary files for programming the hardware:
+* analysis: analysis and plotting library (C++ and python code)
+* config: default FE-I4 configuration files (deprecated)
+* "daq":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/daq:
+** "fei4_raw_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/fei4_raw_data.py: storing FE-I4 raw data to data output file. Contains connector to online monitor.
+** "fei4_record.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/fei4_record.py: prints and decode FE-I4 raw data (for debugging)
+** "fifo_readout.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/fifo_readout.py: FIFO readout thread (using Basil)
+** "readout_utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/readout_utils.py: converting and selecting FE-I4 raw data (for debugging)
+* "fei4":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/fei4:
+** "fei4_defines_.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py: FE-I4 commands, and initial configuration parameters
+** "register.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register.py: generating FE-I4 commands
+** "register_utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register_utils.py: sending commands (using Basil) and helper functions
+* "utils":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/utils:
+** "utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/utils/utils.py: helper functions
+* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file
+* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml: Basil init configuration for MIO + Single Chip Adapter Card/Burn-in Card
+* "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml: Basil init configuration for MIO + GPAC
+* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil init file for MIO + Single Chip Adapter Card/Burn-in Card
+* "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml: Basil init file for MIO + GPAC
+* "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR with doing all the initialization and excution of configure(), scan(), analyze()
+* "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py: the online monitor
+* "run_manager.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/run_manager.py: basic run manager and abstract run script (very generic, not FE-I4 specific)
 
 h3. FPGA Files
 
 There are two binary FPGA files for different adapter cards. One with single chip card / burn in card support
-* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit) supporting Single Chip Card / Burn-in Card (Quad Module Adapter Card)
+* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit supporting Single Chip Card / Burn-in Card (Quad Module Adapter Card)
 * "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit for GPAC support
 
 h3. pyBAR Configuration Files
@@ -66,10 +94,11 @@ Once, the data output path is filled with first data, the configuration for the 
   @fe_configuration : ../42_scan_analog.h5@
 
 Note: the configuration files (.cfg) are created after the data analysis at the very end of a run. They contain modifications made to the FE-I4 configuration. In contrast, the data output files (.h5) contain the FE-I4 configuration at the very beginning of a run.
+Note2: the file format is similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126 configuration files.
 
 h3. Data File
 
-The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ designed to store and organize large amounts of numerical data. HDF5 is using nodes and leafs to organize the data. The "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like "BLOSC":http://www.blosc.org filter.
+The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ designed to store and organize large amounts of numerical data. HDF5 is using nodes and leafs to organize the data. "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like "BLOSC":http://www.blosc.org filter.
 
 One can distinguish between data files at two different stages:
 * the data output file containing the data generated during a run (raw data, meta data, parameter data, configuration data)
