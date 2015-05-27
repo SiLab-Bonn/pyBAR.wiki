@@ -104,8 +104,8 @@ h3. Data File
 The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ designed to store and organize large amounts of numerical data. HDF5 is using nodes and leafs to organize the data. "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like "BLOSC":http://www.blosc.org filter.
 
 One can distinguish between data files at two different stages:
-* the data output file containing the data generated during a run (raw data, meta data, parameter data, configuration data)
-* the interpreted data file containing interpreted/analyzed data (histograms, hit and cluster tables)
+* data output file containing the data generated during a run (raw data, meta data, parameter data, configuration data)
+* interpreted data file containing interpreted/analyzed data (histograms, hit and cluster tables)
 
 The interpreted data is usually generated at the end of a run during the analyze step.
 
@@ -267,18 +267,17 @@ Different histograms can be created on the fly while interpreting the data. Usua
 
 h2. Online Monitor
 
-PyBAR has a real time online monitor that can be used to show the data that is stored during a scan. This is very usefull to understand what is going on! The online monitor runs in a seperate process and does not influence the data taking. Thus it is save to have an instance of the online monitor always open. 
-A stand alone example that simulates the online monitor by replaying any raw data file can be found in the "examples folder":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples/. Just run "replay_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples/example_online_monitor/replay_data.py.
+PyBAR has a real time online monitor that displays the data which is stored during a scan. The online monitor runs in a seperate process and does not influence the data taking. The online monitor can be opened and closed at any time.
 
-To use the online monitor for any scan, just start the script "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py in the "pybar/":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/ folder. For example open a console, goto the "pybar/":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/ folder and type
+Execute the "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py script from the "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/ folder:
 
-<pre> python online_monitor.py </pre>
+@python online_monitor.py@
 
-The online monitor window look like this:
+A window will open:
 !{width:800px}online_monitor.jpg!
-With the right mouse button pressed you can zoom the histograms. You can switch the data by pressing on the blue tabs and reorder the windows. No everything is mentioned here, just play with it! The top, right number in the interface is the integration time in read-outs for the hit histograms. Zero means infinite integration time. 1 is a refresh for every readout and thus a fast real time plot.
+Keep the right mouse button pressed to zoom in and out. You can switch between the plots by pressing on the blue tabs and reorder the windows. The top right number is adjusting the integration time which is given in number of readout cycles. 0 means infinite integration time. 1 means a redraw for every readout, 2 a for every other readout, ...
 
-To enable the online monitor, just add this line to the _default_run_conf in the run script.
+To enable the online monitor, just add this line to the _default_run_conf in the run script:
 
 @'send_data': 'tcp://127.0.0.1:5678'@
 
@@ -288,7 +287,9 @@ This will enable the online monitor just for this run script. To enable the onli
 <code>run_conf:
     send_data : 'tcp://127.0.0.1:5678'</code></pre>
 
-This is the standard address to send the data to ("localhost":http://en.wikipedia.org/wiki/Localhost with port 5678). Change this address according to your needs. The data can be sent even to another PC.
+The standard address is "localhost":http://en.wikipedia.org/wiki/Localhost with port 5678. Change this address according to your needs (also modify the "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py script). The online monitor can even run on another PC.
+
+Note: To display the data from an existing data output file, examine the "replay_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples/example_online_monitor/replay_data.py script.
 
 h2. Data Analysis
 
