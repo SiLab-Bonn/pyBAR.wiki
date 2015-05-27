@@ -27,18 +27,21 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 ** "utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/utils/utils.py: helper functions
 * "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file
 * "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml: Basil init configuration for MIO + Single Chip Adapter Card/Burn-in Card
-* "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml: Basil init configuration for MIO + GPAC
-* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil init file for MIO + Single Chip Adapter Card/Burn-in Card
-* "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml: Basil init file for MIO + GPAC
+* "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac.yaml: Basil init configuration for MIO + GPAC
+* "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml: Basil init configuration for SEABAS2
+* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil conf file for MIO + Single Chip Adapter Card/Burn-in Card
+* "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml: Basil conf file for MIO + GPAC
+* "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil conf file for SEABAS2
 * "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR with doing all the initialization and excution of configure(), scan(), analyze()
 * "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py: the online monitor
 * "run_manager.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/run_manager.py: basic run manager and abstract run script (very generic, not FE-I4 specific)
 
 h3. FPGA Files
 
-There are two binary FPGA files for different adapter cards. One with single chip card / burn in card support
-* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit supporting Single Chip Card / Burn-in Card (Quad Module Adapter Card)
-* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit for GPAC support
+The FPGA bit files providing support for different hardware platforms and adapter cards.
+* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO with Single Chip Card and Burn-in Card (Quad Module Adapter Card) support
+* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit MIO with GPAC support
+* "seabas2.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/seabas2.bit: SEABAS2 support
 
 h3. pyBAR Configuration Files
 
