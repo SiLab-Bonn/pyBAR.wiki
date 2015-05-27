@@ -11,7 +11,7 @@ Content:
 * Statistical method, no single hit charge
 * "Published method":http://dx.doi.org/10.1016/j.nima.2015.03.067
 
-Use "calibrate_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_threshold.py to create a threshold calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger_gdac.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger_gdac.py. For the analysis of the data use "analyze_source_scan_gdac_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_gdac_data.py.
+Use "calibrate_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_threshold.py to create a threshold calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger_gdac.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger_gdac.py. For the analysis of the data use "analyze_source_scan_gdac_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_source_scan_gdac_data.py.
 &nbsp;
 !{width:200px}Cadmium_TM_spectrum.JPG!
 &nbsp;
@@ -28,7 +28,7 @@ Use 2 open drain buffers to amplify the Hit-Bus signal and modify the MIO to tra
 &nbsp;
 !{width:200px}TDC_mod.JPG!
 &nbsp;
-Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/pybar/scans/analyze_source_scan_tdc_data.py.
+Use "calibrate_hit_or.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_hit_or.py to create a TDC calibration per pixel. Then put a source on the FE or go to a test beam and run "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py with "enable_tdc: True":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py#L31. For the analysis of the data use "analyze_source_scan_tdc_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_source_scan_tdc_data.py.
 &nbsp;
 !{width:200px}Cadmium_TDC_spectrum.JPG!
 &nbsp;
@@ -40,7 +40,7 @@ Content:
 * Chip parameters are changed within a loop
 * Results are analyzed and plotted within the same script
 
-A prim list "prim_list_tdc_sn.py":https://github.com/SiLab-Bonn/pyBAR/blob/development/examples/example_run_manager/prim_list_tdc_sn.py is used to change the parameters that change the signal-to-noise of the TOT-Signal: discriminator bias, feedback current and threshold (DisVbn, PrmpVbpf, Vthin_AF). One can see that low threshold / low feedback / high discriminator bias tunings give a better S/N.
+A prim list "prim_list_tdc_sn.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples/example_run_manager/prim_list_tdc_sn.py is used to change the parameters that change the signal-to-noise of the TOT-Signal: discriminator bias, feedback current and threshold (DisVbn, PrmpVbpf, Vthin_AF). One can see that low threshold / low feedback / high discriminator bias tunings give a better S/N.
 &nbsp;
 !{width:400px}TOT_SN.JPG!
 &nbsp;
