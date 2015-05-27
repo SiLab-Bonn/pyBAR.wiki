@@ -31,6 +31,7 @@ A "run" is when executing one of these files. Runs are numbered starting from 1.
 Configuration files can be selected by the run number (_fe_configuration_ parameter in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml).
 A run script can be executed from the console by calling the python script from the "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans folder, e.g.: <pre> python scan_digital.py </pre>
 Another way is to execute a run script from an integrated development environment (IDE). How to setup an IDE (e.g. Eclipse) is described "here":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-installation-guide.
+A third way is to use the pyBAR run manager. An example is given "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples/example_run_manager.
 
 h2. Further Information on Usage
 
