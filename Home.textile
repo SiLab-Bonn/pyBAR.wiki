@@ -102,9 +102,7 @@ h3. USBpix Ports
   Connect the "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf here.
 
 * LEMO Connectors
-
   *Note:* all inputs and outputs are using 3.3V CMOS logic levels
-
   *RX0*: External Trigger Input (also Trigger Input for TDC)
   *RX1*: Trigger Veto Input
   *RX2*: TDC Input
