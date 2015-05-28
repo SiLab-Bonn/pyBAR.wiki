@@ -421,7 +421,7 @@ if __name__ == "__main__":
 The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
 
 Note:
-* to mask noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards.
+* To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards.
 
 h3. How-to: Setting Up and Running an External Trigger Scan
 
@@ -437,18 +437,19 @@ TLU:
     TRIGGER_VETO_SELECT : 255
 </code></pre>
 * @TRIGGER_MODE@
-  selcting trigger mode, e.g. 0: single ended trigger inputs, 4: TLU data handshake mode.
+  Selcting trigger mode, e.g. 0: single ended trigger inputs, 4: TLU data handshake mode.
 * @TRIGGER_SELECT@
-  selecting the trigger input (up to 8 input channels). Trigger inputs are used in @TRIGGER_MODE@ 0 only. 0 means all inputs disabled, 255 means all inputs activated.
+  Selecting the trigger input (up to 8 input channels). Trigger inputs are used in @TRIGGER_MODE@ 0 only. 0 means all inputs disabled, 255 means all inputs activated.
 * @TRIGGER_INVERT@
-  invert selected trigger input.
+  Inverting selected trigger input.
 * @TRIGGER_VETO_SELECT@
-  selecting the veto input (up to 8 input channels). 0 means all inputs disabled, 255 means all inputs activated. It is recommended to keep default setting (255).
+  Selecting the veto input (up to 8 input channels). 0 means all inputs disabled, 255 means all inputs activated. It is recommended to keep default setting (255).
 
 Note:
-* the trigger input select may depend on the FPGA implementation. More hints are given inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).
-* additional run script parameters (e.g. max trigger, timeouts, trigger rate limit) are documented inside "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py.
-* more information on the FPGA firmware module is available in the "Basil documentation":http://basil.readthedocs.org/en/latest/modules.html#tlu-trigger-logic-unit.
+* The trigger input select may depend on the FPGA implementation. More hints are given inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).
+  The pin assignment of the USBpix/MIO board is documented "here":https://github.com/SiLab-Bonn/pyBAR/wiki#usbpix-ports.
+* Additional run script parameters (e.g. max trigger, timeouts, trigger rate limit) are documented inside "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py.
+* More information on the FPGA firmware module is available in the "Basil documentation":http://basil.readthedocs.org/en/latest/modules.html#tlu-trigger-logic-unit.
 
 h2. Advanced Scans and Analysis
 
