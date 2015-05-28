@@ -76,9 +76,7 @@ The masks subfolder contains all masks (C_high, C_low, Enable, DigInj, Imon). Th
   4  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111  11111-11111
 
   ...
-</code>
-</pre>
-
+</code></pre>
 The TDAC and FDAC settings are placed in the tdacs and fdacs subfolder, respectively. To make the content fit on a computer screen, one line represents only the half of a FE column. The indices on the left represents the row number and _a_ stands for columns 1-40 and _b_ for columns 41-80:
 
 <pre>
@@ -91,9 +89,7 @@ The TDAC and FDAC settings are placed in the tdacs and fdacs subfolder, respecti
   2b   8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8    8  8  8  8  8  8  8  8  8  8
 
   ...
-</code>
-</pre>
-
+</code></pre>
 Once, the data output path is filled with first data, the configuration for the FE-I4 can be specified. There are different methods how to do it which involve changing the _fe_configuration_ parameter in the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
 * Leave it blank. The configuration with the highest run number and run staus *FINISHED* will be taken from the data output folder.
 * Select configuration by run number:
@@ -395,7 +391,7 @@ The following steps show how to create a pyBAR test environment:
   from pybar.run_manager import RunManager
   from pybar.scans.scan_analog import AnalogScan
   
-  if __name__ == "__main__":
+  if _name_ == "_main_":
       runmngr = RunManager('configuration.yaml')
       status = runmngr.run_run(run=AnalogScan)
       print 'Status:', status
