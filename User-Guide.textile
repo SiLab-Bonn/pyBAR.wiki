@@ -436,8 +436,8 @@ TLU:
     TRIGGER_INVERT      : 0
     TRIGGER_VETO_SELECT : 255
 </code></pre>
-* *@TRIGGER_MODE@
-  0 selcting trigger mode, e.g. 0 for single ended trigger inputs, 4 for TLU data handshake mode.
+* @TRIGGER_MODE@
+  selcting trigger mode, e.g. 0: single ended trigger inputs, 4: TLU data handshake mode.
 * @TRIGGER_SELECT@
   selecting the trigger input (up to 8 input channels). Only available in @TRIGGER_MODE@ 0.
 * @TRIGGER_INVERT@
