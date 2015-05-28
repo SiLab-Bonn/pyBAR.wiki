@@ -87,7 +87,7 @@ The following hardware is supported by pyBAR:
 **  The Single Chip Adapter Card, Burn-in Card (Quad Module Adapter Card) and the General Purpose Analog Card (GPAC) are fully supported.
 * SEABAS2
   Information about firmware (*pin assignments*, status LEDs) is available "here":https://github.com/SiLab-Bonn/pyBAR/wiki/SEABAS2.
-  General documentation of the SEABAS2 hardware is available "here":https://svnweb.cern.ch/trac/seabaspixeldaq/wiki
+  General documentation of the SEABAS2 hardware is available "here":https://svnweb.cern.ch/trac/seabaspixeldaq/wiki.
   
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document on how to power the Single Chip Card (SCC) externally.
 
