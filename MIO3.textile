@@ -1,1 +1,16 @@
-test
+h1. FPGA Firmware
+
+A Xilinx project file (.xise) is available "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/mio3/ise.
+
+h1. Pin Assignments
+
+* RJ45 Jack / TLU Port
+  Connect the "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf here.
+
+* LEMO Connectors
+  Note: all inputs and outputs are using 3.3V CMOS logic levels
+  TBD
+
+h1. Status LEDs
+
+TBD
