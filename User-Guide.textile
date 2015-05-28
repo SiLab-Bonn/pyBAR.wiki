@@ -331,6 +331,7 @@ Each script is a series of successive steps which are executed one after another
 * analyze():
   The analysis of the raw data will happen here. Usually, configuration changes are applied here. The configuration is stored just after the analyze step.
 
+The following is a short summary of existing run scripts:
 * "Analog Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py
   Scan that uses analog injections to generate hits.
 * "Digital Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_digital.py
