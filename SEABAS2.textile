@@ -1,1 +1,13 @@
-test
+h1. FPGA Firmware
+
+A Xilinx project file (.xise) is available "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/seabas2/ise.
+
+h1. Pin Assignments
+
+* LEMO Connectors
+  Note: all inputs and outputs are using NIM logic levels
+  TBD
+
+h1. Status LEDs
+
+TBD

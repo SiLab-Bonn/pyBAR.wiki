@@ -1,6 +1,6 @@
 h1. FPGA Firmware
 
-A Xilinx project file (.xise) is available "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/mio/ise).
+A Xilinx project file (.xise) is available "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/mio/ise.
 
 h1. Pin Assignments
 

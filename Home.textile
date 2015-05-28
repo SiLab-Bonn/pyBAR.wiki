@@ -80,12 +80,13 @@ h1. Hardware
 
 The following hardware is supported by pyBAR:
 * MIO (USBpix)
-  Information about firmware and pin assignments is available "here":https://github.com/SiLab-Bonn/pyBAR/wiki/MIO.
+  Information about firmware (*pin assignments*, status LEDs) is available "here":https://github.com/SiLab-Bonn/pyBAR/wiki/MIO.
   General documentation of the MIO hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware.
   Note:
 **  Support of MIO3 (USBpix3) and MMC3 are work in progress.
 **  The Single Chip Adapter Card, Burn-in Card (Quad Module Adapter Card) and the General Purpose Analog Card (GPAC) are fully supported.
 * SEABAS2
+  Information about firmware (*pin assignments*, status LEDs) is available "here":https://github.com/SiLab-Bonn/pyBAR/wiki/SEABAS2.
   General documentation of the SEABAS2 hardware is available "here":https://svnweb.cern.ch/trac/seabaspixeldaq/wiki
   
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document on how to power the Single Chip Card (SCC) externally.
