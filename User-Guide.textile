@@ -397,7 +397,30 @@ if __name__ == "__main__":
 
 h3. How-to: Chip Tuning
 
-TODO
+A full FE-I4 tuning (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC) takes usually less than 5 minutes per FE-I4 chip. The tuning is implemented in the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py meta script.
+
+To setup the tuning parametes (e.g. threshold, gain), different methods are available:
+* Change the _default_run_conf inside the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py file.
+* Adding run configuration to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:<pre><code>
+Fei4Tuning:
+    enable_shift_masks : ["Enable", "C_Low", "C_High"]
+    target_threshold : 50 # target threshold
+    target_charge : 280 # target charge
+    target_tot : 5 # target ToT
+    global_iterations : 4
+    local_iterations : 3
+  </code></pre>
+* Via pyBAR run manager:<pre><code>
+from pybar.run_manager import RunManager
+from pybar.scans.tune_fei4 import Fei4Tuning
+if __name__ == "__main__":
+    runmngr = RunManager('configuration.yaml')
+    status = runmngr.run_run(run=Fei4Tuning, run_conf={"enable_shift_masks": ["Enable", "C_Low", "C_High"], "target_threshold": 50, "target_charge": 280, "target_tot": 5, "global_iterations": 4, "local_iterations": 3})
+    print 'Status:', status
+  </code></pre>
+The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
+
+Note: to mask noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py.
 
 h3. How-to: Setting Up and Running an External Trigger Scan
 
