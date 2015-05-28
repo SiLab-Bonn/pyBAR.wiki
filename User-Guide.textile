@@ -41,19 +41,24 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 h3. FPGA Files
 
 PyBAR comes with different FPGA bit files, which are providing support for different hardware platforms and adapter cards. The bit files are located in the "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder.
-* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO support with Single Chip Card and Burn-in Card (Quad Module Adapter Card)
+* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO support with Single Chip Card or Burn-in Card (Quad Module Adapter Card)
 * "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit MIO support with GPAC (General Purpose Analog Card)
 * "seabas2.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/seabas2.bit: SEABAS2 support
+
+Note: The FPGA projects are located in the "firmware":https://github.com/SiLab-Bonn/pyBAR/tree/master/firmware folder.
 
 h3. pyBAR Configuration Files
 
 PyBAR has several configuration files that helps to set up your test system:
 
-* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: This is the main configuration file. By default, the pyBAR run scripts are using the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file in "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml contains all the necesary information about the hardware setup, the FEI4 flavor and configuration, and the data output folder.
+* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
+  This is the main configuration file. By default, the pyBAR run scripts are using the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file in "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml contains all the necesary information about the hardware setup, the FEI4 flavor and configuration, and the data output folder.
   The data output folder, if not existing, will be created during the first run. The data output folder is given by the _module_id_ parameter inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. It contains the raw data generated during a run, and analyzed data, PDF output files, and the FE-I4 configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
   In addition, it is possible to add run configuration for each run script that deviates from the default run configurtion. Examples are given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file.
-* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml, "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml, "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil configuration file containing all the necessary information about the DUT (hardware setup).
-* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml, "dut_configuration_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml, "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml: Basil initialization configuration with initialization parameters that will be used during initialization of DUT. Initialization parameters can be FPGA firmware file, register values for firmware modules.
+* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml, "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml, "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml:
+  Basil configuration file containing all the necessary information about the DUT (hardware setup).
+* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml, "dut_configuration_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml, "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml:
+  Basil initialization configuration with initialization parameters that will be used during initialization of the DUT. Initialization parameters can be FPGA firmware file, register values for firmware modules.
 
 h3. FE-I4 Configuration Files
 
@@ -99,8 +104,9 @@ Once, the data output path is filled with first data, the configuration for the 
 * Specify configuration from data output file (HDF5 file) by full or relative path:
   @fe_configuration : ../42_scan_analog.h5@
 
-Note: the configuration files (.cfg) are created after the data analysis at the very end of a run. They contain modifications made to the FE-I4 configuration. In contrast, the data output files (.h5) contain the FE-I4 configuration at the very beginning of a run.
-Note2: the file format is similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126 configuration files.
+Note:
+* The configuration files (.cfg) are created after the data analysis at the very end of a run. They may contain modifications made to the FE-I4 configuration. In contrast, the data output files (.h5) contain the initial FE-I4 configuration at the very beginning of a run.
+* The file format is similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126 configuration files.
 
 h3. Data File
 
@@ -357,6 +363,8 @@ h2. Scans
   Tuning of the pixel threshold (TDAC).
 * "Threshold Baseline Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_threshold_baseline.py
   Measuring pixel noise occupancy to tune to lowest possible threshold.
+
+Note: more documentation is available inside each run script.
 
 h3. How-to: Creating a Complex Test Environment
 
