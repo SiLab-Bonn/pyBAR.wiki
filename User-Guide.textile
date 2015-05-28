@@ -391,7 +391,7 @@ The following steps show how to create a pyBAR test environment:
   from pybar.run_manager import RunManager
   from pybar.scans.scan_analog import AnalogScan
   
-  if _name_ == "_main_":
+  if name == "main":
       runmngr = RunManager('configuration.yaml')
       status = runmngr.run_run(run=AnalogScan)
       print 'Status:', status
