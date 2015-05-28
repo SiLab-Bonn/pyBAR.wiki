@@ -2,7 +2,7 @@ h1. User Guide
 
 This guide provides more information on how to use pyBAR.
 
-h2. PyBAR Structure
+h2. PyBAR Project Structure
 
 PyBAR is built on top of "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
 the PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
@@ -38,9 +38,9 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 
 h3. FPGA Files
 
-The FPGA bit files providing support for different hardware platforms and adapter cards.
-* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO with Single Chip Card and Burn-in Card (Quad Module Adapter Card) support
-* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit MIO with GPAC support
+PyBAR comes with different FPGA bit files, which are providing support for different hardware platforms and adapter cards. The bit files are located in the "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder.
+* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO support with Single Chip Card and Burn-in Card (Quad Module Adapter Card)
+* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit MIO support with GPAC (General Purpose Analog Card)
 * "seabas2.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/seabas2.bit: SEABAS2 support
 
 h3. pyBAR Configuration Files
@@ -355,11 +355,15 @@ h2. Scans
 * "Threshold Baseline Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_threshold_baseline.py
   Measuring pixel noise occupancy to tune to lowest possible threshold.
 
-h3. How-to: Setting up and Running an Analog Scan
+h3. How-to: Creating a Complex Test Environment
 
 TODO
 
-h3. How-to: Setting up and Running an External Trigger Scan
+h3. How-to: Chip Tuning
+
+TODO
+
+h3. How-to: Setting Up and Running an External Trigger Scan
 
 TODO
 
