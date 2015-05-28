@@ -14,7 +14,8 @@ To clone the master branch
 
 h1. Installation
 
-For a short installation guide, please read our "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md. For a more detailed installion guide, we recommend our "Step-by-step Installation Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-Installation-Guide.
+For a short installation guide, please read our "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md.
+For a more detailed installation guide, please follow our "Step-by-step Installation Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-Installation-Guide.
 
 h1. Usage
 
