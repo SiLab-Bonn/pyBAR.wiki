@@ -69,7 +69,7 @@ Please obey the Python coding conventions and style recommendations posted "here
 h2. FPGA
 
 The firmware is based on "Basil":https://github.com/SiLab-Bonn/basil framework. Some parts of the firmware that were developed in early stages of pyBAR have been added to the Basil framework.
-The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite":http://www.xilinx.com/products/design-tools/ise-design-suite.html. A project file (.xise) is available in the repository (click "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/mio/ise).
+The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite":http://www.xilinx.com/products/design-tools/ise-design-suite.html.
 
 h3. Simulation
 
@@ -80,7 +80,8 @@ h1. Hardware
 
 The following hardware is supported by pyBAR:
 * MIO (USBpix)
-  General documentation of the USBpix hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware.
+  Information about firmware and pin assignments is available "here":https://github.com/SiLab-Bonn/pyBAR/wiki/MIO.
+  General documentation of the MIO hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware.
   Note:
 **  Support of MIO3 (USBpix3) and MMC3 are work in progress.
 **  The Single Chip Adapter Card, Burn-in Card (Quad Module Adapter Card) and the General Purpose Analog Card (GPAC) are fully supported.
@@ -88,37 +89,6 @@ The following hardware is supported by pyBAR:
   General documentation of the SEABAS2 hardware is available "here":https://svnweb.cern.ch/trac/seabaspixeldaq/wiki
   
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document on how to power the Single Chip Card (SCC) externally.
-
-h3. Status LEDs
-
-LED 5 (System and SRAM FIFO status):
-* flashing at 1Hz: OK
-* flashing at 3Hz: TLU connected to RJ45 jack (auto sensing)
-* off: DCM not locked
-* on: SRAM FIFO full
-
-LED 1-4 (RX FIFO status):
-* flashing at 1Hz: OK
-* flashing at 3Hz: RX decoder error counter >0
-* off: no RX sync
-* on: RX FIFO overflow || RX FIFO full
-
-h3. USBpix Ports
-
-* RJ45 Jack / TLU Port
-  Connect the "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf here.
-
-* LEMO Connectors
-  Note: all inputs and outputs are using 3.3V CMOS logic levels
-  *RX0*: External Trigger Input (also Trigger Input for TDC)
-  *RX1*: Trigger Veto Input
-  *RX2*: TDC Input
-  *TX0*: Command (to FE) Busy
-  *TX1*: Trigger Busy
-  *TX2*: Loop-through TLU Trigger (from TLU Port)
-
-* Pin Header P9
-  Not used.
 
 h1. License
 
