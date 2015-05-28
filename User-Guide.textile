@@ -7,7 +7,7 @@ h2. PyBAR Project Structure
 PyBAR is built on top of "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
 the PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
 * examples: several examples on the usage
-* firmware: Xilinx project files for MIO, MIO3, MMC3 and SEABAS2
+* firmware: FPGA projects for MIO, MIO3, MMC3 and SEABAS2
 * pybar: folder containing the host software
 * tests: several tests to test program code for errors
 
@@ -23,8 +23,7 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 ** "fei4_defines_.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py: FE-I4 commands, and initial configuration parameters
 ** "register.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register.py: generating FE-I4 commands
 ** "register_utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register_utils.py: sending commands (using Basil) and helper functions
-* "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans:
-  Folder containing all run scripts (see below for more details)
+* "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans: pyBAR run scripts (see below for more details)
 * "utils":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/utils:
 ** "utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/utils/utils.py: helper functions
 * "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file (see below for more details)
@@ -321,7 +320,16 @@ A in depth view what the three different classes (PyDataInterpreter, PyDataHisto
 !{width:800px}pyBARanalysisworkflow.jpg!
 &nbsp;
 
-h2. Scans
+h2. Run Scripts
+
+The run scripts are located in the "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans folder. Each run script contains a class, which is inherited from Fei4RunBase class (see "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py module).
+Each script is a series of successive steps which are executed one after another. Inside each run script, 3 major methods needs to be defined:
+* configure():
+  The DUT (readout hardware) and FE-I4 is initialized just before this step. In configure(), additional FE-I4 registers are programmed so that the scan step will work. The configuration is restored after scan step.
+* scan():
+  This function implements the scan algorithm. Usually, the data taking is started and stopped during the scan step. Also setting up of the DUT (readout hardware) will take place during this step.
+* analyze():
+  The analysis of the raw data will happen here. Usually, configuration changes are applied here. The configuration is stored just after the analyze step.
 
 * "Analog Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py
   Scan that uses analog injections to generate hits.
