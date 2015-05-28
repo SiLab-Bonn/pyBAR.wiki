@@ -23,15 +23,17 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 ** "fei4_defines_.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py: FE-I4 commands, and initial configuration parameters
 ** "register.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register.py: generating FE-I4 commands
 ** "register_utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register_utils.py: sending commands (using Basil) and helper functions
+* "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans:
+  Folder containing all run scripts (see below for more details)
 * "utils":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/utils:
 ** "utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/utils/utils.py: helper functions
-* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file
-* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml: Basil init configuration for MIO + Single Chip Adapter Card/Burn-in Card
-* "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac.yaml: Basil init configuration for MIO + GPAC
-* "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml: Basil init configuration for SEABAS2
-* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil conf file for MIO + Single Chip Adapter Card/Burn-in Card
-* "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml: Basil conf file for MIO + GPAC
-* "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil conf file for SEABAS2
+* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file (see below for more details)
+* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml: Basil initialization configuration for MIO + Single Chip Adapter Card/Burn-in Card (see below for more details)
+* "dut_configuration_mio_gpac.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac.yaml: Basil initialization configuration for MIO + GPAC (see below for more details)
+* "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml: Basil initialization configuration for SEABAS2 (see below for more details)
+* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil configuration file for MIO + Single Chip Adapter Card/Burn-in Card (see below for more details)
+* "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml: Basil configuration file for MIO + GPAC (see below for more details)
+* "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil configuration file for SEABAS2 (see below for more details)
 * "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR with doing all the initialization and excution of configure(), scan(), analyze()
 * "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py: the online monitor
 * "run_manager.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/run_manager.py: basic run manager and abstract run script (very generic, not FE-I4 specific)
@@ -45,18 +47,19 @@ PyBAR comes with different FPGA bit files, which are providing support for diffe
 
 h3. pyBAR Configuration Files
 
-TODO
+PyBAR has several configuration files that helps to set up your test system:
 
-The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml can be extended to also include run configuration for each type of run (e.g. Analog Scan, Digital Scan, ...) and run configuration for all runs.
-The data output folder (will be created on first run) contains raw data generated during a run, and analyzed data, PDF output files, and the configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
-
-Additional help is given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml from the repository.
+* "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: This is the main configuration file. By default, the pyBAR run scripts are using the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file in "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml contains all the necesary information about the hardware setup, the FEI4 flavor and configuration, and the data output folder.
+  The data output folder, if not existing, will be created during the first run. The data output folder is given by the _module_id_ parameter inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. It contains the raw data generated during a run, and analyzed data, PDF output files, and the FE-I4 configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
+  In addition, it is possible to add run configuration for each run script that deviates from the default run configurtion. Examples are given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file.
+* "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml, "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml, "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil configuration file containing all the necessary information about the DUT (hardware setup).
+* "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml, "dut_configuration_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml, "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml: Basil initialization configuration with initialization parameters that will be used during initialization of DUT. Initialization parameters can be FPGA firmware file, register values for firmware modules.
 
 h3. FE-I4 Configuration Files
 
 The standard config parameters are loaded from the "fei4_defines.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py (equivalent configuration files are located "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs).
 
-Configuration files are generated during the first run. They are placed inside the data output folder given by the _module_id_ parameter in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml. The flavor of the initial configuration file is given by the _fe_flavor_ parameter in "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml.
+An initial set of configuration files are generated during the first run and stored inside the data output folder. The flavor of the initial configuration file is given by the _fe_flavor_ parameter inside "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. A configuration is stored after each run, whether or not the configuration has changed.
 The FE-I4 configuration is splitted up into several files. The configs subfolder contains the main configuration files. They contain the global configuration, chip parameters, calibration parameters and the paths to the pixel configurations.
 The masks subfolder contains all masks (C_high, C_low, Enable, DigInj, Imon). The column number is given on top and the row number on the left:
 
