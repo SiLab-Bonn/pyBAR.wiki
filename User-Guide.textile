@@ -52,7 +52,7 @@ PyBAR has several configuration files that helps to set up your test system:
 
 * "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
   This is the main configuration file. By default, the pyBAR run scripts are using the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file in "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml contains all the necesary information about the hardware setup, the FEI4 flavor and configuration, and the data output folder.
-  The data output folder, if not existing, will be created during the first run. The data output folder is given by the _module_id_ parameter inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. It contains the raw data generated during a run, and analyzed data, PDF output files, and the FE-I4 configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
+  The data output folder, if not existing, will be created during the first run. The data output folder is given by the @module_id@ parameter inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. It contains the raw data generated during a run, and analyzed data, PDF output files, and the FE-I4 configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
   In addition, it is possible to add run configuration for each run script that deviates from the default run configurtion. Examples are given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file.
 * "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml, "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml, "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml:
   Basil configuration file containing all the necessary information about the DUT (hardware setup).
@@ -63,7 +63,7 @@ h3. FE-I4 Configuration Files
 
 The standard config parameters are loaded from the "fei4_defines.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py (equivalent configuration files are located "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs).
 
-An initial set of configuration files are generated during the first run and stored inside the data output folder. The flavor of the initial configuration file is given by the _fe_flavor_ parameter inside "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. A configuration is stored after each run, whether or not the configuration has changed.
+An initial set of configuration files are generated during the first run and stored inside the data output folder. The flavor of the initial configuration file is given by the @fe_flavor@ parameter inside "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. A configuration is stored after each run, whether or not the configuration has changed.
 The FE-I4 configuration is splitted up into several files. The configs subfolder contains the main configuration files. They contain the global configuration, chip parameters, calibration parameters and the paths to the pixel configurations.
 The masks subfolder contains all masks (C_high, C_low, Enable, DigInj, Imon). The column number is given on top and the row number on the left:
 
@@ -90,7 +90,7 @@ The TDAC and FDAC settings are placed in the tdacs and fdacs subfolder, respecti
 
   ...
 </code></pre>
-Once, the data output path is filled with first data, the configuration for the FE-I4 can be specified. There are different methods how to do it which involve changing the _fe_configuration_ parameter in the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
+Once, the data output path is filled with first data, the configuration for the FE-I4 can be specified. There are different methods how to do it which involve changing the @fe_configuration@ parameter in the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
 * Leave it blank. The configuration with the highest run number and run staus *FINISHED* will be taken from the data output folder.
 * Select configuration by run number:
   @fe_configuration : 42@ 
@@ -207,7 +207,7 @@ The error codes are:
 **** The LVL1 ID is not constant during the event (4). Serious error that should not be ignored. Indicates a bad Front-End / power-up.
 **** The number of BCIDs in the event is wrong (8). Serious error that should not be ignored.
 **** The event has at least one unknown word (16). Should not happen in normal operation mode (reasonable threshold, no noisy pixels). Serious error if occuring too often.
-**** The BCID counter is not increasing by one between two data headers (32). Error that _can_ be ignored. Indicates a bad power-up. Power cycling usually helps.
+**** The BCID counter is not increasing by one between two data headers (32). Error that may be ignored. Indicates a bad power-up. Power cycling usually helps.
 **** The event is externally triggered and a trigger error occured (64). Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you see this.
 **** The software buffers are too small to store all hits of one event. The event is truncated (128). This indicates that there are too many data headers for TLU triggered events or too many hits per event for the analysis ("__MAXHITBUFFERSIZE = 4000000":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/RawDataConverter/defines.h). More than __MAXHITBUFFERSIZE per event is extreme and can only be created in very rare use cases (e.g. stop-mode readout).
 **** The event has one TDC word. Is expected if the FPGA TDC is used.
@@ -282,7 +282,7 @@ A window will open:
 Keep the right mouse button pressed to zoom in and out. You can switch between the plots by pressing on the blue tabs. Reorder the window by dragging the tabs.
 The top right number is adjusting the integration time which is given in numbers of readout cycles. 0 means infinite integration time, 1 means a redraw for every readout, 2 a redraw for every other readout, ...
 
-To enable the online monitor, just add this line to the _default_run_conf in the run script:
+To enable the online monitor, just add this line to the @_default_run_conf@ in the run script:
 
 @'send_data': 'tcp://127.0.0.1:5678'@
 
@@ -400,7 +400,7 @@ h3. How-to: Chip Tuning
 A full FE-I4 tuning (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC) takes usually less than 5 minutes per FE-I4 chip. The tuning is implemented in the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py meta script.
 
 To setup the tuning parametes (e.g. threshold, gain), different methods are available:
-* Change the _default_run_conf inside the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py file.
+* Change the @_default_run_conf@ inside the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py file.
 * Adding run configuration to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:<pre><code>
 Fei4Tuning:
     enable_shift_masks : ["Enable", "C_Low", "C_High"]
