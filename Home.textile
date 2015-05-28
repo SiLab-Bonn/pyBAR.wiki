@@ -73,13 +73,20 @@ The firmware can be build with "Xilinx":http://www.xilinx.com/ "ISE Design Suite
 
 h3. Simulation
 
-RTL simulation of the FPGA modules is provided by the "Basil":https://github.com/SiLab-Bonn/basil framework. Examples on how to use the simulator are in the Basil repository.
-Full simulation of the pyBAR readout (FPGA) and a FEI4 will be provided in the near future.
+RTL simulation of the FPGA modules is provided by the "Basil":https://github.com/SiLab-Bonn/basil framework. Examples on how to use the RTL simulator are given in the Basil repository.
+The pyBAR readout software is tested against RTL simulation of FPGA and FE-I4. The simulator runs on "TravisCI":https://travis-ci.org and is executed each time a commit is made.
 
 h1. Hardware
 
-Documentation of the USBpix hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware. The Single Chip Adapter Card, Burn-in Card (aka "BIC" or 4-Chip Adapter Card) and the General Purpose Adapter Card (GPAC) are supported.
-*Please note:* the regulators on the BIC are not yet supported by Basil.
+The following hardware is supported by pyBAR:
+* MIO (USBpix)
+  General documentation of the USBpix hardware is available "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/S3MultiIOSystem and "here":http://icwiki.physik.uni-bonn.de/twiki/bin/view/Systems/UsbPix#Hardware.
+  Note:
+**  Support of MIO3 (USBpix3) and MMC3 are work in progress.
+**  The Single Chip Adapter Card, Burn-in Card (Quad Module Adapter Card) and the General Purpose Analog Card (GPAC) are fully supported.
+* SEABAS2
+  General documentation of the SEABAS2 hardware is available "here":https://svnweb.cern.ch/trac/seabaspixeldaq/wiki
+  
 Please read "this":https://silab-redmine.physik.uni-bonn.de/attachments/download/12/SCC%20Sense%20Wiring.pdf document on how to power the Single Chip Card (SCC) externally.
 
 h3. Status LEDs
@@ -102,7 +109,7 @@ h3. USBpix Ports
   Connect the "EUDET":http://www.eudet.org/e13/e21/e727 "TLU":http://www.eudet.org/e26/e28/e42441/e57298/EUDET-MEMO-2009-04.pdf here.
 
 * LEMO Connectors
-  *Note:* all inputs and outputs are using 3.3V CMOS logic levels
+  Note: all inputs and outputs are using 3.3V CMOS logic levels
   *RX0*: External Trigger Input (also Trigger Input for TDC)
   *RX1*: Trigger Veto Input
   *RX2*: TDC Input

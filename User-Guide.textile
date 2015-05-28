@@ -447,7 +447,7 @@ TLU:
 
 Note:
 * The trigger input select may depend on the FPGA implementation. More hints are given inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).
-  The pin assignment of the USBpix/MIO board is documented "here":https://github.com/SiLab-Bonn/pyBAR/wiki#usbpix-ports.
+  The pin assignment of the MIO (USBpix) board is documented "here":https://github.com/SiLab-Bonn/pyBAR/wiki#usbpix-ports.
 * Additional run script parameters (e.g. max trigger, timeouts, trigger rate limit) are documented inside "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py.
 * More information on the FPGA firmware module is available in the "Basil documentation":http://basil.readthedocs.org/en/latest/modules.html#tlu-trigger-logic-unit.
 
