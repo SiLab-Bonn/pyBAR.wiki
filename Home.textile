@@ -36,7 +36,7 @@ A third way is to use the pyBAR run manager. An example is given "here":https://
 h2. Further Information on Usage
 
 You will find more in-depth information in the "User Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/User-guide.
-Please also note the examples in the "examples":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/examples folder.
+Please also note the examples in the "examples":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples folder.
 
 h1. Development
 
