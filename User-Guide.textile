@@ -435,10 +435,15 @@ TLU:
     TRIGGER_SELECT      : 0
     TRIGGER_INVERT      : 0
     TRIGGER_VETO_SELECT : 255
-</code></pre>@TRIGGER_MODE@ 0 selcting trigger mode, e.g. 0 for single ended trigger inputs, 4 for TLU data handshake mode.
-@TRIGGER_SELECT@ selecting the trigger input (up to 8 input channels). Only available in @TRIGGER_MODE@ 0.
-@TRIGGER_INVERT@ invert selected trigger input.
-@TRIGGER_VETO_SELECT@ selecting the veto input (up to 8 input channels).
+</code></pre>
+* *@TRIGGER_MODE@
+  0 selcting trigger mode, e.g. 0 for single ended trigger inputs, 4 for TLU data handshake mode.
+* @TRIGGER_SELECT@
+  selecting the trigger input (up to 8 input channels). Only available in @TRIGGER_MODE@ 0.
+* @TRIGGER_INVERT@
+  invert selected trigger input.
+* @TRIGGER_VETO_SELECT@
+  selecting the veto input (up to 8 input channels).
 
 Note:
 * the trigger input select may depend on the FPGA implementation. More hints are given inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).
