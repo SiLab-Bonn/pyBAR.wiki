@@ -394,9 +394,7 @@ The following steps show how to create a pyBAR test environment:
       runmngr = RunManager('configuration.yaml')
       status = runmngr.run_run(run=AnalogScan)
       print 'Status:', status
-  </code>
-  </pre>
-  Note: A more detailed example on how to use the run manager is given "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples/example_run_manager.
+  </code></pre>Note: A more detailed example on how to use the run manager is given "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples/example_run_manager.
 * Another way to execute the run scripts is to use an Python interactive shell (e.g. "IPython":http://ipython.org, change to the module directory and type "ipython" into the shell). To execute a run script, copy the above code line by line.
 
 h3. How-to: Chip Tuning
