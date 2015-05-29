@@ -42,6 +42,7 @@ Please also note the examples in the "examples":https://github.com/SiLab-Bonn/py
 h1. Development
 
 Please contact the "pyBAR developers":https://github.com/orgs/SiLab-Bonn/teams/pybar-developers if you want to contribute or fork this repository and submit a pull request.
+An introduction on how to contribute is "here":https://github.com/asmeurer/git-workflow.
 
 h2. Policy for Commit Messages
 
