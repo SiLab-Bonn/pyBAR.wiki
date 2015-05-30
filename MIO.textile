@@ -21,14 +21,14 @@ h1. Pin Assignments
 
 h1. Status LEDs
 
-LED 5 (System and SRAM FIFO status):
-* flashing at 1Hz: OK
-* flashing at 3Hz: TLU connected to RJ45 jack (auto sensing)
-* off: DCM not locked
-* on: SRAM FIFO full
+* LED 5 (System and SRAM FIFO status):
+**  flashing at 1Hz: OK
+**  flashing at 3Hz: TLU connected to RJ45 jack (auto sensing)
+**  off: DCM not locked
+**  on: SRAM FIFO full
 
-LED 1-4 (RX FIFO status):
-* flashing at 1Hz: OK
-* flashing at 3Hz: RX decoder error counter >0
-* off: no RX sync
-* on: RX FIFO overflow || RX FIFO full
+* LED 1-4 (RX FIFO status):
+**  flashing at 1Hz: OK
+**  flashing at 3Hz: RX decoder error counter >0
+**  off: no RX sync
+**  on: RX FIFO overflow || RX FIFO full
