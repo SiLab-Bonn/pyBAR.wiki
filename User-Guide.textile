@@ -330,6 +330,8 @@ Each script is a series of successive steps which are executed one after another
 The following is a short summary of existing run scripts:
 * "Analog Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py
   Scan that uses analog injections to generate hits.
+* "Crosstalk Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_crosstalk.py
+  Detecting crosstalk between pixels by injecting into neighbour pixels (long edge).
 * "Digital Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_digital.py
   Scan that uses digital injections to generate hits.
 * "External Trigger Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py
@@ -360,6 +362,8 @@ The following is a short summary of existing run scripts:
   Meta script that does the *full tuning* (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC).
 * "Global Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_gdac.py
   Tuning of the global threshold (GDAC/VthinAlt_Fine).
+* "Merged Pixel Masking":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_merged_pixels.py
+  Detecting conductive interconnection between pixels and mask them.
 * "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py
   Masking noisy/hot pixels.
 * "Stuck Pixel Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py
@@ -421,7 +425,7 @@ if __name__ == "__main__":
 The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
 
 Note:
-* To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards.
+* To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards (with default parameters).
 
 h3. How-to: Setting Up and Running an External Trigger Scan
 
