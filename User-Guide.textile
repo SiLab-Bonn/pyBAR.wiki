@@ -6,7 +6,7 @@ h2. PyBAR Project Structure
 
 PyBAR is built on top of "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
 the PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
-* examples: several examples on the usage
+* examples: several examples on the usage of pyBAR
 * firmware: FPGA projects for MIO, MIO3, MMC3 and SEABAS2
 * pybar: folder containing the host software
 * tests: several tests to test program code for errors
@@ -426,6 +426,7 @@ The output PDF contains all the information if the tuning was successful. To ver
 
 Note:
 * To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards (with default parameters).
+* A tuning script that uses the run manager is given "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples/example_tuning_script.
 
 h3. How-to: Setting Up and Running an External Trigger Scan
 
