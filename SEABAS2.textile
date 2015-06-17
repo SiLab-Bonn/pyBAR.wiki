@@ -10,6 +10,9 @@ h1. Pin Assignments
   *NIM_IN_1*: Trigger input
   *NIM_IN_2*: Trigger input
   *NIM_IN_4*: Trigger input
+  
+  *NIM_OUT_0*: Trigger accepted flag
+  *NIM_OUT_1*: BRAM FIFO full
 
 h1. Status LEDs
 
