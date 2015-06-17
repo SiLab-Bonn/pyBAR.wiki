@@ -6,8 +6,19 @@ h1. Pin Assignments
 
 * LEMO Connectors
   Note: all inputs and outputs are using NIM logic levels
-  TBD
+  *NIM_IN_0*: Trigger input
+  *NIM_IN_1*: Trigger input
+  *NIM_IN_2*: Trigger input
+  *NIM_IN_4*: Trigger input
 
 h1. Status LEDs
 
-TBD
+* LED 4 (System and SRAM FIFO status):
+**  off: OK
+**  on: BRAM FIFO full
+
+* LED 0-3 (RX FIFO status):
+**  flashing at 1Hz: OK
+**  flashing at 3Hz: RX decoder error counter >0
+**  off: no RX sync
+**  on: RX FIFO overflow || RX FIFO full
