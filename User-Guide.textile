@@ -4,16 +4,16 @@ This guide provides more information on how to use pyBAR.
 
 h2. PyBAR Project Structure
 
-PyBAR is built on top of "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
-the PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
+PyBAR is built on top of the "Basil":https://github.com/SiLab-Bonn/basil framework. Basil is providing FPGA firmware modules and drivers.
+The PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several subfolders:
 * examples: several examples on the usage of pyBAR
 * firmware: FPGA projects for MIO, MIO3, MMC3 and SEABAS2
 * pybar: folder containing the host software
 * tests: several tests to test program code for errors
 
 The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contains the host software and binary files for programming the hardware:
-* analysis: analysis and plotting library (C++ and python code)
-* config: default FE-I4 configuration files (deprecated)
+* "analysis":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/analysis: analysis and plotting library (C++ and python code)
+* config: default FE-I4 configuration files (deprecated, default config is taken from "fei4_defines.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/fei4_defines.py)
 * "daq":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/daq:
 ** "fei4_raw_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/fei4_raw_data.py: storing FE-I4 raw data to data output file. Contains connector to online monitor.
 ** "fei4_record.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/daq/fei4_record.py: prints and decode FE-I4 raw data (for debugging)
@@ -33,15 +33,15 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 * "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil configuration file for MIO + Single Chip Adapter Card/Burn-in Card (see below for more details)
 * "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml: Basil configuration file for MIO + GPAC (see below for more details)
 * "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil configuration file for SEABAS2 (see below for more details)
-* "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR with doing all the initialization and excution of configure(), scan(), analyze()
+* "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR doing all the initialization and excution of the maint scan steps configure(), scan(), analyze()
 * "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py: the online monitor
 * "run_manager.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/run_manager.py: basic run manager and abstract run script (very generic, not FE-I4 specific)
 
 h3. FPGA Files
 
 PyBAR comes with different FPGA bit files, which are providing support for different hardware platforms and adapter cards. The bit files are located in the "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder.
-* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit MIO support with Single Chip Card or Burn-in Card (Quad Module Adapter Card)
-* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit MIO support with GPAC (General Purpose Analog Card)
+* "mio.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio.bit: MIO support with Single Chip Card or Burn-in Card (Quad Module Adapter Card)
+* "mio_gpac.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/mio_gpac.bit: MIO support with GPAC (General Purpose Analog Card)
 * "seabas2.bit":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/seabas2.bit: SEABAS2 support
 
 Note: The FPGA projects are located in the "firmware":https://github.com/SiLab-Bonn/pyBAR/tree/master/firmware folder.
@@ -53,7 +53,7 @@ PyBAR has several configuration files that helps to set up your test system:
 * "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
   This is the main configuration file. By default, the pyBAR run scripts are using the settings from the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file in "pybar":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar folder. The "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml contains all the necesary information about the hardware setup, the FEI4 flavor and configuration, and the data output folder.
   The data output folder, if not existing, will be created during the first run. The data output folder is given by the @module_id@ parameter inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file. It contains the raw data generated during a run, and analyzed data, PDF output files, and the FE-I4 configuration files, which are generated at the end of each run. In addition one can find the run.cfg containing information about each run (exit status, run name, start and stop time), and the crash.log containing traceback information if the exit status was "CRASHED".
-  In addition, it is possible to add run configuration for each run script that deviates from the default run configurtion. Examples are given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file.
+  It is also possible to add run configuration for each run script that deviates from the default run configurtion. Examples are given inside the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml file.
 * "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml, "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac_.yaml, "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml:
   Basil configuration file containing all the necessary information about the DUT (hardware setup).
 * "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml, "dut_configuration_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio_gpac_.yaml, "dut_configuration_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_seabas2.yaml:
@@ -100,16 +100,16 @@ Once, the data output path is filled with first data, the configuration for the 
   @fe_configuration : ../42_scan_analog.h5@
 
 Note:
-* The configuration files (.cfg) are created after the data analysis at the very end of a run. They may contain modifications made to the FE-I4 configuration. In contrast, the data output files (.h5) contain the initial FE-I4 configuration at the very beginning of a run.
+* The configuration files (.cfg) are created after the data analysis at the very end of a run. They may contain modifications made to the FE-I4 configuration. In contrast, the data output files (.h5) contain the initial FE-I4 configuration at the very beginning of a run (e.g. tuning results are thus not stored in the h5 file).
 * The file format is similar to the "RCE system":https://indico.cern.ch/event/83060/contribution/126 configuration files.
 
 h3. Data File
 
-The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ designed to store and organize large amounts of numerical data. HDF5 is using nodes and leafs to organize the data. "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like "BLOSC":http://www.blosc.org filter.
+The data files are using the HDF5 file format (.h5). "HDF5":http://www.hdfgroup.org/HDF5/ is designed to store and organize large amounts of data. The data are organized in nodes and leafs. "PyTables":http://www.pytables.org/moin is a package for managing HDF5 files. It is built on top of the HDF5 library and is providing additional features like fast compression via the "BLOSC":http://www.blosc.org filter and a table data structure.
 
 One can distinguish between data files at two different stages:
-* data output file containing the data generated during a run (raw data, meta data, parameter data, configuration data)
-* interpreted data file containing interpreted/analyzed data (histograms, hit and cluster tables)
+* data output files containing the data generated during a run (raw data, meta data, parameter data, configuration data)
+* interpreted data files containing interpreted/analyzed data (histograms, hit and cluster tables)
 
 The interpreted data is usually generated at the end of a run during the analyze step.
 
@@ -137,7 +137,7 @@ All configuration parameters needed to be able to repeat the scan are stored her
 This includes the Front-End configration, the specific run configuration etc.
 &nbsp;
 ## Parameter Data
-In the parameter table the parameters that is changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter settings is added to the table. One column is reserved for one parameter.
+In the parameter table the parameters that are changed during a scan is monitored (e.g. PlsrDAC setting during a threshold scan). At every readout the acutal parameter settings is added to the table. One column is reserved for one parameter.
 
 h4. Interpreted Data File
 
@@ -159,7 +159,7 @@ The columns are:
 *** TDC: the TDC value. If TDC was not used this values is always 0.
 *** TDC_time_stamp: the TDC time stamp value. If not used it is always 255.
 *** trigger_status: the trigger status of the event where the hit occured. The trigger status error code is a sum of the different binary coded trigger error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
-### service_record: the service records that occured in the event of the hit. The service record code is a sum of the different binary coded serivce records that occured during the event.
+### service_record: the service records that occured in the event of the hit. The service record code is a sum of the different binary coded service records that occured during the event.
 ### event_status: the status of the event of the hit. The event error code is a sum of the different binary coded event error codes that occured during the event. Please take a look at the histogram section for the error code explanation.
 &nbsp;
 ## *Meta data*
@@ -180,11 +180,11 @@ During raw data interpretation a lot of different histograms can be created on t
 &nbsp;
 The occupancy per pixel and scan parameter is also plotted with a 2D heat map with logarithmic color coding. The data of a threshold scan is show in the following plot with scan parameter == PlsrDAC.
 !{width:600px}scurve.png!
-### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC (1 DAC ~ 55 e).
+### HistThreshold: A two dimensional histogram (col x row) storing the threshold of each pixel. The threshold is given in pulser DAC and in electrons. For the conversion to electrons the PlsrDAC calibration values (offset + slope) in the config file are used.
 &nbsp;
 !{width:600px}threshold.png!
 &nbsp;
-### HistNoise: A two dimensional histogram (col x row) storing the noise of each pixel. . The threshold is given in pulser DAC (1 DAC ~ 55 e).
+### HistNoise: A two dimensional histogram (col x row) storing the noise of each pixel. The noise is given in pulser DAC and in electrons. For the conversion to electrons the PlsrDAC calibration slope in the config file is used.
 &nbsp;
 !{width:600px}noise.png!
 &nbsp;
@@ -222,9 +222,9 @@ The error codes are:
 **** No error (error code 0)
 **** Trigger number does not increase by 1 (1) 
 **** One event has two trigger number words (2) 
-**** not used yet (4)
-**** not used yet (8)
-**** not used yet (16)
+**** Not used (4)
+**** Not used (8)
+**** Not used (16)
 
 ### HistServiceRecord: A one dimensional histogram [0:32] counting the service record codes that occured in events.
 &nbsp;
@@ -300,7 +300,7 @@ h2. Data Analysis
 
 If the histograms mentioned above are not sufficient and there is no special analysis script in "/pybar/scans":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans or no fitting method in "analysis.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py that does what you want (like "analyze_source_scan_tdc_data":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_source_scan_tdc_data.py or "def analyze_hits_per_scan_parameter":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis.py#L542) well... than you have to do your analysis on your own. The following sections explain the analysis details.
 &nbsp;
-The pyBAR readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called "AnalyzeRawData":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analyze_raw_data.py. This class was written to hide the complexity of the conversion process. Additional helper function for the analysis are "analysis_utils":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis_utils.py. The compiled C++ code used in the background is intended to work and not to be changed on a frequent basis. To analyze the raw data is straight forward. An example script can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_example_conversion.py.
+The pyBAR readout is designed in a way that *every* data word from the Front-End is stored and analyzed. There is no data reduction done in the FPGA, the user is in full control. Since the amount of data words can be large (e.g. threshold scan: 15000000 words = 450 Mb data) fast and optimized c++ classes were written to cope with the data efficiently. These classes are compiled via "cython":http://cython.org/ and all needed functions are wrapped in one python class called "AnalyzeRawData":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analyze_raw_data.py. This class was written to hide the complexity of the conversion process. Additional helper function for the analysis are in "analysis_utils":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/analysis/analysis_utils.py. The compiled C++ code used in the background is intended to work and not to be changed on a frequent basis. To analyze the raw data is straight forward. An example script can be found "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/analyze_example_conversion.py.
 
 *Warning* the following section is only for interested people and does not have to be understood to do a self written analysis:
 There are three objects in the AnalyzeRawData class for data analysis:
