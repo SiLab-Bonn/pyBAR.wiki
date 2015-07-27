@@ -2,6 +2,8 @@ h1. FPGA Firmware
 
 A Xilinx project file (.xise) is available "here":https://github.com/SiLab-Bonn/pyBAR/blob/master/firmware/seabas2/ise.
 
+Default IP address is 192.168.1.10.
+
 h1. Pin Assignments
 
 * LEMO Connectors
