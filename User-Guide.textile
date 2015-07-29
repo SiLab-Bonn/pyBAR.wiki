@@ -347,9 +347,9 @@ The following is a short summary of existing run scripts:
 * "Init Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_init.py
   Scan that configures the FE-I4 only.
 * "Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py
-  Threshold scan to measure the threshold and noise distribution.
+  Threshold scan to measure the threshold and noise distribution. The threshold mean and noise are plotted in PlsrDAC and electrons. The conversion to electrons is done by taking the slope and offset of the linear PlsrDAC transfer function and the injection capacitance values (Q = C * dV(PlsrDAC)). The slope and offset of the PlsrDAC transfer function V(PlsrDAC) are measured in the "calibrate PlsrDAC scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_plsr_dac.py and are stored in the "global config file":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs/std_cfg_fei4a.cfg#L101. 
 * "Fast Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold_fast.py
-  A faster version of the threshold scan.
+  A faster version of the threshold scan by automatic detection of the start and stop of the S-curve. The threshold mean and noise are plotted in PlsrDAC and electrons. The conversion to electrons is done by taking the slope and offset of the linear PlsrDAC transfer function and the injection capacitance values (Q = C * dV(PlsrDAC)). The slope and offset of the PlsrDAC transfer function V(PlsrDAC) are measured in the "calibrate PlsrDAC scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_plsr_dac.py and are stored in the "global config file":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs/std_cfg_fei4a.cfg#L101. 
 * "Register Test":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/test_register.py
   A FE-I4 global and pixel register test. Also reads back FE-I4 serial number.
 * "TDC Test":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/test_tdc.py
