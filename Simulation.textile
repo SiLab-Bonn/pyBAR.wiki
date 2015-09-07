@@ -1,4 +1,4 @@
-h1. Simulation
+h1. Preparing for Simulation
 
 h2. COCOTB
 
@@ -26,7 +26,7 @@ Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
 
-h2. Running Simulation
+h1. Running Simulation
 
 Cd into @tests@ and run:
 <pre><code>nosetests test_interface.py
