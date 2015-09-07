@@ -1,10 +1,13 @@
 h1. Running the simulation
+
 h2. COCOTB
+
 Download and extract COCOTB. Export COCOTB path:
 <pre><code>export COCOTB=/path/to/cocotb
 </code></pre>
 
 h2. Icarus Verilog
+
 Install Icarus Verilog via package manager (Ubuntu strongly recommended):
 <pre><code>sudo add-apt-repository -y ppa:team-electronics/ppa
 sudo apt-get update
@@ -12,16 +15,19 @@ sudo apt-get install iverilog-daily
 </code></pre>
 
 h2. XILINX Unisims
+
 Export path to folder containing unisims folder (Xilinx Simulation Library):
 <pre><code>export XILINX=/path/to/folder/containing/unisims/folder
 </code></pre>
 
 h2. Generating sim.vvp
+
 Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
 
 h1. Q&A
+
 1. Q: The following error occurs:
    vvp: symbol lookup error: /home/jens/miniconda/lib/libreadline.so.6: undefined symbol: PC
 &nbsp;
