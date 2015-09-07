@@ -1,8 +1,8 @@
 h1. Preparing for Simulation
 
-h2. COCOTB
+h2. cocotb
 
-Download and extract COCOTB. Export COCOTB path:
+Download and extract "cocotb":https://github.com/potentialventures/cocotb. Export COCOTB path:
 <pre><code>export COCOTB=/path/to/cocotb
 </code></pre>
 
