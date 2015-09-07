@@ -35,7 +35,7 @@ Cd into @tests@ and run:
 h1. Q&A
 
 # Q: The following error occurs:
-  vvp: symbol lookup error: /home/jens/miniconda/lib/libreadline.so.6: undefined symbol: PC
+  @vvp: symbol lookup error: /home/jens/miniconda/lib/libreadline.so.6: undefined symbol: PC@
 &nbsp;
   A: Uninstall readline package:
   <pre><code>conda uninstall readline</code></pre>or remove library:
