@@ -16,9 +16,9 @@ Export path to folder containing unisims folder (Xilinx Simulation Library):
 </code></pre>
 
 # Generating sim.vvp
-Cd into @firmware/mio/cosim@ and run
+Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
-</code></pre>Zip sim_build directory and and move the @sim_build.zip@ into @tests/test_interface@.
+</code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
 
 # Q&A
 1. Q: The following error occurs:
