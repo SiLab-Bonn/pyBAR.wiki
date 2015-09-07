@@ -26,6 +26,11 @@ Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
 
+h2. Running Simulation
+Cd into @tests@ and run:
+<pre><code>nosetests test_interface.py
+</code></pre>
+
 h1. Q&A
 
 # Q: The following error occurs:
