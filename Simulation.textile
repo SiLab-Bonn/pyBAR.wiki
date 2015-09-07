@@ -20,7 +20,7 @@ Export path to folder containing unisims folder (Xilinx Simulation Library):
 <pre><code>export XILINX=/path/to/folder/containing/unisims/folder
 </code></pre>
 
-h2. Generating sim.vvp
+h2. Generating sim.vvp from Latest Firmware
 
 Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
