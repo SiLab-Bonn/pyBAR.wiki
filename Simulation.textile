@@ -28,9 +28,9 @@ Cd into @firmware/mio/cosim@ and run:
 
 h1. Q&A
 
-1. Q: The following error occurs:
-   vvp: symbol lookup error: /home/jens/miniconda/lib/libreadline.so.6: undefined symbol: PC
+# Q: The following error occurs:
+  vvp: symbol lookup error: /home/jens/miniconda/lib/libreadline.so.6: undefined symbol: PC
 &nbsp;
-   A: Uninstall readline package:
-   <pre><code>conda uninstall readline</code></pre>or remove library:
-   <pre><code>rm -f /path/to/miniconda/envs/test-environment/lib/libreadline.so.6</code></pre>
+  A: Uninstall readline package:
+  <pre><code>conda uninstall readline</code></pre>or remove library:
+  <pre><code>rm -f /path/to/miniconda/envs/test-environment/lib/libreadline.so.6</code></pre>
