@@ -362,6 +362,8 @@ The following is a short summary of existing run scripts:
   Meta script that does the *full tuning* (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC).
 * "Global Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_gdac.py
   Tuning of the global threshold (GDAC/VthinAlt_Fine).
+* "Hot Pixel Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_hot_pixels.py
+  Masking hot pixels which are usually not seen by the "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py. The scan uses FEI4 self-trigger mode for highest sensitivity.
 * "Merged Pixel Masking":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_merged_pixels.py
   Detecting conductive interconnection between pixels and mask them.
 * "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py
