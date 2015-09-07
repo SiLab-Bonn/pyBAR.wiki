@@ -33,7 +33,7 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 * "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml: Basil configuration file for MIO + Single Chip Adapter Card/Burn-in Card (see below for more details)
 * "dut_mio_gpac_.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio_gpac.yaml: Basil configuration file for MIO + GPAC (see below for more details)
 * "dut_seabas2.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_seabas2.yaml: Basil configuration file for SEABAS2 (see below for more details)
-* "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR doing all the initialization and excution of the maint scan steps configure(), scan(), analyze()
+* "fei4_run_base":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4_run_base.py: abstract run script for pyBAR doing all the initialization and excution of the three main scan functions configure(), scan(), analyze()
 * "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py: the online monitor
 * "run_manager.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/run_manager.py: basic run manager and abstract run script (very generic, not FE-I4 specific)
 
