@@ -9,11 +9,11 @@ h1. Pin Assignments
 
 * LEMO Connectors
   Note: all inputs and outputs are using 3.3V CMOS logic levels
-  *RX0*: External Trigger Input (also Trigger Input for TDC)
+  *RX0*: External Trigger Input (also TDC FSM Trigger Input)
   *RX1*: Trigger Veto Input
   *RX2*: TDC Input
-  *TX0*: Command (to FE) Busy
-  *TX1*: Trigger Busy
+  *TX0*: TLU Clock
+  *TX1*: Trigger Busy when Trigger FSM enabled else CMD FSM busy
   *TX2*: Loop-through TLU Trigger (from TLU Port)
 
 * Pin Header P9
@@ -23,12 +23,11 @@ h1. Status LEDs
 
 * LED 5 (System and SRAM FIFO status):
 **  flashing at 1Hz: OK
-**  flashing at 3Hz: TLU connected to RJ45 jack (auto sensing)
 **  off: DCM not locked
 **  on: SRAM FIFO full
 
 * LED 1-4 (RX FIFO status):
 **  flashing at 1Hz: OK
-**  flashing at 3Hz: RX decoder error counter >0
+**  flashing at 3Hz: RX 8b10b decoder error counter >0
 **  off: no RX sync
 **  on: RX FIFO overflow || RX FIFO full
