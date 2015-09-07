@@ -1,4 +1,4 @@
-h1. Running the simulation
+h1. Simulation
 
 h2. COCOTB
 
