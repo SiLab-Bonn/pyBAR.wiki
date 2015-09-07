@@ -77,6 +77,7 @@ h2. RTL Simulation
 
 RTL simulation of the FPGA modules is provided by the "Basil":https://github.com/SiLab-Bonn/basil framework. Examples on how to use the RTL simulator are given in the Basil repository.
 The pyBAR readout software is tested against RTL simulation of FPGA and FE-I4. The simulator runs on "TravisCI":https://travis-ci.org and is executed each time a commit is made.
+How to set up the simulation is described "here":https://github.com/SiLab-Bonn/pyBAR/wiki/Simulation.
 
 h1. Hardware
 
