@@ -31,6 +31,7 @@ h2. Generating sim.vvp from Latest Firmware
 Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
+*Note*: The process might not finish, but the sim.vvp is created.
 
 h1. Running the Simulation
 
