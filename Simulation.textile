@@ -14,6 +14,12 @@ sudo apt-get update
 sudo apt-get install iverilog-daily
 </code></pre>
 
+h2. GTKWave
+
+Install "GTKWave":http://gtkwave.sourceforge.net via package manager:
+<pre><code>sudo apt-get install gtkwave
+</code></pre>
+
 h2. XILINX Unisims
 
 Export path to folder containing unisims folder (Xilinx Simulation Library):
@@ -26,11 +32,21 @@ Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
 
-h1. Running Simulation
+h1. Running the Simulation
+
+h2. Starting the Simulation
 
 Cd into @tests@ and run:
-<pre><code>nosetests test_interface.py
+<pre><code>python test_interface.py
 </code></pre>
+
+h2. Waveforms
+
+Opening waveform with:
+<pre><code>gtkwave tb.vcd
+</code></pre>
+
+http://gtkwave.sourceforge.net
 
 h1. Q&A
 
