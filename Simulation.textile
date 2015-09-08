@@ -46,8 +46,6 @@ Opening waveform with:
 <pre><code>gtkwave tb.vcd
 </code></pre>
 
-http://gtkwave.sourceforge.net
-
 h1. Q&A
 
 # Q: The following error occurs:
