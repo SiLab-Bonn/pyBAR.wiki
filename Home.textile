@@ -9,9 +9,9 @@ To subscribe to the pyBAR mailing list, click "here":https://e-groups.cern.ch/e-
 h1. Download
 
 To clone the master branch, run the following command:
-<pre>git clone https://github.com/SiLab-Bonn/pyBAR </pre>A specific tag can be obtained by additionally running: 
+<pre>git clone https://github.com/SiLab-Bonn/pyBAR </pre>A specific tag can be obtained by additionally running 
 <pre>git tag -l  
-git clone https://github.com/SiLab-Bonn/pyBAR -b branch_name branch_name</pre> to clone a specific branch/release where branch_name is the name of the branch (e.g. master, 2.0.1).
+git clone https://github.com/SiLab-Bonn/pyBAR -b branch_name branch_name</pre>where branch_name is the name of a branch (e.g. 2.0.1).
 
 h1. Installation
 
