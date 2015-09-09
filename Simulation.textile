@@ -10,7 +10,7 @@ h2. FE-I4A Sources
 
 If you want to run simulation with another firmware than the default one, FE-I4A Source are necessary. The FE-I4A sources are available to ATLAS members and can be downloaded "here":https://silab-redmine.physik.uni-bonn.de/projects/fei4. Check out the SVN repository and place it into the same folder where pyBAR and basil are placed.
 
-If no change to the firmware is necessary, the existing "sim_build.zip":https://github.com/SiLab-Bonn/pyBAR/blob/master/tests/test_interface/sim_build.zip can be used to run the simulation.
+If no change to the firmware is necessary, the pre-compiled code in the vvp. file (inside "sim_build.zip":https://github.com/SiLab-Bonn/pyBAR/blob/master/tests/test_interface/sim_build.zip) can be used to run the simulation.
 
 h2. cocotb
 
@@ -43,7 +43,7 @@ h2. Generating sim.vvp from Latest Firmware
 Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @tests/test_interface@.
-*Note*: The process might not finish, but the sim.vvp is created.
+*Note*: The process might not finish, but the @sim.vvp@ is created correctly.
 
 h1. Running the Simulation
 
