@@ -1,5 +1,17 @@
 h1. Preparing for Simulation
 
+To run the simulation together with FE-I4A the following prerequisites to be installed:
+
+h2. pyBAR and basil
+
+Please clone the pyBAR and basil git repository and place it into the same directory (e.g. "dev" folder).
+
+h2. FE-I4A Sources
+
+If you want to run simulation with another firmware than the default one, FE-I4A Source are necessary. The FE-I4A sources are available to ATLAS members and can be downloaded "here":https://silab-redmine.physik.uni-bonn.de/projects/fei4. Check out the SVN project and place it into the same folder where pyBAR and basil are placed. 
+
+If no change to the firmware is necessary, the existing "sim_build.zip":https://github.com/SiLab-Bonn/pyBAR/blob/master/tests/test_interface/sim_build.zip can be used.
+
 h2. cocotb
 
 Download and extract "cocotb":https://github.com/potentialventures/cocotb. Export cocotb path:
