@@ -282,18 +282,14 @@ A window will open:
 Keep the right mouse button pressed to zoom in and out. You can switch between the plots by pressing on the blue tabs. Reorder the window by dragging the tabs.
 The top right number is adjusting the integration time which is given in numbers of readout cycles. 0 means infinite integration time, 1 means a redraw for every readout, 2 a redraw for every other readout, ...
 
-To enable the online monitor, just add this line to the @_default_run_conf@ in the run script:
+To enable the online monitor for all run scripts, add the following lines to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
 
-@'send_data': 'tcp://127.0.0.1:5678'@
-
-This will enable the online monitor just for this run script. To enable the online monitor for all run scripts, add these lines to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:
-
-<pre>
-<code>run_conf:
+<pre><code>run_conf:
     send_data : 'tcp://127.0.0.1:5678'</code></pre>
 
-The standard address is "localhost":http://en.wikipedia.org/wiki/Localhost with port 5678. Change this address according to your needs (also modify the "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py script). The online monitor can even run on another PC.
+The address @tcp://127.0.0.1:5678@ is the "localhost":http://en.wikipedia.org/wiki/Localhost with port 5678. Change this address to @tcp://0.0.0.0:5678@ to allow incoming connections on all interfaces. The online monitor script "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py can even run on another host. Inside "online_monitor.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/online_monitor.py change the remote IP ("socket_addr", default is localhost) to the IP address of the host where pyBAR is running.
 
+Note: On some operating systems, the firewall needs to be set up properly to allow using the online monitor over network.
 Note: To display the data from an existing data output file, examine the "replay_data.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/examples/example_online_monitor/replay_data.py script.
 
 h2. Data Analysis
