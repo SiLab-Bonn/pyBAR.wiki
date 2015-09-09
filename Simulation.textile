@@ -1,6 +1,6 @@
 h1. Preparing for Simulation
 
-To run the simulation together with FE-I4A the following prerequisites to be installed:
+To run the simulation together with FE-I4A the following prerequisites needs to be installed:
 
 h2. pyBAR and basil
 
