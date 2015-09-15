@@ -401,24 +401,19 @@ A full FE-I4 tuning (VthinAlt_Fine, TDAC, PrmpVbpf, FDAC) takes usually less tha
 
 To setup the tuning parametes (e.g. threshold, gain), different methods are available:
 * Change the @_default_run_conf@ inside the "tune_fei4.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_fei4.py file.
-* Adding run configuration to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:<pre><code>
-Fei4Tuning:
+* Adding run configuration to the "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml:<pre><code>Fei4Tuning:
     enable_shift_masks : ["Enable", "C_Low", "C_High"]
     target_threshold : 50 # target threshold
     target_charge : 280 # target charge
     target_tot : 5 # target ToT
     global_iterations : 4
-    local_iterations : 3
-  </code></pre>
-* Via pyBAR run manager:<pre><code>
-from pybar.run_manager import RunManager
+    local_iterations : 3</code></pre>
+* Via pyBAR run manager:<pre><code>from pybar.run_manager import RunManager
 from pybar.scans.tune_fei4 import Fei4Tuning
 if __name__ == "__main__":
     runmngr = RunManager('configuration.yaml')
     status = runmngr.run_run(run=Fei4Tuning, run_conf={"enable_shift_masks": ["Enable", "C_Low", "C_High"], "target_threshold": 50, "target_charge": 280, "target_tot": 5, "global_iterations": 4, "local_iterations": 3})
-    print 'Status:', status
-  </code></pre>
-The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
+    print 'Status:', status</code></pre>The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
 
 Note:
 * To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards (with default parameters).
@@ -430,13 +425,11 @@ The external trigger scan in "scan_ext_trigger.py":https://github.com/SiLab-Bonn
 * TLU trigger via RJ45/TLU port
 * Any single ended signal (e.g. amplified scintillator signal, FE-I4 HitOR signal)
 
-The trigger input has to be set up inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).<pre><code>
-TLU:
+The trigger input has to be set up inside the Basil initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml).<pre><code>TLU:
     TRIGGER_MODE        : 0
     TRIGGER_SELECT      : 0
     TRIGGER_INVERT      : 0
-    TRIGGER_VETO_SELECT : 255
-</code></pre>
+    TRIGGER_VETO_SELECT : 255</code></pre>
 * @TRIGGER_MODE@
   Selcting trigger mode, e.g. 0: single ended trigger inputs, 4: TLU data handshake mode.
 * @TRIGGER_SELECT@
