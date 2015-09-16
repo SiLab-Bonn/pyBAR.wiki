@@ -13,7 +13,7 @@ To clone the master branch, run the following command:
 <pre>git clone https://github.com/SiLab-Bonn/pyBAR -b branch_name</pre>where branch_name is the name of a branch (e.g. development).
 A specific tag can be obtained by additionally running 
 <pre>git tag -l  
-git clone https://github.com/SiLab-Bonn/pyBAR -b tag_name tag_name</pre>where tag_name is the name of a tag (e.g. 2.0.1).
+git checkout -b tag_name tag_name</pre>where tag_name is the name of a tag (e.g. 2.0.1).
 
 h1. Installation
 
