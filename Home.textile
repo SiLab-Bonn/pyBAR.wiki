@@ -8,7 +8,7 @@ To subscribe to the pyBAR mailing list, click "here":https://e-groups.cern.ch/e-
 
 h1. Download
 
-To clone the master branch, run the following command:
+To clone the pyBAR master branch, run the following command:
 <pre>git clone https://github.com/SiLab-Bonn/pyBAR</pre>A specific branch can be obtained using
 <pre>git clone https://github.com/SiLab-Bonn/pyBAR -b branch_name</pre>where branch_name is the name of a branch (e.g. development).
 A specific tag can be obtained by additionally running 
@@ -17,7 +17,7 @@ git checkout -b tag_name tag_name</pre>where tag_name is the name of a tag (e.g.
 
 h1. Installation
 
-For a short installation guide, please read the installation instructions in the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md. Please note that the instructions in the README may vary depending on the branch/tag. 
+For a short installation guide, please read the installation instructions in the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md. Please note that the instructions in the README may vary depending on the pyBAR branch/tag. 
 For a more detailed installation guide, please follow our "Step-by-step Installation Guide":https://github.com/SiLab-Bonn/pyBAR/wiki/Step-by-step-Installation-Guide.
 
 h1. Usage
