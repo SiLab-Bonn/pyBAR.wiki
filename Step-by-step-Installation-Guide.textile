@@ -50,7 +50,8 @@ The procedure is:
 The *git* version control system is required for the next steps.
 Cloning the Basil master branch requires
 <pre>git clone https://github.com/SiLab-Bonn/basil </pre>and a branch or tag:
-<pre>git clone https://github.com/SiLab-Bonn/basil -b branch_or_tag_name</pre>. Please refer the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md for more details on the required version. Please note that the instructions in the README may vary depending on the pyBAR branch/tag. *OR* use the method described below on how to clone a git repository with Eclipse (Eclipse IDE already comes with git support).
+<pre>git clone https://github.com/SiLab-Bonn/basil -b branch_or_tag_name</pre>Please refer the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md for more details on the required version.
+Also note that the instructions in the README may vary depending on the pyBAR branch/tag. *OR* use the method described below on how to clone a git repository with Eclipse (Eclipse IDE already comes with git support).
 ### Open the shell and change to the Basil git directory where the Basil was cloned to. Inside the host folder, where the setup.py file is located, run:
 <pre> python setup.py develop </pre>This will add Basil to the Python environment.
 &nbsp;
