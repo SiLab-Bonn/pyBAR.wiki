@@ -37,7 +37,7 @@ More details are given "here":http://docs.continuum.io/anaconda/ide_integration.
 # *Installing Required Packages*
 ## Installing Python Packages
 Open a console and type one by one:
-<pre>conda update conda</pre><pre>conda install numpy cython pytables scipy matplotlib pandas pyserial bitarray nose pyzmq pyyaml</pre><pre>pip install progressbar-latest pyvisa pyvisa-py pyqtgraph mock</pre>On *Windows* additionally run:
+<pre>conda update conda</pre><pre>conda install numpy cython pytables scipy matplotlib pandas pyserial bitarray nose pyzmq pyyaml</pre><pre>pip install progressbar-latest pyvisa pyvisa-py pyqtgraph mock sphinx https://github.com/uvemas/ViTables/archive/v2.1.zip</pre>On *Windows* additionally run:
 <pre>conda install pywin32</pre>
 ## Installing Packages for USB support (libusb, PyUsb and pySiLibUsb)
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
@@ -78,10 +78,6 @@ Note: Compiler warnings are expected.
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
 "ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables.
 ## Setting up ViTables
-### Install prequisite sphinx, otherwise installation will fail
-<pre> pip install sphinx </pre>
-### Install the ViTables 2.1 tag:
-<pre> pip install https://github.com/uvemas/ViTables/archive/v2.1.zip </pre>
 ### If you want to assosiate the .h5 file type with the viewer do:
 #### *Windows*:
 ##### Create a text file _ViTables.cmd_ with the following content
