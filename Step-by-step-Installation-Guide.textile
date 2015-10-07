@@ -38,11 +38,8 @@ More details are given "here":http://docs.continuum.io/anaconda/ide_integration.
 ## Installing Python Packages
 Open a console and type one by one:
 <pre>conda update conda</pre><pre>conda install bitarray cython ipython matplotlib nose numpy pandas pyserial pytables pyyaml pyzmq scipy</pre><pre>pip install mock progressbar-latest pyvisa pyvisa-py pyqtgraph sphinx https://github.com/uvemas/ViTables/archive/v2.1.zip</pre>On *Windows* additionally run:
-<pre>conda install pywin32</pre>
-Note: Updating packages requires the following commands:
-<pre>conda update conda</pre>
-<pre>conda update --all</pre>
-<pre>pip install -U --no-deps <package name></pre>
+<pre>conda install pywin32</pre>*Note:* Updating packages requires the following commands:
+<pre>conda update conda</pre><pre>conda update --all</pre><pre>pip install -U --no-deps [package name]</pre>
 ## Installing Packages for USB support (libusb, PyUsb and pySiLibUsb)
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
 *Linux*: If you run a Linux based operating system, a udev rule has to be provided to change device permission. Please read the pySiLibUSB wiki carefully.
