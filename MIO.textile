@@ -10,14 +10,16 @@ h1. Pin Assignments
 * LEMO Connectors
   Note: all inputs and outputs are using 3.3V CMOS logic levels
   *RX0*: External Trigger Input (also TDC FSM Trigger Input)
-  *RX1*: Trigger Veto Input
+  *RX1*: Trigger or Veto Input
   *RX2*: TDC Input
   *TX0*: TLU Clock
   *TX1*: Trigger Busy when Trigger FSM enabled else CMD FSM busy
   *TX2*: Loop-through TLU Trigger (from TLU Port)
 
 * Pin Header P9
-  Not used.
+  *11: Loop-through TDC Input (from RX2)
+  *13, 15: GND
+  *14, 16: VCC
 
 h1. Status LEDs
 
