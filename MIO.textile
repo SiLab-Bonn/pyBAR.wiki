@@ -17,6 +17,7 @@ h1. Pin Assignments
   *TX2*: Loop-through TLU Trigger (from TLU Port)
 
 * Pin Header P9
+  *1 - 10: not connected
   *11: Loop-through TDC Input (from RX2)
   *13, 15: GND
   *14, 16: VCC
