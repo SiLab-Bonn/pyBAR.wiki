@@ -14,7 +14,7 @@ If no change to the firmware is necessary, the pre-compiled code in the .vvp fil
 
 h2. cocotb
 
-Download and extract "cocotb":https://github.com/potentialventures/cocotb. Export cocotb path:
+Clone "cocotb":https://github.com/potentialventures/cocotb. Export cocotb path:
 <pre><code>export COCOTB=/path/to/cocotb
 </code></pre>
 
