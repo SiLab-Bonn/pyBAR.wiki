@@ -50,7 +50,7 @@ The procedure is:
 ### Clone the repository.
 The *git* version control system is required for the next steps.
 Cloning the entire Basil repository requires
-<pre>git clone https://github.com/SiLab-Bonn/basil </pre>. Checking out a specific tag/release:
+<pre>git clone https://github.com/SiLab-Bonn/basil </pre>Checking out a specific tag/release:
 <pre>git tag -l
 git ckeckout -b tag_name tag_name</pre>Or a branch:
 <pre>git ckeckout branch_name</pre>Please refer the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md for more details on the required version.
