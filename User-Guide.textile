@@ -417,7 +417,7 @@ if __name__ == "__main__":
     print 'Status:', status</code></pre>The output PDF contains all the information if the tuning was successful. To verify the ToT-to-Charge (gain) calibration use "scan_analog.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py and to verify the threshold calibration use "scan_threshold.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py.
 
 Note:
-* To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py afterwards (with default parameters).
+* To mask any noisy/hot pixels, execute "tune_noise_occupancy.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py and "tune_stuck_pixel.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py (with default parameters).
 * A tuning script that uses the run manager is given "here":https://github.com/SiLab-Bonn/pyBAR/tree/master/examples/example_tuning_script.
 
 h3. How-to: Setting Up and Running an External Trigger Scan
