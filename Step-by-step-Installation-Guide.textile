@@ -64,7 +64,7 @@ Also note that the instructions in the README may vary depending on the pyBAR br
 ## If you have a "GitHub":https://github.com account you can add the credentials here
 ## Click next, select all branches, click next and specify the directory where pyBAR will be cloned to
 ## If you want the latest stable tag select the _master_ branch. If you want to have the newest features or contribute to pyBAR select _development_
-## Wait until the download of the code is finished and check _Check out as project configured using the New Project Wizard_
+## Wait until the download of the code is finished and check _Import as project configured using the New Project Wizard_
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
 
