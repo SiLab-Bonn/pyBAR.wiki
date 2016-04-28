@@ -1,4 +1,4 @@
-h1. Step-by-step Installation Guide TEST
+h1. Step-by-step Installation Guide
 
 The following step-by-step installation guide explains in more details how you can setup pyBAR under Windows, Linux or OS X operating system. In case of troubles, don't hesitate to ask questions on the "pyBAR mailing list":mailto:pybar-devel@cern.ch?subject=bug%20report%20%2F%20feature%20request (subscription required) or file a bug report/feature request "here":https://github.com/SiLab-Bonn/pyBAR/issues/new.
 
