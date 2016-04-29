@@ -1,6 +1,7 @@
 h1. Step-by-step Installation Guide
 
-The following step-by-step installation guide explains in more details how you can setup pyBAR under Windows, Linux or OS X operating system. In case of troubles, don't hesitate to ask questions on the "pyBAR mailing list":mailto:pybar-devel@cern.ch?subject=bug%20report%20%2F%20feature%20request (subscription required) or file a bug report/feature request "here":https://github.com/SiLab-Bonn/pyBAR/issues/new.
+The following step-by-step installation guide explains in detail how you can setup pyBAR under Windows, Linux or OS X operating system. This guide addresses users, that do not have python or git experience.
+Thus only one verified way of setting up pyBAR is explained here. The guide can be expected to work if the instructions are carefully followed. In case of troubles, don't hesitate to ask questions on the "pyBAR mailing list":mailto:pybar-devel@cern.ch?subject=bug%20report%20%2F%20feature%20request (subscription required) or file a bug report/feature request "here":https://github.com/SiLab-Bonn/pyBAR/issues/new
 
 # *Installing Miniconda Python*
 Miniconda Python is a Python distribution providing a simple to use package manager to install lots of Python packages for data analysis, plotting and I/O. These packages are heavily used in pyBAR.
@@ -43,20 +44,8 @@ Open a console and type one by one:
 The installation process is described in the "pySiLibUSB wiki":https://silab-redmine.physik.uni-bonn.de/projects/pysilibusb/wiki.
 *Linux*: If you run a Linux based operating system, a udev rule has to be provided to change device permission. Please read the pySiLibUSB wiki carefully.
 ## Installing Basil
-Basil is required for pyBAR and is used to access the test setup hardware.
-<del> Open the "Basil wiki":http://basil.readthedocs.org/en/latest/ and follow the instructions. </del>
-The procedure is:
-### Clone the repository.
-The *git* version control system is required for the next steps.
-Cloning the entire Basil repository requires
-<pre>git clone https://github.com/SiLab-Bonn/basil </pre>Checking out a specific tag/release:
-<pre>git tag -l
-git ckeckout -b tag_name tag_name</pre>Or a branch:
-<pre>git ckeckout branch_name</pre>Please refer the "README":https://github.com/SiLab-Bonn/pyBAR/blob/master/README.md for more details on the required version.
-Also note that the instructions in the README may vary depending on the pyBAR branch/tag.
-*OR* use the method described below on how to clone a git repository with Eclipse (Eclipse IDE already comes with git support).
-### Open the shell and change to the Basil git directory where the Basil was cloned to. Inside the basil folder, where the setup.py file is located, run:
-<pre>python setup.py develop</pre>This will add Basil to the Python environment and makes it available for pyBAR.
+Basil (package name _basil_daq_) is required for pyBAR and is used to access the test setup hardware. The latest stable version
+is automatically installed, when the pyBAR setup is ran. You do not have to do anything at this point.
 &nbsp;
 # *Cloning pyBAR*
 ## In Eclipse, goto File->Import->Git and select Projects from Git
@@ -68,13 +57,9 @@ Also note that the instructions in the README may vary depending on the pyBAR br
 ## Select _PyDev -> PyDevProject_
 ## Give the project a name, select the folder where the pyBAR was cloned to (e.g. /home/username/git/pyBAR) and click finish
 
-p(((. *OR*
-use the method described above on how to clone a git repository with git software.
-
 #_ *Compiling and installing pyBAR*
 ## Open the shell and change to the pyBAR git directory where the pyBAR was cloned to. Inside the pyBAR folder, where the setup.py file is located, run:
 <pre>python setup.py develop</pre>This will compile and add pyBAR to the Python environment.
-Note: Compiler warnings are expected.
 *Windows:* If the compilation fails use the Visual Studio Command promt to run the setup script. Because distutils sometimes cannot find VS due to multiple/old VS installation. It might also be necessary to install and "activate the 64-bit compiler":https://msdn.microsoft.com/en-us/library/x4d2c09s%28v=vs.90%29.aspx if you use 64-bit operating system.
 &nbsp;
 # *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
