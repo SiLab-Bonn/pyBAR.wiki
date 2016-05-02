@@ -1,1 +1,1 @@
-Howto use pyBAR to read out a MIMOSA26 telescope and FE-I4.
+How to use pyBAR to read out a MIMOSA26 telescope and FE-I4.
