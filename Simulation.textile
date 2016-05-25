@@ -49,7 +49,7 @@ h1. Running the Simulation
 
 h2. Starting the Simulation
 
-Cd into @tests@ and run:
+Cd into @pybar/testing@ and run:
 <pre><code>python test_interface.py
 </code></pre>
 
