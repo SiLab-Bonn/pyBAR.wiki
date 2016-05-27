@@ -9,7 +9,6 @@ The PyBAR "project":https://github.com/SiLab-Bonn/pyBAR folder contains several 
 * examples: several examples on the usage of pyBAR
 * firmware: FPGA projects for MIO, MIO3, MMC3 and SEABAS2
 * pybar: folder containing the host software
-* tests: several tests to test program code for errors
 
 The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contains the host software and binary files for programming the hardware:
 * "analysis":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/analysis: analysis and plotting library (C++ and python code)
@@ -24,6 +23,7 @@ The "pybar":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar folder contain
 ** "register.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register.py: generating FE-I4 commands
 ** "register_utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/fei4/register_utils.py: sending commands (using Basil) and helper functions
 * "scans":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/scans: pyBAR run scripts (see below for more details)
+* "testing":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/testing: several tests to test program code for errors and a simulation of the readout system with FE-I4
 * "utils":https://github.com/SiLab-Bonn/pyBAR/tree/master/pybar/utils:
 ** "utils.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/utils/utils.py: helper functions
 * "configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml: main configuration file (see below for more details)
