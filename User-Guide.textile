@@ -325,24 +325,34 @@ Each script is a series of successive steps which are executed one after another
   The analysis of the raw data will happen here. Usually, configuration changes are applied here. The configuration is stored just after the analyze step.
 
 The following is a short summary of existing run scripts:
+* "HitOR Calibration":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_hit_or.py
+  HitOR calibration scan that calibrates the TDC for measuring the high precision charge spectrum using the TDC method.
+* "PlsrDAC Calibration":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_plsr_dac.py
+  PlsrDAC calibration scan that measures the offset, slope and saturation voltage of the PlsrDAC for each double column (DC).
+* "Transient PlsrDAC Calibration":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_plsr_dac_transient.py
+  PlsrDAC calibration scan that measures the transient slope of the PlsrDAC for each double column by using an oscilloscope.
+* "ToT Calibration":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_tot.py
+  ToT calibration scan that calibrates the ToT for measuring the charge spectrum using the ToT method.
 * "Analog Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_analog.py
   Scan that uses analog injections to generate hits.
 * "Crosstalk Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_crosstalk.py
   Detecting crosstalk between pixels by injecting into neighbour pixels (long edge).
 * "Digital Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_digital.py
   Scan that uses digital injections to generate hits.
+* "External Trigger Scan with EUDAQ":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_eudaq_ext_trigger.py
+  Source scan that uses trigger coming from EUDAQ TLU and connects with EUDAQ telescope software.
 * "External Trigger Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py
   Source scan that uses external trigger. HitOR/TDC method for high precision charge measurements can be enabled.
 * "External Trigger Scan with GDAC":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger_gdac.py
-  Source scan that uses external trigger for triggering and sweeps the GDAC (global threshold). This scan is used for threshold method.
+  Source scan that uses external trigger for triggering and sweeps the GDAC (global threshold). This scan is used for threshold method to measure the charge spectrum.
 * "External Trigger Stop Mode Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger_stop_mode.py
   Source scan that uses external trigger for triggering and puts the FE-I4 into stop mode to read out up to 255 bunch crossings. Note that the trigger rate is limited.
 * "FE-I4 Self-Trigger Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_fei4_self_trigger.py
   Source scan that uses FE-I4 HitOR/HitBus for self-triggering.
 * "Hit Delay and Timewalk Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_hit_delay.py
-  Pixel-by-pixel hit delay and timewalk scan.
+  Measuring the pixel-by-pixel hit delay and timewalk scan by using the internal pulser (PlsrDAC).
 * "Init Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_init.py
-  Scan that configures the FE-I4 only.
+  Scan that writes the configuration into the FE-I4.
 * "Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold.py
   Threshold scan to measure the threshold and noise distribution. The threshold mean and noise are plotted in PlsrDAC and electrons. The conversion to electrons is done by taking the slope and offset of the linear PlsrDAC transfer function and the injection capacitance values (Q = C * dV(PlsrDAC)). The slope and offset of the PlsrDAC transfer function V(PlsrDAC) are measured in the "calibrate PlsrDAC scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/calibrate_plsr_dac.py and are stored in the "global config file":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/config/fei4/configs/std_cfg_fei4a.cfg#L101. 
 * "Fast Threshold Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_threshold_fast.py
@@ -360,11 +370,11 @@ The following is a short summary of existing run scripts:
 * "Global Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_gdac.py
   Tuning of the global threshold (GDAC/VthinAlt_Fine).
 * "Hot Pixel Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_hot_pixels.py
-  Masking hot pixels which are usually not seen by the "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py. The scan uses FEI4 self-trigger mode for highest sensitivity.
+  Masking hot pixels which are usually not seen by the "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py. The scan uses FEI4 self-trigger mode for highest detection sensitivity.
 * "Merged Pixel Masking":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_merged_pixels.py
   Detecting conductive interconnection between pixels and mask them.
 * "Noise Occupancy Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_noise_occupancy.py
-  Masking noisy/hot pixels.
+  Masking noisy/hot pixels by sending LVL1 triggers to the FE-I4.
 * "Stuck Pixel Scan":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_stuck_pixel.py
   Masking stuck-high (e.g. preamp always high) pixels.
 * "Pixel Threshold Tuning":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/tune_tdac.py
