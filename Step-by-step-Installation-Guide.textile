@@ -37,7 +37,7 @@ More details are given "here":http://docs.continuum.io/anaconda/ide_integration.
 # *Installing Required Packages*
 ## Installing Python Packages
 Open a console and type one by one:
-<pre>conda update conda</pre><pre>conda install bitarray cython ipython matplotlib mock nose numba numpy==1.10 pyserial pytables pyyaml pyzmq scipy sphinx</pre><pre>pip install pixel-clusterizer pybar-fei4-interpreter progressbar-latest pyvisa pyvisa-py https://github.com/SiLab-Bonn/pyqtgraph/archive/develop.zip https://github.com/uvemas/ViTables/archive/v2.1.zip</pre>On *Windows* additionally run:
+<pre>conda update conda</pre><pre>conda install bitarray cython ipython matplotlib mock nose numba numpy pyserial pytables pyyaml pyzmq scipy sphinx</pre><pre>pip install pixel-clusterizer pybar-fei4-interpreter progressbar-latest pyvisa pyvisa-py https://github.com/SiLab-Bonn/pyqtgraph/archive/develop.zip https://github.com/uvemas/ViTables/archive/v2.1.zip</pre>On *Windows* additionally run:
 <pre>conda install pywin32</pre>*Note:* Updating packages requires the following commands:
 First run<pre>conda update conda</pre>to update conda itself and then<pre>conda update &#45;&#45;all</pre>or<pre>pip install -U &#45;&#45;no-deps [package name]</pre>to update a single package.
 ## Installing Packages for USB support (libusb, PyUsb and pySiLibUsb)
