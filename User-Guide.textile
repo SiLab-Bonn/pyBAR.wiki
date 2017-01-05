@@ -396,7 +396,7 @@ The following steps show how to create a pyBAR test environment. Repeat the step
 * Create a new folder somewhere on your hard drive.
   Give the folder a descriptive name (e.g. module name).
   Note: please check if enough free memory is available (several GB per module).
-* Copy the pyBAR configuration file ("configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml), the dut configuration file (e.g. "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml), and the dut initialization configuration (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml) to the newly created folder.
+* Copy the pyBAR configuration file ("configuration.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/configuration.yaml), the DUT configuration file (e.g. "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml), and the DUT initialization configuration file (e.g. "dut_configuration_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_configuration_mio.yaml) to the newly created folder.
   Change the configuration files as usual.
 * Create your own run script and place it into the newly created folder. The script should use the pyBAR run manager to execute the pyBAR run scripts.
 <pre><code>from pybar import *
