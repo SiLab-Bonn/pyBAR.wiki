@@ -44,7 +44,7 @@ Cd into @firmware/mio/cosim@ and run:
 <pre><code>make -f Makefile results.xml
 </code></pre>The process does not need to finish, but the @sim.vvp@ is created correctly. The execution can be aborted if no further progress is being made:
 <pre><code>killall vvp
-</code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @pybar/testing/test_interface_data/@.
+</code></pre>Zip the @sim_build@ directory and and move the @sim_build.zip@ into @pybar/testing/test_interface_data/@:
 <pre><code>zip -r sim_build.zip sim_build
 cp sim_build.zip ../../../pybar/testing/test_interface_data/
 </code></pre>
