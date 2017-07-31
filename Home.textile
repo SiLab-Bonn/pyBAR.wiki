@@ -66,6 +66,7 @@ TST: addition or modification of tests
 REL: related to release
 GIT: git related (name changes, ...)
 REG: regression, a bug that was introduced without implementing a new features that is related to the bug
+APT: Advanced Persistent Threat, something really bad is ongoing
 
 h2. Host Software
 
