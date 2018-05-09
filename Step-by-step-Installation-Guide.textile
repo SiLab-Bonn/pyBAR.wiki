@@ -61,12 +61,12 @@ is automatically installed, when the pyBAR setup is ran. You do not have to do a
 Open the shell and change to the pyBAR git directory where the pyBAR was cloned to. Inside the pyBAR folder, where the setup.py file is located, run:
 <pre>python setup.py develop</pre>This will add pyBAR to the Python environment.
 &nbsp;
-# *Installing pyBAR data viewer ViTables and Plotting Plug-in (optional)*
+# *Installing ViTables data viewer and Plotting Plug-in (optional)*
 "ViTables":http://vitables.org/ is a open source data viewer for viewing and editing HDF5 files created by "PyTables":http://www.pytables.org/moin. PyBAR stores raw data (e.g. FEI4 raw data), interpreted data and histograms in HDF5 files. A simple plugin _pyBAR_ was written to allow the creation of plots from pyBAR data within ViTables.
 ## Installing ViTables from GitHub
-<pre>git clone https://github.com/uvemas/ViTables.git</pre>In canse of Anaconda/Miniconda, edit the setup.py and remove the PyQt5 dependency (remove the line with 'PyQt5 (>=5.5.1)',) and run:
-<pre>conda install qtpy pyqt pytables numpy numexpr</pre>Finally install with<pre>python setup.py install</pre>
-## Setting up the pyBAR Plotting Plug-in
+Clone the ViTables git repository:
+<pre>git clone https://github.com/uvemas/ViTables.git</pre>When using Anaconda/Miniconda Python, edit the @setup.py@ and remove the PyQt5 dependency (remove the line with @'PyQt5 (>=5.5.1)',@) and run:<pre>conda install qtpy pyqt pytables numpy numexpr</pre>Finally install with:<pre>python setup.py install</pre>
+## Setting up the pyBAR Plotting Plug-in (optional)
 ### Open ViTables and go to _Settings->Preferences->Plugins_ and add the pyBAR plugin folder via pressing New:
 &nbsp;
 !{width:400px}ViTables1.jpg!
