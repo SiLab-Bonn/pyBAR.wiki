@@ -455,6 +455,27 @@ Note:
 * Additional run script parameters (e.g. max trigger, timeouts, trigger rate limit) are documented inside "scan_ext_trigger.py":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/scans/scan_ext_trigger.py.
 * More information on the FPGA firmware module is available in the "Basil documentation":http://basil.readthedocs.org/en/latest/modules.html#tlu-trigger-logic-unit.
 
+h3. How-to use additional Lab devices?
+
+You can use additional lab devices after you have specified them in the hardware configuration file, that describes your hardware system (e.g. "dut_mio.yaml":https://github.com/SiLab-Bonn/pyBAR/blob/master/pybar/dut_mio.yaml). To add a lab device you have to specify its driver in the _hw_drivers_ section and the way how it is connected in the _transfer_layer_. Assuming you want to use a Keythley 2410 Sourcemeter you have to add in the 
+_hw_drivers_ section:
+```
+hw_drivers:
+  - name      : Sourcemeter
+    type      : scpi
+    interface : Visa
+    init      :
+        device  : Keithley 2410
+        timeout : 1
+```
+and if it is connected via GPIB in the _transfer_layer_:
+```
+transfer_layer:
+  - name     : Visa
+    type     : Visa
+    init     :
+        resource_name : GPIB0::12::INSTR
+```
 h2. Advanced Scans and Analysis
 
 For some special applications you might find our "Application Notes":https://github.com/SiLab-Bonn/pyBAR/wiki/Application-Notes useful.
